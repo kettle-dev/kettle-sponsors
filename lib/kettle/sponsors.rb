@@ -20,6 +20,7 @@ module Kettle
     CONFIG_PATH = ".structuredmerge/kettle-jem.yml"
 
     autoload :Theme, "kettle/sponsors/theme"
+    autoload :BadgeServer, "kettle/sponsors/badge_server"
     autoload :Sponsor, "kettle/sponsors/sponsor"
     autoload :Config, "kettle/sponsors/config"
     autoload :Checksum, "kettle/sponsors/checksum"
@@ -30,6 +31,7 @@ module Kettle
     autoload :ShieldRenderer, "kettle/sponsors/shield_renderer"
     autoload :BadgeRenderer, "kettle/sponsors/badge_renderer"
     autoload :Markup, "kettle/sponsors/markup"
+    autoload :ReadmeUpdater, "kettle/sponsors/readme_updater"
     autoload :Renderer, "kettle/sponsors/renderer"
     autoload :Registry, "kettle/sponsors/registry"
     autoload :Verifier, "kettle/sponsors/verifier"

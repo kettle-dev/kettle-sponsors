@@ -106,7 +106,7 @@ module Kettle
         @font = (font || DEFAULT_FONT).to_s
         @font_file = normalize_optional(font_file)
         @font_family = normalize_optional(font_family)
-        @animate = (animate || "none").to_s
+        @animate = (animate || "always").to_s
         raise Error, "unknown animate mode #{@animate.inspect}" unless ANIMATE_MODES.include?(@animate)
 
         @shield_style = (shield_style || "flat").to_s

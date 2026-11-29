@@ -42,9 +42,10 @@ Key features:
 - **Hybrid responsive cards** — Desktop badges display a left logo tile plus inline icon and label (`Financial · since 2026-01`); compact mobile (`phone/`) badges switch to a top-right icon-only pill and truncate long descriptions at 40 characters.
 - **Shields.io-style small badges** — Renders offline SVG pills matching all five canonical Shields.io styles (`flat`, `flat-square`, `plastic`, `for-the-badge`, `social`) for top-of-README badge parades.
 - **Configurable theme, colors & subsetted fonts** — Customize background, border, text, muted, description, logo tile backdrop, kind accents, metallic coin palette (`gold` / `silver`), CSS font stack (defaulting to `pboling/pboling`'s stack), and optional `pyftsubset`-subsetted embedded `@font-face` fonts.
-- **Kind-specific CSS animations** — Optional `hover` or `always` animations (`financial` 3D metallic coins, `compute` ECG heartbeat pulse, `time` glowing keyboard, `services` interlocking gears), honoring `prefers-reduced-motion`.
-- **Central hosting by default, local opt-in** — Serves from `https://logos.galtzo.com/assets/images/sponsors` by default, or renders locally into `docs/assets/images/sponsors` for `badge: local` sponsors.
-- **Checksum-gated & date-windowed** — Tracks active sponsors and theme settings via `.checksum`, supports inclusive `since`/`until` windows, publishes deterministically to central registries (`kettle-sponsors publish`), verifies URLs on demand (`--verify`), and integrates as a `kettle-jem` plugin.
+- **Kind-specific CSS animations** — Animated continuously by default (`animate: always`, with `hover` and `none` modes available; `financial` 3D metallic coins, `compute` ECG heartbeat pulse, `time` glowing keyboard, `services` interlocking gears), honoring `prefers-reduced-motion`.
+- **Configurable badge server & local opt-in** — Serves from `https://logos.galtzo.com/assets/images/sponsors` by default, supports custom badge-server repositories (`sponsor_server` with local clone `path`, `dir`, `url`, and `asset_root`), or renders locally into `docs/assets/images/sponsors` for `badge: local` sponsors.
+- **Badges-only README slot injection** — Integrates as a `kettle-jem` plugin (or standalone via `kettle-sponsors readme`) using AST-addressable HTML comment blocks (`<!-- kettle-sponsors:shields:start/end -->` and `<!-- kettle-sponsors:cards:start/end -->`) without owning any README headings or prose.
+- **Checksum-gated & date-windowed** — Tracks active sponsors and theme settings via `.checksum`, supports inclusive `since`/`until` windows, publishes and syncs deterministically to badge-server registries (`kettle-sponsors publish` / `sync`), and verifies desktop, phone, and shield URLs on demand (`--verify`).
 
 ## 💡 Info you can shake a stick at
 
@@ -138,7 +139,12 @@ plugins:
   - kettle-sponsors
 ```
 
-During bundled templating, `kettle-jem` calls `Kettle::Sponsors.register_kettle_jem_plugin(registrar)`, registering an `after_phase(:remaining_files)` hook. For any sponsor configured with `badge: local`, the plugin renders its desktop, phone, and shield SVGs into `docs/assets/images/sponsors` using any configured `readme.sponsor_theme` and records the generated files with `kettle-jem`. Central badges (`badge: central`, the default) require no local files because they are referenced by URL.
+During bundled templating, `kettle-jem` calls `Kettle::Sponsors.register_kettle_jem_plugin(registrar)`, registering an `after_phase(:remaining_files)` hook that:
+
+1. Renders desktop, phone, and shield SVGs into `docs/assets/images/sponsors` for any sponsor configured with `badge: local` (using `readme.sponsor_theme`) and records the generated files with `kettle-jem`. Central badges (`badge: central`, the default) require no local files because they are referenced by URL.
+2. Populates AST-addressable badge slots in `README.md` (when present) using `Ast::Crispr::Replace` on `html_comment_block` markers, leaving all headings and surrounding copy owned by `kettle-jem` (or the project):
+   - `<!-- kettle-sponsors:shields:start -->` .. `<!-- kettle-sponsors:shields:end -->` — small Shields-style badges anchored as a group to `#corporate-sponsorship` by default.
+   - `<!-- kettle-sponsors:cards:start -->` .. `<!-- kettle-sponsors:cards:end -->` — larger responsive animated sponsor cards.
 
 ### Defining Sponsors
 
@@ -252,10 +258,31 @@ Example custom theme (`sm-urb-design` dark-teal palette with `coin_metal: silver
 | `font` | `"system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"` | CSS `font-family` stack (matches `pboling/pboling`'s SVG font stack). |
 | `font_file` | `nil` | Optional path to a `.ttf`, `.otf`, `.woff`, or `.woff2` file. When set, `FontSubsetter` invokes `pyftsubset` (from `fonttools`, if on `PATH`) to subset the font to only the unique characters used in each SVG and embeds `@font-face` as a base64 `data:` URI (falling back to embedding the full source font if `pyftsubset` is unavailable). |
 | `font_family` | sanitized `font_file` basename | Custom `@font-face` family name when `font_file` is set. |
-| `animate` | `"none"` | Kind-specific animation mode: `"none"`, `"hover"` (triggers on `svg:hover` — works for inline SVGs / `<object>` web embeds), or `"always"` (runs continuously — works inside GitHub README `<img>` tags, where browsers disable `:hover`). All animations honor `prefers-reduced-motion: reduce`. |
+| `animate` | `"always"` | Kind-specific animation mode: `"always"` (default — runs continuously inside GitHub README `<img>` tags, where browsers disable `:hover`), `"hover"` (triggers on `svg:hover` — ideal for inline SVGs / `<object>` web embeds), or `"none"`. All animations honor `prefers-reduced-motion: reduce`. |
 | `shield_style` | `"flat"` | Small badge style matching Shields.io: `"flat"`, `"flat-square"`, `"plastic"`, `"for-the-badge"`, or `"social"`. |
 | `fetch_logos` | `false` | Offline by default (local files and `data:` URIs only). Set `true` (or pass `--fetch-logos`) to download and embed remote `http(s)://` logos. |
 | `logo_cache` | `nil` | Optional directory used to cache downloaded remote logos across runs. |
+
+### Badge Server & README Slot Configuration
+
+Configure a custom badge-server project (such as a local clone of `galtzo-floss/logos` hosted at `logos.galtzo.com`) under `readme.sponsor_server` (or top-level `sponsor_server:` / `badge_server:`), and optional README badge-slot layout settings under `readme.sponsor_badges`:
+
+```yaml
+readme:
+  sponsor_server:
+    url: https://logos.galtzo.com          # ENV: KETTLE_SPONSORS_SERVER_URL
+    asset_root: assets/images/sponsors     # ENV: KETTLE_SPONSORS_SERVER_ASSET_ROOT
+    path: ../logos                         # ENV: KETTLE_SPONSORS_SERVER_PATH
+    dir: docs/assets/images/sponsors       # ENV: KETTLE_SPONSORS_SERVER_DIR
+    registry: sponsors.yml                 # ENV: KETTLE_SPONSORS_SERVER_REGISTRY
+  sponsor_badges:
+    shields_anchor: "#corporate-sponsorship" # set false to link each shield to sponsor.href
+    card_height: 64                          # optional uniform HTML height for cards
+    # card_width: 25%                        # optional HTML width (omitted by default)
+    # local_dir: docs/assets/images/sponsors # optional local badge directory override
+```
+
+When `url` and `asset_root` are configured, central badges resolve to `<url>/<asset_root>/...` (or set `base_url` / `KETTLE_SPONSORS_SERVER_BASE_URL` directly). When `path` is configured, `kettle-sponsors publish` defaults `--registry` to `<path>/<registry>`, and `kettle-sponsors sync` both updates the registry and renders SVGs directly into `<path>/<dir>`.
 
 #### Supported Config File Formats
 
@@ -311,7 +338,7 @@ Exits `0` (`sponsors unchanged`) when current, or `1` (`sponsors changed`) when 
 
 #### Verify Central Badge URLs
 
-Perform an opt-in HTTP `HEAD` check against the desktop and phone SVG URLs for every active central sponsor:
+Perform an opt-in HTTP `HEAD` check against the desktop, phone, and shield SVG URLs for every active central sponsor (using the configured `sponsor_server.base_url`):
 
 ```console
 bundle exec kettle-sponsors --verify
@@ -319,26 +346,40 @@ bundle exec kettle-sponsors --verify
 
 Prints `ok      <url>` or `MISSING <url>` for each badge URL. Exits `0` if all are reachable, or `1` if any are missing or unreachable.
 
-#### Publish to a Central Registry
+#### Publish or Sync to a Badge-Server Repository
 
-Merge sponsors from a project or family config into a central registry YAML file (such as the input registry for `logos.galtzo.com`):
+Merge sponsors from a project or family config into a central registry YAML file (defaulting `--registry` to `sponsor_server.registry_path` when `sponsor_server.path` or `--server-path` is configured):
 
 ```console
 bundle exec kettle-sponsors publish --from .structuredmerge/kettle-jem.yml --registry path/to/sponsors.yml
 ```
 
+Publish AND render the merged registry directly into a local badge-server clone's output directory in one step:
+
+```console
+bundle exec kettle-sponsors sync --from .structuredmerge/kettle-jem.yml --server-path ../logos
+```
+
 Entries are merged by slug (incoming wins), registry-only entries are preserved, output is sorted by slug, and `nil`/blank fields plus default `badge: central` / `kind: financial` are omitted. Repeated runs with no changes are a no-op (`registry unchanged`).
+
+#### Update README Badge Slots
+
+Populate `<!-- kettle-sponsors:shields:start/end -->` and `<!-- kettle-sponsors:cards:start/end -->` in any Markdown file (also runs automatically during `kettle-jem` templating):
+
+```console
+bundle exec kettle-sponsors readme --readme README.md --height 64
+```
 
 #### CLI Options & Exit Codes
 
 ```text
-Usage: kettle-sponsors [options]
+Usage: kettle-sponsors [publish|sync|readme] [options]
         --config PATH                kettle-jem.yml or registry (default .structuredmerge/kettle-jem.yml)
         --out DIR                    output directory (default docs/assets/images/sponsors)
         --check                      exit 1 if badges are stale, 0 if current
         --verify                     HEAD-check central badge URLs (network)
-        --from PATH                  publish: source config with sponsors
-        --registry PATH              publish: registry file to merge into
+        --from PATH                  publish/sync: source config with sponsors
+        --registry PATH              publish/sync: registry file to merge into
         --force                      render even when unchanged
         --fetch-logos                fetch remote http(s) logo URLs and embed them
         --animate MODE               animation mode: none, hover, always
@@ -346,15 +387,24 @@ Usage: kettle-sponsors [options]
         --font STACK                 CSS font-family stack
         --font-file PATH             font file to subset via pyftsubset and embed
         --coin-metal METAL           financial coin style: gold, silver
+        --server-path PATH           local clone path of badge-server repo (e.g. ../logos)
+        --server-dir DIR             output directory inside badge-server repo
+        --server-url URL             public origin URL of badge-server site
+        --asset-root PATH            URL path prefix where badge-server exposes assets
+        --base-url URL               explicit public base URL override for central badges
+        --readme PATH                readme: path to README file (default README.md)
+        --anchor ANCHOR              readme: shared anchor for shields group ('none' for per-sponsor links)
+        --height HEIGHT              readme: uniform HTML height attribute for card badges
+        --width WIDTH                readme: HTML width attribute for card badges
 ```
 
-- Exit `0`: Success (rendered, up to date, all verified URLs reachable, or registry published).
+- Exit `0`: Success (rendered, up to date, all verified URLs reachable, registry published/synced, or README updated).
 - Exit `1`: Badges are stale (`--check`) or one or more central URLs failed verification (`--verify`).
 - Exit `2`: Configuration error (`Kettle::Sponsors::Error`) or invalid CLI options.
 
 ### Ruby API
 
-#### Load Sponsors & Theme and Build README Markup
+#### Load Sponsors, Theme & Server and Build README Markup
 
 ```ruby
 require "kettle/sponsors"
@@ -362,12 +412,16 @@ require "kettle/sponsors"
 loaded   = Kettle::Sponsors::Config.load_all(".structuredmerge/kettle-jem.yml")
 sponsors = loaded[:sponsors]
 theme    = loaded[:theme]
+server   = loaded[:server]
 
-# Responsive <a href><picture>...</picture></a> card grid for active sponsors
-cards_html = Kettle::Sponsors::Markup.badges(sponsors, width: "25%", today: Date.today)
+# Responsive <a href><picture>...</picture></a> card grid with optional uniform height
+cards_html = Kettle::Sponsors::Markup.badges(sponsors, central_base: server.base_url, height: 64, today: Date.today)
 
-# Single-line Shields.io-style badge parade for top-of-README
-parade_html = Kettle::Sponsors::Markup.shields(sponsors, today: Date.today)
+# Single-line Shields.io-style badge parade anchored as a group to #corporate-sponsorship
+parade_html = Kettle::Sponsors::Markup.shields(sponsors, central_base: server.base_url, anchor: "#corporate-sponsorship", today: Date.today)
+
+# Update AST-addressable badge slots in README.md in place (returns true when changed)
+Kettle::Sponsors::ReadmeUpdater.update_file("README.md", sponsors: sponsors, server: server, card_height: 64)
 ```
 
 #### Hybrid Desktop vs. Phone Variants
