@@ -21,7 +21,7 @@ module Kettle
         @out = out
         @env = env
         @config = CONFIG_PATH
-        @dir = LOCAL_DIR
+        @dir = nil
         @mode = :render
         @force = false
         @from = nil
@@ -50,9 +50,9 @@ module Kettle
         when :publish then publish(server)
         when :sync then sync(server, theme)
         when :readme then update_readme(sponsors, server, readme_opts)
-        when :check then check(sponsors, theme)
+        when :check then check(sponsors, theme, resolve_out_dir(readme_opts))
         when :verify then verify(sponsors, server)
-        else render(sponsors, theme)
+        else render(sponsors, theme, resolve_out_dir(readme_opts))
         end
       rescue Error, OptionParser::ParseError => e
         warn("kettle-sponsors: #{e.message}")
@@ -113,8 +113,8 @@ module Kettle
         0
       end
 
-      def check(sponsors, theme)
-        stale = Renderer.stale?(sponsors, out: @dir, theme: theme)
+      def check(sponsors, theme, out_dir)
+        stale = Renderer.stale?(sponsors, out: out_dir, theme: theme)
         @out.puts(stale ? "sponsors changed" : "sponsors unchanged")
         stale ? 1 : 0
       end
@@ -125,11 +125,20 @@ module Kettle
         results.value?(false) ? 1 : 0
       end
 
-      def render(sponsors, theme)
+      def render(sponsors, theme, out_dir)
         base_dir = Config.project_root_for(@config)
-        written = Renderer.render(sponsors, out: @dir, force: @force, theme: theme, base_dir: base_dir)
+        written = Renderer.render(sponsors, out: out_dir, force: @force, theme: theme, base_dir: base_dir)
         @out.puts(written.empty? ? "sponsor badges up to date" : "rendered #{written.size} file(s)")
         0
+      end
+
+      def resolve_out_dir(readme_opts)
+        return @dir if @dir
+
+        local_dir = readme_opts.fetch(:local_dir, LOCAL_DIR)
+        return local_dir if local_dir.start_with?("/")
+
+        File.expand_path(local_dir, Config.project_root_for(@config))
       end
 
       def resolve_registry_path(server, base_dir: nil)

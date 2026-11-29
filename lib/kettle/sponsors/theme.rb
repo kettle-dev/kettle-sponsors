@@ -42,7 +42,7 @@ module Kettle
       attr_reader :background, :border, :text, :muted, :description,
         :logo_background, :accents, :coin_metal, :label_color, :color,
         :font, :font_file, :font_family, :animate, :shield_style,
-        :fetch_logos, :logo_cache
+        :fetch_logos, :logo_cache, :card_width, :card_height, :phone_width
 
       # Build a Theme from a YAML-loaded Hash.
       #
@@ -67,7 +67,10 @@ module Kettle
           animate: h["animate"],
           shield_style: h["shield_style"],
           fetch_logos: h["fetch_logos"],
-          logo_cache: h["logo_cache"]
+          logo_cache: h["logo_cache"],
+          card_width: h["card_width"],
+          card_height: h["card_height"],
+          phone_width: h["phone_width"]
         )
       end
 
@@ -89,6 +92,9 @@ module Kettle
         shield_style: nil,
         fetch_logos: nil,
         logo_cache: nil,
+        card_width: nil,
+        card_height: nil,
+        phone_width: nil,
         **_options
       )
         @background = (background || "#0d1117").to_s
@@ -114,6 +120,9 @@ module Kettle
 
         @fetch_logos = fetch_logos == true
         @logo_cache = normalize_optional(logo_cache)
+        @card_width = normalize_dimension(card_width, name: "card_width", min: 160)
+        @card_height = normalize_dimension(card_height, name: "card_height", min: 52)
+        @phone_width = normalize_dimension(phone_width, name: "phone_width", min: 140)
       end
 
       # @param kind [String] sponsor kind
@@ -159,7 +168,10 @@ module Kettle
           animate: overrides.fetch(:animate, animate),
           shield_style: overrides.fetch(:shield_style, shield_style),
           fetch_logos: overrides.fetch(:fetch_logos, fetch_logos),
-          logo_cache: overrides.fetch(:logo_cache, logo_cache)
+          logo_cache: overrides.fetch(:logo_cache, logo_cache),
+          card_width: overrides.fetch(:card_width, card_width),
+          card_height: overrides.fetch(:card_height, card_height),
+          phone_width: overrides.fetch(:phone_width, phone_width)
         )
       end
 
@@ -184,7 +196,10 @@ module Kettle
           "animate" => animate,
           "shield_style" => shield_style,
           "fetch_logos" => fetch_logos,
-          "logo_cache" => logo_cache
+          "logo_cache" => logo_cache,
+          "card_width" => card_width,
+          "card_height" => card_height,
+          "phone_width" => phone_width
         }
       end
 
@@ -201,6 +216,17 @@ module Kettle
       def normalize_optional(value)
         str = value.to_s.strip
         str.empty? ? nil : str
+      end
+
+      def normalize_dimension(value, name:, min:)
+        return if value.nil? || value.to_s.strip.empty?
+
+        dim = value.is_a?(Integer) ? value : Integer(value.to_s.strip, 10)
+        raise Error, "#{name} must be >= #{min} (got #{dim})" if dim < min
+
+        dim
+      rescue ArgumentError, TypeError
+        raise Error, "invalid #{name} #{value.inspect}"
       end
     end
   end

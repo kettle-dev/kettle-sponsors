@@ -43,6 +43,16 @@ RSpec.describe Kettle::Sponsors do
       expect(s.logo).to be_nil
     end
 
+    it "accepts YYYY-MM and YYYY partial dates using start-of-period for since and end-of-period for until" do
+      ym = described_class.from_h("name" => "SerpApi", "since" => "2026-08", "until" => "2026-02")
+      expect(ym.since).to eq(Date.new(2026, 8, 1))
+      expect(ym.until_date).to eq(Date.new(2026, 2, 28))
+
+      y = described_class.from_h("name" => "Annual", "since" => "2025", "until" => "2027")
+      expect(y.since).to eq(Date.new(2025, 1, 1))
+      expect(y.until_date).to eq(Date.new(2027, 12, 31))
+    end
+
     it "rejects invalid links, badge modes, kinds, dates, and logo schemes" do
       expect { described_class.from_h("name" => "") }.to raise_error(Kettle::Sponsors::Error)
       expect { described_class.from_h("name" => "X", "target_href" => "javascript:alert(1)") }.to raise_error(Kettle::Sponsors::Error)
@@ -92,10 +102,17 @@ RSpec.describe Kettle::Sponsors do
       expect(copy.background).to eq("#14211f")
     end
 
-    it "rejects invalid animate, shield_style, and coin_metal values" do
+    it "rejects invalid animate, shield_style, coin_metal, and dimension values" do
       expect { described_class.new(animate: "bounce") }.to raise_error(Kettle::Sponsors::Error)
       expect { described_class.new(shield_style: "round") }.to raise_error(Kettle::Sponsors::Error)
       expect { described_class.new(coin_metal: "bronze") }.to raise_error(Kettle::Sponsors::Error)
+      expect { described_class.new(card_width: 100) }.to raise_error(Kettle::Sponsors::Error)
+      expect { described_class.new(card_height: 20) }.to raise_error(Kettle::Sponsors::Error)
+      expect { described_class.new(phone_width: "wide") }.to raise_error(Kettle::Sponsors::Error)
+
+      sized = described_class.from_h("card_width" => 432, "card_height" => 78, "phone_width" => 386)
+      expect([sized.card_width, sized.card_height, sized.phone_width]).to eq([432, 78, 386])
+      expect(sized.to_h).to include("card_width" => 432, "card_height" => 78, "phone_width" => 386)
     end
   end
 
@@ -363,6 +380,32 @@ RSpec.describe Kettle::Sponsors do
       allow(Net::HTTP).to receive(:start).and_raise(SocketError)
       expect(described_class.resolve("https://example.com/fail.png", fetch: true)).to be_nil
     end
+
+    it "detects dimensions and aspect ratios for PNG, JPEG, WebP, and SVG data URIs" do
+      wide_svg = "data:image/svg+xml;base64,#{['<svg viewBox="0 0 228 53" xmlns="http://www.w3.org/2000/svg"></svg>'].pack("m0")}"
+      wh_svg = "data:image/svg+xml;base64,#{['<svg width="160" height="40" xmlns="http://www.w3.org/2000/svg"></svg>'].pack("m0")}"
+      real_png = "\x89PNG\r\n\x1A\n\x00\x00\x00\rIHDR".b + [200, 100].pack("NN")
+      png_uri = described_class.encode_data_uri(real_png, "image/png")
+      real_jpg = "\xFF\xD8\xFF\xE0\x00\x04\x00\x00\xFF\xC0\x00\x0B\x08".b + [80, 160].pack("nn") + "\x01".b
+      jpg_uri = described_class.encode_data_uri(real_jpg, "image/jpeg")
+      vp8x = "RIFF\x1E\x00\x00\x00WEBPVP8X\x0A\x00\x00\x00\x00\x00\x00\x00".b + [199, 0, 0, 99, 0, 0].pack("C6")
+      vp8x_uri = described_class.encode_data_uri(vp8x, "image/webp")
+      vp8l_bits = (199 & 0x3FFF) | ((99 & 0x3FFF) << 14)
+      vp8l = "RIFF\x1E\x00\x00\x00WEBPVP8L\x0A\x00\x00\x00\x2F".b + [vp8l_bits].pack("V") + "\x00\x00\x00\x00\x00".b
+      vp8l_uri = described_class.encode_data_uri(vp8l, "image/webp")
+      vp8 = "RIFF\x1E\x00\x00\x00WEBPVP8 \x0A\x00\x00\x00\x00\x00\x00\x00\x00\x00".b + [120, 60].pack("vv")
+      vp8_uri = described_class.encode_data_uri(vp8, "image/webp")
+
+      expect(described_class.dimensions(wide_svg)).to eq([228.0, 53.0])
+      expect(described_class.aspect_ratio(wide_svg)).to be_within(0.05).of(4.3)
+      expect(described_class.dimensions(wh_svg)).to eq([160.0, 40.0])
+      expect(described_class.dimensions(png_uri)).to eq([200.0, 100.0])
+      expect(described_class.dimensions(jpg_uri)).to eq([160.0, 80.0])
+      expect(described_class.dimensions(vp8x_uri)).to eq([200.0, 100.0])
+      expect(described_class.dimensions(vp8l_uri)).to eq([200.0, 100.0])
+      expect(described_class.dimensions(vp8_uri)).to eq([120.0, 60.0])
+      expect(described_class.aspect_ratio(nil)).to eq(1.0)
+    end
   end
 
   describe Kettle::Sponsors::FontSubsetter do
@@ -458,6 +501,29 @@ RSpec.describe Kettle::Sponsors do
       expect(shield).to include("compute", "GitHub")
       expect { described_class.svg(gh, variant: :unknown) }.to raise_error(ArgumentError)
     end
+
+    it "widens logo tiles for wide wordmarks and wraps descriptions for fixed card dimensions" do
+      wide_logo = "data:image/svg+xml;base64,#{['<svg viewBox="0 0 228 53" xmlns="http://www.w3.org/2000/svg"></svg>'].pack("m0")}"
+      sp = Kettle::Sponsors::Sponsor.from_h(
+        "name" => "Sonar (Tidelift)",
+        "description" => "pays for oauth, oauth2, snaky_hash, version_gem and many more gems in the Ruby ecosystem",
+        "since" => "2026-08",
+        "logo" => wide_logo
+      )
+      grid_theme = Kettle::Sponsors::Theme.new(card_width: 432, card_height: 78, phone_width: 386)
+
+      desktop = described_class.svg(sp, variant: :desktop, theme: grid_theme)
+      expect(desktop).to include('width="432" height="78"')
+      expect(desktop).to include('width="112" height="44"')
+      expect(desktop).to include("…")
+
+      phone = described_class.svg(sp, variant: :phone, theme: grid_theme)
+      expect(phone).to include('width="386" height="48"')
+      expect(phone).to include('width="67" height="28"')
+
+      shield = described_class.svg(sp, variant: :shield, theme: grid_theme)
+      expect(shield).to include('width="36" height="14"')
+    end
   end
 
   describe Kettle::Sponsors::ShieldRenderer do
@@ -497,10 +563,8 @@ RSpec.describe Kettle::Sponsors do
 
       anchored = described_class.shields([local, unlinked, expired], anchor: "#corporate-sponsorship", today: today)
       expect(anchored).to eq(
-        '<a href="#corporate-sponsorship">' \
-        '<img src="docs/assets/images/sponsors/shield/loc.svg" alt="services: Loc"> ' \
-        '<img src="docs/assets/images/sponsors/shield/bare.svg" alt="sponsor: Bare">' \
-        "</a>"
+        '<a href="#corporate-sponsorship"><img src="docs/assets/images/sponsors/shield/loc.svg" alt="services: Loc"></a> ' \
+        '<a href="#corporate-sponsorship"><img src="docs/assets/images/sponsors/shield/bare.svg" alt="sponsor: Bare"></a>'
       )
       expect(described_class.shields([expired], anchor: "#corporate-sponsorship", today: today)).to eq("")
       expect { described_class.shields([local], anchor: "javascript:alert(1)", today: today) }.to raise_error(Kettle::Sponsors::Error)
@@ -678,6 +742,28 @@ RSpec.describe Kettle::Sponsors do
         expect(Kettle::Sponsors::Config.load(migrated_target).map(&:name)).to eq(["Legacy"])
       end
     end
+
+    it "uses readme.local_dir from .kettle/sponsors.yml as default output directory" do
+      Dir.mktmpdir do |dir|
+        kettle_dir = File.join(dir, ".kettle")
+        FileUtils.mkdir_p(kettle_dir)
+        cfg = File.join(kettle_dir, "sponsors.yml")
+        File.write(cfg, <<~YAML)
+          readme:
+            local_dir: assets/sponsors/badges
+          sponsors:
+            - name: SerpApi
+              target_href: https://serpapi.com
+              since: "2026-08"
+              badge: local
+        YAML
+        io = StringIO.new
+        expect(described_class.new(["--config", cfg, "--check"], out: io, env: {}).run).to eq(1)
+        expect(described_class.new(["--config", cfg], out: io, env: {}).run).to eq(0)
+        expect(described_class.new(["--config", cfg, "--check"], out: io, env: {}).run).to eq(0)
+        expect(File.file?(File.join(dir, "assets/sponsors/badges/serpapi.svg"))).to be(true)
+      end
+    end
   end
 
   describe Kettle::Sponsors::Plugin do
@@ -727,7 +813,7 @@ RSpec.describe Kettle::Sponsors do
         expect(File.read(legacy_path)).to include("top_logos: org")
         expect(recorded.map(&:first)).to eq(%w[sponsors.yml kettle-jem.yml loc.svg loc.svg loc.svg README.md])
         readme = File.read(readme_path)
-        expect(readme).to include('<a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/cen.svg" alt="sponsor: Cen"> <img src="docs/assets/images/sponsors/shield/loc.svg" alt="sponsor: Loc"></a>')
+        expect(readme).to include('<a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/cen.svg" alt="sponsor: Cen"></a> <a href="#corporate-sponsorship"><img src="docs/assets/images/sponsors/shield/loc.svg" alt="sponsor: Loc"></a>')
         expect(readme).to include('height="64"')
       end
     end

@@ -151,6 +151,107 @@ module Kettle
         nil
       end
 
+      # Detect image dimensions (+[width, height]+) from a base64 +data:+ URI.
+      # Supports PNG, JPEG, WebP, and SVG (viewBox or width/height).
+      #
+      # @param data_uri [String, nil]
+      # @return [Array<Float>, nil]
+      def dimensions(data_uri)
+        return unless data_uri.is_a?(String) && data_uri.start_with?("data:image/")
+
+        header, encoded = data_uri.split(",", 2)
+        return unless encoded && header.include?(";base64")
+
+        bytes = encoded.unpack1("m")
+        return if bytes.nil? || bytes.empty?
+
+        if bytes.start_with?("\x89PNG\r\n\x1A\n".b)
+          png_dimensions(bytes)
+        elsif bytes.start_with?("\xFF\xD8".b)
+          jpeg_dimensions(bytes)
+        elsif bytes.bytesize >= 30 && bytes[0, 4] == "RIFF".b && bytes[8, 4] == "WEBP".b
+          webp_dimensions(bytes)
+        elsif header.include?("image/svg+xml")
+          svg_dimensions(bytes)
+        end
+      end
+
+      # Return the width/height aspect ratio for a +data:+ URI (defaults to +1.0+).
+      #
+      # @param data_uri [String, nil]
+      # @return [Float]
+      def aspect_ratio(data_uri)
+        dims = dimensions(data_uri)
+        return 1.0 unless dims && dims[0].positive? && dims[1].positive?
+
+        dims[0] / dims[1]
+      end
+
+      def png_dimensions(bytes)
+        return if bytes.bytesize < 24
+
+        w, h = bytes[16, 8].unpack("NN")
+        [w.to_f, h.to_f] if w.positive? && h.positive?
+      end
+
+      def jpeg_dimensions(bytes)
+        pos = 2
+        len = bytes.bytesize
+        while pos + 9 <= len
+          break unless bytes.getbyte(pos) == 0xFF
+
+          marker = bytes.getbyte(pos + 1)
+          pos += 2
+          next if marker == 0xFF
+          break if marker == 0xD9 || marker == 0xDA
+
+          if (0xC0..0xCF).cover?(marker) && ![0xC4, 0xC8, 0xCC].include?(marker)
+            h, w = bytes[pos + 3, 4].unpack("nn")
+            return [w.to_f, h.to_f] if w.positive? && h.positive?
+          end
+          seg_len = bytes[pos, 2].unpack1("n")
+          break if seg_len.nil? || seg_len < 2
+
+          pos += seg_len
+        end
+        nil
+      end
+
+      def webp_dimensions(bytes)
+        chunk = bytes[12, 4]
+        case chunk
+        when "VP8X".b
+          w = (bytes.getbyte(24) | (bytes.getbyte(25) << 8) | (bytes.getbyte(26) << 16)) + 1
+          h = (bytes.getbyte(27) | (bytes.getbyte(28) << 8) | (bytes.getbyte(29) << 16)) + 1
+          [w.to_f, h.to_f]
+        when "VP8L".b
+          bits = bytes[21, 4].unpack1("V")
+          [(bits & 0x3FFF) + 1.0, ((bits >> 14) & 0x3FFF) + 1.0]
+        when "VP8 ".b
+          w, h = bytes[26, 4].unpack("vv")
+          [(w & 0x3FFF).to_f, (h & 0x3FFF).to_f]
+        end
+      end
+
+      def svg_dimensions(bytes)
+        head = bytes.byteslice(0, 2048).to_s
+        tag = head[/<svg\b[^>]*>/im]
+        return unless tag
+
+        if (m = tag.match(/\bviewBox\s*=\s*["']\s*[-+]?[\d.]+[\s,]+[-+]?[\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/i))
+          w = m[1].to_f
+          h = m[2].to_f
+          return [w, h] if w.positive? && h.positive?
+        end
+        mw = tag.match(/\bwidth\s*=\s*["']\s*([\d.]+)/i)
+        mh = tag.match(/\bheight\s*=\s*["']\s*([\d.]+)/i)
+        return unless mw && mh
+
+        w = mw[1].to_f
+        h = mh[1].to_f
+        [w, h] if w.positive? && h.positive?
+      end
+
       def absolute_path?(path)
         path.start_with?("/") || path.match?(/\A[A-Za-z]:[\/\\]/)
       end
