@@ -20,13 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- Canonical `.kettle/sponsors.yml` configuration file with one-time `Kettle::Sponsors::Migrator` (and `kettle-sponsors migrate` CLI subcommand) that moves and prunes legacy `.structuredmerge/kettle-jem.yml` sponsor keys while preserving comments (#6).
+- AST-addressable README slot injection (`Kettle::Sponsors::ReadmeUpdater` and `kettle-sponsors readme`) populating `<!-- kettle-sponsors:shields:start/end -->` and `<!-- kettle-sponsors:cards:start/end -->` via `Ast::Crispr::Replace` on `html_comment_block` (with marker fallback) (#6).
+- Central badge-server configuration (`Kettle::Sponsors::BadgeServer`, `server:` block, `KETTLE_SPONSORS_SERVER_*` ENV overrides) and `kettle-sponsors sync` subcommand (#6).
+- Partial date support (`YYYY-MM` and `YYYY`) in `Sponsor#parse_date` (start-of-period for `since`, end-of-period for `until`) (#7).
+- Aspect-ratio-aware logo tiles (`LogoLoader.dimensions` / `aspect_ratio` for PNG, JPEG, WebP, and SVG) so wide wordmarks render legibly across desktop, phone, and shield variants (#7).
+- Optional `Theme` fixed grid dimensions (`card_width`, `card_height`, `phone_width`) with clean 2-line description wrapping (#7).
+
 ### Changed
+
+- Default animation mode changed to `always` (honoring `prefers-reduced-motion: reduce`), `Markup.badges` omits `width=` by default and supports `height:`/`width:` options, and `Verifier` checks `shield/<slug>.svg` URLs (#6).
+- `kettle-sponsors` and `--check` default `--out` to `readme.local_dir` from `.kettle/sponsors.yml` when `--out` is omitted (#7).
 
 ### Deprecated
 
 ### Removed
 
 ### Fixed
+
+- Anchored `Markup.shields` now wraps each shield individually in `<a href="#anchor">` separated by spaces outside the link so browsers do not render underlined spaces between badges (#7).
 
 ### Security
 
