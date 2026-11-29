@@ -192,8 +192,8 @@ sponsors:
 | `target_href` | No | `""` | Destination link URL (`http://` or `https://`). When omitted, markup renders `<picture>` / `<img>` without an `<a>` wrapper. |
 | `logo` | No | `nil` | Local image path (`.svg`, `.png`, `.jpg`, `.webp`), `data:image/...` URI, or `http(s)://` URL (fetched only when `fetch_logos: true`). Embedded as a `data:` URI inside the SVG. |
 | `kind` | No | `"financial"` | Sponsorship type: `"financial"` (`Financial`), `"compute"` (`Compute`), `"time"` (`Engineer time`), or `"services"` (`Services`). Controls the icon, label, accent color, and animation motif. |
-| `since` | No | `nil` | First active date (inclusive, ISO 8601 `YYYY-MM-DD`). Displayed as `since YYYY-MM` (falls back to `sponsor` when omitted). |
-| `until` | No | `nil` | Last active date (inclusive, ISO 8601 `YYYY-MM-DD`). Expired sponsors are excluded from markup, checksums, and verification, and their rendered SVGs are pruned. |
+| `since` | No | `nil` | First active date (inclusive: `YYYY-MM-DD`, `YYYY-MM`, or `YYYY`, normalized to start of period). Displayed as `since YYYY-MM` (falls back to `sponsor` when omitted). |
+| `until` | No | `nil` | Last active date (inclusive: `YYYY-MM-DD`, `YYYY-MM`, or `YYYY`, normalized to end of period). Expired sponsors are excluded from markup, checksums, and verification, and their rendered SVGs are pruned. |
 | `description` | No | `""` | Short tagline rendered on the third line (truncated to 40 characters + `…` on `:phone`) and appended to the `alt` attribute. |
 | `label` | No | kind short label | Optional custom left-side label for Shields.io-style small badges (defaults to `sponsor`, `compute`, `eng time`, or `services`). |
 | `color` | No | kind accent | Optional per-sponsor right-side color override for Shields.io-style small badges. |
@@ -262,6 +262,9 @@ Example custom theme (`sm-urb-design` dark-teal palette with `coin_metal: silver
 | `shield_style` | `"flat"` | Small badge style matching Shields.io: `"flat"`, `"flat-square"`, `"plastic"`, `"for-the-badge"`, or `"social"`. |
 | `fetch_logos` | `false` | Offline by default (local files and `data:` URIs only). Set `true` (or pass `--fetch-logos`) to download and embed remote `http(s)://` logos. |
 | `logo_cache` | `nil` | Optional directory used to cache downloaded remote logos across runs. |
+| `card_width` | `nil` (auto) | Optional fixed desktop SVG card width in pixels (`>= 160`) for uniform multi-column grids; long descriptions wrap cleanly across up to 2 lines. |
+| `card_height` | `nil` (auto) | Optional minimum desktop SVG card height in pixels (`>= 52`) so single-line and wrapped cards share identical row heights. |
+| `phone_width` | `nil` (auto) | Optional fixed phone SVG card width in pixels (`>= 140`) for full-width mobile stacks. |
 
 ### Badge Server & README Slot Configuration
 

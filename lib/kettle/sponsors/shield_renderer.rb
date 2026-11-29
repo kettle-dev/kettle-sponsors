@@ -64,22 +64,34 @@ module Kettle
         (text.to_s.length * char_px).ceil
       end
 
-      def logo_block(uri, x:, y:, size:, rx:, bg:)
+      def logo_width_for(uri, height:)
+        return 0 unless uri
+
+        ratio = LogoLoader.aspect_ratio(uri)
+        return height if ratio <= 1.35
+
+        (height * [ratio, 2.6].min).round
+      end
+
+      def logo_block(uri, x:, y:, size:, rx:, bg:, width: nil)
         return "" unless uri
 
+        w = width || size
         bg_rect = if bg.empty? || %w[none transparent].include?(bg.downcase)
           ""
         else
-          %(<rect x="#{x}" y="#{y}" width="#{size}" height="#{size}" rx="#{rx}" fill="#{esc(bg)}"/>)
+          %(<rect x="#{x}" y="#{y}" width="#{w}" height="#{size}" rx="#{rx}" fill="#{esc(bg)}"/>)
         end
         pad = (size * 0.12).round(1)
-        inner = (size - (pad * 2)).round(1)
-        %(#{bg_rect}<image x="#{(x + pad).round(1)}" y="#{(y + pad).round(1)}" width="#{inner}" height="#{inner}" href="#{esc(uri)}" preserveAspectRatio="xMidYMid meet"/>)
+        inner_w = (w - (pad * 2)).round(1)
+        inner_h = (size - (pad * 2)).round(1)
+        %(#{bg_rect}<image x="#{(x + pad).round(1)}" y="#{(y + pad).round(1)}" width="#{inner_w}" height="#{inner_h}" href="#{esc(uri)}" preserveAspectRatio="xMidYMid meet"/>)
       end
 
       def render_standard(label, msg, label_color, right_color, logo_uri, logo_bg, font_css, font_stack, height:, rx:, gradient:)
         logo_size = height - 6
-        logo_pad = logo_uri ? logo_size + 6 : 0
+        logo_w = logo_width_for(logo_uri, height: logo_size)
+        logo_pad = logo_uri ? logo_w + 6 : 0
         lw = text_width(label, char_px: 6.4) + 12 + logo_pad
         rw = text_width(msg, char_px: 6.4) + 12
         total = lw + rw
@@ -91,7 +103,7 @@ module Kettle
 
         grad_def, grad_rect = standard_gradient(gradient, total, height)
         style_tag = font_css.empty? ? "" : "<style>#{font_css}</style>"
-        logo_el = logo_block(logo_uri, x: 4, y: 3, size: logo_size, rx: 2, bg: logo_bg)
+        logo_el = logo_block(logo_uri, x: 4, y: 3, size: logo_size, width: logo_w, rx: 2, bg: logo_bg)
 
         <<~SVG
           <svg xmlns="http://www.w3.org/2000/svg" width="#{total}" height="#{height}" viewBox="0 0 #{total} #{height}" role="img" aria-label="#{esc(aria)}">
@@ -134,7 +146,8 @@ module Kettle
         up_msg = msg.upcase
         height = 28
         logo_size = 18
-        logo_pad = logo_uri ? logo_size + 8 : 0
+        logo_w = logo_width_for(logo_uri, height: logo_size)
+        logo_pad = logo_uri ? logo_w + 8 : 0
         lw = text_width(up_label, char_px: 7.4) + 18 + logo_pad
         rw = text_width(up_msg, char_px: 7.8) + 18
         total = lw + rw
@@ -142,7 +155,7 @@ module Kettle
         rx_pos = lw + (rw / 2.0)
         aria = "#{label}: #{msg}"
         style_tag = font_css.empty? ? "" : "<style>#{font_css}</style>"
-        logo_el = logo_block(logo_uri, x: 6, y: 5, size: logo_size, rx: 3, bg: logo_bg)
+        logo_el = logo_block(logo_uri, x: 6, y: 5, size: logo_size, width: logo_w, rx: 3, bg: logo_bg)
 
         <<~SVG
           <svg xmlns="http://www.w3.org/2000/svg" width="#{total}" height="#{height}" viewBox="0 0 #{total} #{height}" role="img" aria-label="#{esc(aria)}">
@@ -162,7 +175,8 @@ module Kettle
       def render_social(label, msg, logo_uri, logo_bg, font_css, font_stack)
         height = 20
         logo_size = 14
-        logo_pad = logo_uri ? logo_size + 6 : 0
+        logo_w = logo_width_for(logo_uri, height: logo_size)
+        logo_pad = logo_uri ? logo_w + 6 : 0
         lw = text_width(label, char_px: 6.8) + 12 + logo_pad
         rw = text_width(msg, char_px: 6.4) + 12
         gap = 6
@@ -171,7 +185,7 @@ module Kettle
         rx_pos = lw + gap + (rw / 2.0)
         aria = "#{label}: #{msg}"
         style_tag = font_css.empty? ? "" : "<style>#{font_css}</style>"
-        logo_el = logo_block(logo_uri, x: 4, y: 3, size: logo_size, rx: 2, bg: logo_bg)
+        logo_el = logo_block(logo_uri, x: 4, y: 3, size: logo_size, width: logo_w, rx: 2, bg: logo_bg)
 
         <<~SVG
           <svg xmlns="http://www.w3.org/2000/svg" width="#{total}" height="#{height}" viewBox="0 0 #{total} #{height}" role="img" aria-label="#{esc(aria)}">

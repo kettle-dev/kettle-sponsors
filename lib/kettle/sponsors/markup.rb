@@ -56,29 +56,31 @@ module Kettle
       #
       # @param sponsor [Sponsor]
       # @param base [String] URL or relative path holding +shield/<slug>.svg+
-      # @param linked [Boolean] whether to wrap the +<img>+ in +sponsor.href+ (default true)
+      # @param linked [Boolean] whether to wrap the +<img>+ in a link (default true)
+      # @param href [String, nil] explicit href override (e.g. shared section anchor)
       # @param _options [Hash] forward-compatible options
       # @return [String]
-      def shield(sponsor, base:, linked: true, **_options)
+      def shield(sponsor, base:, linked: true, href: nil, **_options)
         base = base.chomp("/")
         label = sponsor.label || Icons.shield_label(sponsor.kind)
         alt = CGI.escapeHTML("#{label}: #{sponsor.name}")
         img = %(<img src="#{base}/shield/#{sponsor.slug}.svg" alt="#{alt}">)
-        return img if !linked || sponsor.href.empty?
+        target = href || (linked ? sponsor.href : "")
+        return img if target.to_s.empty?
 
-        %(<a href="#{CGI.escapeHTML(sponsor.href)}">#{img}</a>)
+        %(<a href="#{CGI.escapeHTML(target)}">#{img}</a>)
       end
 
       # Build a single-line parade of compact Shields-style badges.
       #
-      # When +anchor+ is provided (for example +"#corporate-sponsorship"+), all
-      # active badges are wrapped in a single +<a href="...">...</a>+ group so
-      # clicking any small shield navigates to the lower sponsors section.
+      # When +anchor+ is provided (for example +"#corporate-sponsorship"+), each
+      # active badge links to +anchor+ (with spaces outside the +<a>+ tags so
+      # browsers do not render underlined spaces between badges).
       #
       # @param sponsors [Array<Sponsor>]
       # @param central_base [String]
       # @param local_base [String]
-      # @param anchor [String, nil] optional shared href/fragment wrapping the whole group
+      # @param anchor [String, nil] optional shared href/fragment for all shields
       # @param separator [String] string inserted between shields (default single space)
       # @param today [Date]
       # @param options [Hash] forward-compatible options
@@ -96,13 +98,15 @@ module Kettle
         return "" if active.empty?
 
         target_anchor = normalize_anchor(anchor)
-        linked = target_anchor.nil?
-        body = active.map do |s|
-          shield(s, base: s.local? ? local_base : central_base, linked: linked, **options)
+        active.map do |s|
+          shield(
+            s,
+            base: s.local? ? local_base : central_base,
+            linked: target_anchor.nil?,
+            href: target_anchor,
+            **options
+          )
         end.join(separator)
-        return body unless target_anchor
-
-        %(<a href="#{CGI.escapeHTML(target_anchor)}">#{body}</a>)
       end
 
       def dimension_attrs(width:, height:)

@@ -48,8 +48,8 @@ module Kettle
         @href = href.to_s.strip
         raise Error, "sponsor #{@name.inspect} has a non-http(s) link: #{@href.inspect}" unless @href.empty? || @href.match?(%r{\Ahttps?://}i)
 
-        @since = parse_date(since)
-        @until_date = parse_date(until_date)
+        @since = parse_date(since, bound: :start)
+        @until_date = parse_date(until_date, bound: :end)
         @description = description.to_s.strip
         @badge = (badge || "central").to_s
         raise Error, "sponsor #{@name.inspect} has unknown badge mode #{@badge.inspect}" unless BADGE_MODES.include?(@badge)
@@ -112,11 +112,22 @@ module Kettle
 
       private
 
-      def parse_date(value)
+      def parse_date(value, bound: :start)
         return if value.nil? || value.to_s.strip.empty?
         return value if value.is_a?(Date)
 
-        Date.parse(value.to_s)
+        str = value.to_s.strip
+        case str
+        when /\A(\d{4})-(\d{2})\z/
+          year = Regexp.last_match(1).to_i
+          month = Regexp.last_match(2).to_i
+          (bound == :end) ? Date.new(year, month, -1) : Date.new(year, month, 1)
+        when /\A(\d{4})\z/
+          year = Regexp.last_match(1).to_i
+          (bound == :end) ? Date.new(year, 12, 31) : Date.new(year, 1, 1)
+        else
+          Date.parse(str)
+        end
       rescue Date::Error
         raise Error, "sponsor #{name.inspect} has an invalid date: #{value.inspect}"
       end
