@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.0] - 2026-11-29
+
+- TAG: [v1.0.0][1.0.0t]
+- COVERAGE: 97.02% -- 1171/1207 lines in 21 files
+- BRANCH COVERAGE: 80.86% -- 414/512 branches in 21 files
+- 56.25% documented
+
+### Added
+
 - Canonical `.kettle/sponsors.yml` configuration file with one-time `Kettle::Sponsors::Migrator` (and `kettle-sponsors migrate` CLI subcommand) that moves and prunes legacy `.structuredmerge/kettle-jem.yml` sponsor keys while preserving comments (#6).
 - AST-addressable README slot injection (`Kettle::Sponsors::ReadmeUpdater` and `kettle-sponsors readme`) populating `<!-- kettle-sponsors:shields:start/end -->` and `<!-- kettle-sponsors:cards:start/end -->` via `Ast::Crispr::Replace` on `html_comment_block` (with marker fallback) (#6).
 - Central badge-server configuration (`Kettle::Sponsors::BadgeServer`, `server:` block, `KETTLE_SPONSORS_SERVER_*` ENV overrides) and `kettle-sponsors sync` subcommand (#6).
@@ -32,15 +51,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - Default animation mode changed to `always` (honoring `prefers-reduced-motion: reduce`), `Markup.badges` omits `width=` by default and supports `height:`/`width:` options, and `Verifier` checks `shield/<slug>.svg` URLs (#6).
 - `kettle-sponsors` and `--check` default `--out` to `readme.local_dir` from `.kettle/sponsors.yml` when `--out` is omitted (#7).
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - Anchored `Markup.shields` now wraps each shield individually in `<a href="#anchor">` separated by spaces outside the link so browsers do not render underlined spaces between badges (#7).
-
-### Security
 
 ## [0.1.1] - 2026-11-27
 
@@ -167,7 +180,9 @@ Please file a bug if you notice a violation of semantic versioning.
   setup-ruby Bundler install path for direct appraisal Gemfiles, avoiding rv
   lockfile parser failures on Git and path dependencies.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.1...v1.0.0
+[1.0.0t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v1.0.0
 [0.1.1]: https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.0...v0.1.1
 [0.1.1t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v0.1.1
 [0.1.0]: https://github.com/kettle-dev/kettle-sponsors/compare/76b3a01f826cb55ef42436774feacc1991c66971...v0.1.0

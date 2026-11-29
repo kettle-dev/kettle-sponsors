@@ -111,11 +111,13 @@
   <li>
 <strong>Configurable theme, colors &amp; subsetted fonts</strong> — Customize background, border, text, muted, description, logo tile backdrop, kind accents, metallic coin palette (<code>gold</code> / <code>silver</code>), CSS font stack (defaulting to <code>pboling/pboling</code>’s stack), and optional <code>pyftsubset</code>-subsetted embedded <code>@font-face</code> fonts.</li>
   <li>
-<strong>Kind-specific CSS animations</strong> — Optional <code>hover</code> or <code>always</code> animations (<code>financial</code> 3D metallic coins, <code>compute</code> ECG heartbeat pulse, <code>time</code> glowing keyboard, <code>services</code> interlocking gears), honoring <code>prefers-reduced-motion</code>.</li>
+<strong>Kind-specific CSS animations</strong> — Animated continuously by default (<code>animate: always</code>, with <code>hover</code> and <code>none</code> modes available; <code>financial</code> 3D metallic coins, <code>compute</code> ECG heartbeat pulse, <code>time</code> glowing keyboard, <code>services</code> interlocking gears), honoring <code>prefers-reduced-motion</code>.</li>
   <li>
-<strong>Central hosting by default, local opt-in</strong> — Serves from <code>https://logos.galtzo.com/assets/images/sponsors</code> by default, or renders locally into <code>docs/assets/images/sponsors</code> for <code>badge: local</code> sponsors.</li>
+<strong>Configurable badge server &amp; local opt-in</strong> — Serves from <code>https://logos.galtzo.com/assets/images/sponsors</code> by default, supports custom badge-server repositories (<code>sponsor_server</code> with local clone <code>path</code>, <code>dir</code>, <code>url</code>, and <code>asset_root</code>), or renders locally into <code>docs/assets/images/sponsors</code> for <code>badge: local</code> sponsors.</li>
   <li>
-<strong>Checksum-gated &amp; date-windowed</strong> — Tracks active sponsors and theme settings via <code>.checksum</code>, supports inclusive <code>since</code>/<code>until</code> windows, publishes deterministically to central registries (<code>kettle-sponsors publish</code>), verifies URLs on demand (<code>--verify</code>), and integrates as a <code>kettle-jem</code> plugin.</li>
+<strong>Badges-only README slot injection</strong> — Integrates as a <code>kettle-jem</code> plugin (or standalone via <code>kettle-sponsors readme</code>) using AST-addressable HTML comment blocks (<code>&lt;!-- kettle-sponsors:shields:start/end --&gt;</code> and <code>&lt;!-- kettle-sponsors:cards:start/end --&gt;</code>) without owning any README headings or prose.</li>
+  <li>
+<strong>Checksum-gated &amp; date-windowed</strong> — Tracks active sponsors and theme settings via <code>.checksum</code>, supports inclusive <code>since</code>/<code>until</code> windows, publishes and syncs deterministically to badge-server registries (<code>kettle-sponsors publish</code> / <code>sync</code>), and verifies desktop, phone, and shield URLs on demand (<code>--verify</code>).</li>
 </ul>
 
 <h2 id="-info-you-can-shake-a-stick-at">💡 Info you can shake a stick at</h2>
@@ -163,7 +165,7 @@
     <tr>
       <td>Source</td>
       <td>
-<a href="https://gitlab.com/kettle-dev/kettle-sponsors"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/kettle-dev/kettle-sponsors"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/kettle-dev/kettle-sponsors"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.744-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
+<a href="https://gitlab.com/kettle-dev/kettle-sponsors"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/kettle-dev/kettle-sponsors"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/kettle-dev/kettle-sponsors"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-1.207-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
 </td>
     </tr>
     <tr>
@@ -361,42 +363,55 @@ not covered by the generated CI or Appraisal matrix.</p>
   - kettle-sponsors
 </code></pre>
 
-<p>During bundled templating, <code>kettle-jem</code> calls <code>Kettle::Sponsors.register_kettle_jem_plugin(registrar)</code>, registering an <code>after_phase(:remaining_files)</code> hook. For any sponsor configured with <code>badge: local</code>, the plugin renders its desktop, phone, and shield SVGs into <code>docs/assets/images/sponsors</code> using any configured <code>readme.sponsor_theme</code> and records the generated files with <code>kettle-jem</code>. Central badges (<code>badge: central</code>, the default) require no local files because they are referenced by URL.</p>
+<p>During bundled templating, <code>kettle-jem</code> calls <code>Kettle::Sponsors.register_kettle_jem_plugin(registrar)</code>, registering an <code>after_phase(:remaining_files)</code> hook that:</p>
+
+<ol>
+  <li>Runs a one-time migration (<code>Kettle::Sponsors::Migrator.migrate!</code>) moving any legacy sponsor keys from <code>.structuredmerge/kettle-jem.yml</code> into <code>.kettle/sponsors.yml</code> and pruning them from <code>kettle-jem.yml</code> so config never drifts between two files.</li>
+  <li>Renders desktop, phone, and shield SVGs into <code>docs/assets/images/sponsors</code> for any sponsor configured with <code>badge: local</code> (using <code>theme:</code> from <code>.kettle/sponsors.yml</code>) and records the generated files with <code>kettle-jem</code>. Central badges (<code>badge: central</code>, the default) require no local files because they are referenced by URL.</li>
+  <li>Populates AST-addressable badge slots in <code>README.md</code> (when present) using <code>Ast::Crispr::Replace</code> on <code>html_comment_block</code> markers, leaving all headings and surrounding copy owned by <code>kettle-jem</code> (or the project):
+    <ul>
+      <li>
+<code>&lt;!-- kettle-sponsors:shields:start --&gt;</code> .. <code>&lt;!-- kettle-sponsors:shields:end --&gt;</code> — small Shields-style badges anchored as a group to <code>#corporate-sponsorship</code> by default.</li>
+      <li>
+<code>&lt;!-- kettle-sponsors:cards:start --&gt;</code> .. <code>&lt;!-- kettle-sponsors:cards:end --&gt;</code> — larger responsive animated sponsor cards.</li>
+    </ul>
+  </li>
+</ol>
 
 <h3 id="defining-sponsors">Defining Sponsors</h3>
 
-<p>Define sponsors under <code>readme.corporate_sponsors</code> (and optional theme settings under <code>readme.sponsor_theme</code>) in <code>.structuredmerge/kettle-jem.yml</code>:</p>
+<p><code>kettle-sponsors</code> reads its own independent config file at <code>.kettle/sponsors.yml</code> (with top-level <code>sponsors</code>, <code>theme</code>, <code>server</code>, and <code>readme</code> sections):</p>
 
-<pre class="code language-yaml"><code class="language-yaml">readme:
-  sponsor_theme:
-    animate: always
-    coin_metal: gold
-  corporate_sponsors:
-    - name: Acme Corp
-      target_href: https://acme.example
-      logo: docs/images/logos/acme-corp.svg
-      since: 2026-01-15
-      description: Cloud infrastructure
-      kind: financial
-      badge: local
-    - name: Northwind Labs
-      target_href: https://northwind.example
-      logo: docs/images/logos/northwind-labs.svg
-      since: 2026-06-01
-      description: Automated build pipelines and CI runners for open source
-      kind: compute
-      badge: local
-    - name: Cedar &amp; Pine
-      logo: docs/images/logos/cedar-pine.svg
-      since: 2026-03-01
-      description: Core maintainer hours
-      kind: time
-      badge: local
-    - name: Beacon OSS
-      target_href: https://beacon.example
-      logo: docs/images/logos/beacon-oss.svg
-      kind: services
-      badge: local
+<pre class="code language-yaml"><code class="language-yaml">theme:
+  animate: always
+  coin_metal: gold
+
+sponsors:
+  - name: Acme Corp
+    target_href: https://acme.example
+    logo: docs/images/logos/acme-corp.svg
+    since: 2026-01-15
+    description: Cloud infrastructure
+    kind: financial
+    badge: local
+  - name: Northwind Labs
+    target_href: https://northwind.example
+    logo: docs/images/logos/northwind-labs.svg
+    since: 2026-06-01
+    description: Automated build pipelines and CI runners for open source
+    kind: compute
+    badge: local
+  - name: Cedar &amp; Pine
+    logo: docs/images/logos/cedar-pine.svg
+    since: 2026-03-01
+    description: Core maintainer hours
+    kind: time
+    badge: local
+  - name: Beacon OSS
+    target_href: https://beacon.example
+    logo: docs/images/logos/beacon-oss.svg
+    kind: services
+    badge: local
 </code></pre>
 
 <h4 id="sponsor-entry-fields">Sponsor Entry Fields</h4>
@@ -418,15 +433,13 @@ not covered by the generated CI or Appraisal matrix.</p>
       <td>Sponsor display name (non-empty). Normalized to a lowercase hyphenated slug; duplicate slugs raise <code>Kettle::Sponsors::Error</code>.</td>
     </tr>
     <tr>
-      <td>
-<code>target_href</code> (alias: <code>url</code>)</td>
+      <td><code>target_href</code></td>
       <td>No</td>
       <td><code>""</code></td>
       <td>Destination link URL (<code>http://</code> or <code>https://</code>). When omitted, markup renders <code>&lt;picture&gt;</code> / <code>&lt;img&gt;</code> without an <code>&lt;a&gt;</code> wrapper.</td>
     </tr>
     <tr>
-      <td>
-<code>logo</code> (aliases: <code>image_src</code>, <code>img_src</code>)</td>
+      <td><code>logo</code></td>
       <td>No</td>
       <td><code>nil</code></td>
       <td>Local image path (<code>.svg</code>, <code>.png</code>, <code>.jpg</code>, <code>.webp</code>), <code>data:image/...</code> URI, or <code>http(s)://</code> URL (fetched only when <code>fetch_logos: true</code>). Embedded as a <code>data:</code> URI inside the SVG.</td>
@@ -441,13 +454,13 @@ not covered by the generated CI or Appraisal matrix.</p>
       <td><code>since</code></td>
       <td>No</td>
       <td><code>nil</code></td>
-      <td>First active date (inclusive, ISO 8601 <code>YYYY-MM-DD</code>). Displayed as <code>since YYYY-MM</code> (falls back to <code>sponsor</code> when omitted).</td>
+      <td>First active date (inclusive: <code>YYYY-MM-DD</code>, <code>YYYY-MM</code>, or <code>YYYY</code>, normalized to start of period). Displayed as <code>since YYYY-MM</code> (falls back to <code>sponsor</code> when omitted).</td>
     </tr>
     <tr>
       <td><code>until</code></td>
       <td>No</td>
       <td><code>nil</code></td>
-      <td>Last active date (inclusive, ISO 8601 <code>YYYY-MM-DD</code>). Expired sponsors are excluded from markup, checksums, and verification, and their rendered SVGs are pruned.</td>
+      <td>Last active date (inclusive: <code>YYYY-MM-DD</code>, <code>YYYY-MM</code>, or <code>YYYY</code>, normalized to end of period). Expired sponsors are excluded from markup, checksums, and verification, and their rendered SVGs are pruned.</td>
     </tr>
     <tr>
       <td><code>description</code></td>
@@ -532,29 +545,28 @@ not covered by the generated CI or Appraisal matrix.</p>
 
 <h3 id="theme-colors-fonts--animations">Theme, Colors, Fonts &amp; Animations</h3>
 
-<p>Configure global visual defaults under <code>readme.sponsor_theme</code> (or top-level <code>sponsor_theme:</code> / <code>theme:</code> in standalone registries):</p>
+<p>Configure global visual defaults under top-level <code>theme:</code> in <code>.kettle/sponsors.yml</code>:</p>
 
-<pre class="code language-yaml"><code class="language-yaml">readme:
-  sponsor_theme:
-    background: &quot;#14211f&quot;
-    border: &quot;#25403c&quot;
-    text: &quot;#f4efe4&quot;
-    muted: &quot;#8fa6a1&quot;
-    description: &quot;#c8d6d3&quot;
-    logo_background: &quot;#ffffff&quot;
-    coin_metal: silver
-    label_color: &quot;#555555&quot;
-    font: &quot;system-ui,-apple-system,&#39;Segoe UI&#39;,Roboto,sans-serif&quot;
-    font_file: assets/fonts/Inter-Regular.ttf
-    animate: hover
-    shield_style: flat
-    fetch_logos: false
-    logo_cache: tmp/sponsor-logos
-    accents:
-      financial: &quot;#3fb950&quot;
-      compute: &quot;#58a6ff&quot;
-      time: &quot;#d2a8ff&quot;
-      services: &quot;#f0883e&quot;
+<pre class="code language-yaml"><code class="language-yaml">theme:
+  background: &quot;#14211f&quot;
+  border: &quot;#25403c&quot;
+  text: &quot;#f4efe4&quot;
+  muted: &quot;#8fa6a1&quot;
+  description: &quot;#c8d6d3&quot;
+  logo_background: &quot;#ffffff&quot;
+  coin_metal: silver
+  label_color: &quot;#555555&quot;
+  font: &quot;system-ui,-apple-system,&#39;Segoe UI&#39;,Roboto,sans-serif&quot;
+  font_file: assets/fonts/Inter-Regular.ttf
+  animate: hover
+  shield_style: flat
+  fetch_logos: false
+  logo_cache: tmp/sponsor-logos
+  accents:
+    financial: &quot;#3fb950&quot;
+    compute: &quot;#58a6ff&quot;
+    time: &quot;#d2a8ff&quot;
+    services: &quot;#f0883e&quot;
 </code></pre>
 
 <p>Example custom theme (<code>sm-urb-design</code> dark-teal palette with <code>coin_metal: silver</code>):</p>
@@ -639,8 +651,8 @@ not covered by the generated CI or Appraisal matrix.</p>
     </tr>
     <tr>
       <td><code>animate</code></td>
-      <td><code>"none"</code></td>
-      <td>Kind-specific animation mode: <code>"none"</code>, <code>"hover"</code> (triggers on <code>svg:hover</code> — works for inline SVGs / <code>&lt;object&gt;</code> web embeds), or <code>"always"</code> (runs continuously — works inside GitHub README <code>&lt;img&gt;</code> tags, where browsers disable <code>:hover</code>). All animations honor <code>prefers-reduced-motion: reduce</code>.</td>
+      <td><code>"always"</code></td>
+      <td>Kind-specific animation mode: <code>"always"</code> (default — runs continuously inside GitHub README <code>&lt;img&gt;</code> tags, where browsers disable <code>:hover</code>), <code>"hover"</code> (triggers on <code>svg:hover</code> — ideal for inline SVGs / <code>&lt;object&gt;</code> web embeds), or <code>"none"</code>. All animations honor <code>prefers-reduced-motion: reduce</code>.</td>
     </tr>
     <tr>
       <td><code>shield_style</code></td>
@@ -657,25 +669,50 @@ not covered by the generated CI or Appraisal matrix.</p>
       <td><code>nil</code></td>
       <td>Optional directory used to cache downloaded remote logos across runs.</td>
     </tr>
+    <tr>
+      <td><code>card_width</code></td>
+      <td>
+<code>nil</code> (auto)</td>
+      <td>Optional fixed desktop SVG card width in pixels (<code>&gt;= 160</code>) for uniform multi-column grids; long descriptions wrap cleanly across up to 2 lines.</td>
+    </tr>
+    <tr>
+      <td><code>card_height</code></td>
+      <td>
+<code>nil</code> (auto)</td>
+      <td>Optional minimum desktop SVG card height in pixels (<code>&gt;= 52</code>) so single-line and wrapped cards share identical row heights.</td>
+    </tr>
+    <tr>
+      <td><code>phone_width</code></td>
+      <td>
+<code>nil</code> (auto)</td>
+      <td>Optional fixed phone SVG card width in pixels (<code>&gt;= 140</code>) for full-width mobile stacks.</td>
+    </tr>
   </tbody>
 </table>
 
-<h4 id="supported-config-file-formats">Supported Config File Formats</h4>
+<h3 id="badge-server--readme-slot-configuration">Badge Server &amp; README Slot Configuration</h3>
 
-<p><code>Kettle::Sponsors::Config.load(path)</code> accepts both <code>kettle-jem</code> configs and standalone registry YAML files, looking up the sponsor array in the following order:</p>
+<p>Configure a custom badge-server project (such as a local clone of <code>galtzo-floss/logos</code> hosted at <code>logos.galtzo.com</code>) under top-level <code>server:</code>, and optional README badge-slot layout settings under top-level <code>readme:</code> in <code>.kettle/sponsors.yml</code>:</p>
 
-<ol>
-  <li>
-<code>sponsors</code> — standalone central registry format (written by <code>kettle-sponsors publish</code>)</li>
-  <li>
-<code>readme.corporate_sponsors</code> — standard <code>.structuredmerge/kettle-jem.yml</code> format</li>
-  <li>
-<code>sponsorships.corporate</code> — alternate nested format</li>
-  <li>
-<code>corporate_sponsors</code> — top-level shorthand</li>
-</ol>
+<pre class="code language-yaml"><code class="language-yaml">server:
+  url: https://logos.galtzo.com          # ENV: KETTLE_SPONSORS_SERVER_URL
+  asset_root: assets/images/sponsors     # ENV: KETTLE_SPONSORS_SERVER_ASSET_ROOT
+  path: ../logos                         # ENV: KETTLE_SPONSORS_SERVER_PATH
+  dir: docs/assets/images/sponsors       # ENV: KETTLE_SPONSORS_SERVER_DIR
+  registry: sponsors.yml                 # ENV: KETTLE_SPONSORS_SERVER_REGISTRY
 
-<p><code>Kettle::Sponsors::Config.load_theme(path)</code> reads <code>readme.sponsor_theme</code>, <code>sponsor_theme</code>, or <code>theme</code>. If <code>path</code> does not exist, <code>Config.load</code> returns <code>[]</code> and <code>Config.load_theme</code> returns default <code>Theme.new</code>.</p>
+readme:
+  shields_anchor: &quot;#corporate-sponsorship&quot; # set false to link each shield to sponsor.href
+  card_height: 64                          # optional uniform HTML height for cards
+  # card_width: 25%                        # optional HTML width (omitted by default)
+  # local_dir: docs/assets/images/sponsors # optional local badge directory override
+</code></pre>
+
+<p>When <code>url</code> and <code>asset_root</code> are configured, central badges resolve to <code>&lt;url&gt;/&lt;asset_root&gt;/...</code> (or set <code>base_url</code> / <code>KETTLE_SPONSORS_SERVER_BASE_URL</code> directly). When <code>path</code> is configured, <code>kettle-sponsors publish</code> defaults <code>--registry</code> to <code>&lt;path&gt;/&lt;registry&gt;</code>, and <code>kettle-sponsors sync</code> both updates the registry and renders SVGs directly into <code>&lt;path&gt;/&lt;dir&gt;</code>.</p>
+
+<h4 id="legacy-config-migration">Legacy Config Migration</h4>
+
+<p><code>Kettle::Sponsors::Config</code> reads only the canonical <code>.kettle/sponsors.yml</code> schema (<code>sponsors</code>, <code>theme</code>, <code>server</code>, <code>readme</code>) and never silently reads legacy keys. Legacy sponsor configuration in <code>.structuredmerge/kettle-jem.yml</code> (<code>readme.corporate_sponsors</code>, <code>readme.sponsor_theme</code>, <code>readme.sponsor_server</code>, <code>readme.sponsor_badges</code>, plus <code>url</code>/<code>image_src</code>/<code>img_src</code>) is handled through a single one-time migrator (<code>Kettle::Sponsors::Migrator.migrate!</code> / <code>kettle-sponsors migrate</code>), which writes <code>.kettle/sponsors.yml</code> and prunes the migrated keys from <code>.structuredmerge/kettle-jem.yml</code> while preserving comments and unrelated config. Both the <code>kettle-jem</code> plugin and default CLI runs migrate first before reading <code>.kettle/sponsors.yml</code>.</p>
 
 <h4 id="defaults--constants">Defaults &amp; Constants</h4>
 
@@ -690,8 +727,13 @@ not covered by the generated CI or Appraisal matrix.</p>
   <tbody>
     <tr>
       <td><code>Kettle::Sponsors::CONFIG_PATH</code></td>
+      <td><code>".kettle/sponsors.yml"</code></td>
+      <td>Canonical config path for the CLI and <code>kettle-jem</code> plugin.</td>
+    </tr>
+    <tr>
+      <td><code>Kettle::Sponsors::LEGACY_CONFIG_PATH</code></td>
       <td><code>".structuredmerge/kettle-jem.yml"</code></td>
-      <td>Default config path for the CLI and <code>kettle-jem</code> plugin.</td>
+      <td>Legacy path migrated once into <code>CONFIG_PATH</code> and pruned by <code>Migrator</code>.</td>
     </tr>
     <tr>
       <td><code>Kettle::Sponsors::LOCAL_DIR</code></td>
@@ -742,31 +784,50 @@ not covered by the generated CI or Appraisal matrix.</p>
 
 <h4 id="verify-central-badge-urls">Verify Central Badge URLs</h4>
 
-<p>Perform an opt-in HTTP <code>HEAD</code> check against the desktop and phone SVG URLs for every active central sponsor:</p>
+<p>Perform an opt-in HTTP <code>HEAD</code> check against the desktop, phone, and shield SVG URLs for every active central sponsor (using the configured <code>sponsor_server.base_url</code>):</p>
 
 <pre class="code language-console"><code class="language-console">bundle exec kettle-sponsors --verify
 </code></pre>
 
 <p>Prints <code>ok      &lt;url&gt;</code> or <code>MISSING &lt;url&gt;</code> for each badge URL. Exits <code>0</code> if all are reachable, or <code>1</code> if any are missing or unreachable.</p>
 
-<h4 id="publish-to-a-central-registry">Publish to a Central Registry</h4>
+<h4 id="publish-or-sync-to-a-badge-server-repository">Publish or Sync to a Badge-Server Repository</h4>
 
-<p>Merge sponsors from a project or family config into a central registry YAML file (such as the input registry for <code>logos.galtzo.com</code>):</p>
+<p>Merge sponsors from <code>.kettle/sponsors.yml</code> (or <code>--from PATH</code>) into a central registry YAML file (defaulting <code>--registry</code> to <code>server.registry_path</code> when <code>server.path</code> or <code>--server-path</code> is configured):</p>
 
-<pre class="code language-console"><code class="language-console">bundle exec kettle-sponsors publish --from .structuredmerge/kettle-jem.yml --registry path/to/sponsors.yml
+<pre class="code language-console"><code class="language-console">bundle exec kettle-sponsors publish --registry path/to/sponsors.yml
+</code></pre>
+
+<p>Publish AND render the merged registry directly into a local badge-server clone’s output directory in one step:</p>
+
+<pre class="code language-console"><code class="language-console">bundle exec kettle-sponsors sync --server-path ../logos
 </code></pre>
 
 <p>Entries are merged by slug (incoming wins), registry-only entries are preserved, output is sorted by slug, and <code>nil</code>/blank fields plus default <code>badge: central</code> / <code>kind: financial</code> are omitted. Repeated runs with no changes are a no-op (<code>registry unchanged</code>).</p>
 
+<h4 id="migrate-legacy-configuration">Migrate Legacy Configuration</h4>
+
+<p>Migrate legacy sponsor keys out of <code>.structuredmerge/kettle-jem.yml</code> into <code>.kettle/sponsors.yml</code> (also runs automatically before default CLI runs and <code>kettle-jem</code> plugin execution):</p>
+
+<pre class="code language-console"><code class="language-console">bundle exec kettle-sponsors migrate
+</code></pre>
+
+<h4 id="update-readme-badge-slots">Update README Badge Slots</h4>
+
+<p>Populate <code>&lt;!-- kettle-sponsors:shields:start/end --&gt;</code> and <code>&lt;!-- kettle-sponsors:cards:start/end --&gt;</code> in any Markdown file (also runs automatically during <code>kettle-jem</code> templating):</p>
+
+<pre class="code language-console"><code class="language-console">bundle exec kettle-sponsors readme --readme README.md --height 64
+</code></pre>
+
 <h4 id="cli-options--exit-codes">CLI Options &amp; Exit Codes</h4>
 
-<pre class="code language-text"><code class="language-text">Usage: kettle-sponsors [options]
-        --config PATH                kettle-jem.yml or registry (default .structuredmerge/kettle-jem.yml)
+<pre class="code language-text"><code class="language-text">Usage: kettle-sponsors [migrate|publish|sync|readme] [options]
+        --config PATH                sponsors config or registry (default .kettle/sponsors.yml)
         --out DIR                    output directory (default docs/assets/images/sponsors)
         --check                      exit 1 if badges are stale, 0 if current
         --verify                     HEAD-check central badge URLs (network)
-        --from PATH                  publish: source config with sponsors
-        --registry PATH              publish: registry file to merge into
+        --from PATH                  migrate/publish/sync: source config with sponsors
+        --registry PATH              publish/sync: registry file to merge into
         --force                      render even when unchanged
         --fetch-logos                fetch remote http(s) logo URLs and embed them
         --animate MODE               animation mode: none, hover, always
@@ -774,29 +835,44 @@ not covered by the generated CI or Appraisal matrix.</p>
         --font STACK                 CSS font-family stack
         --font-file PATH             font file to subset via pyftsubset and embed
         --coin-metal METAL           financial coin style: gold, silver
+        --server-path PATH           local clone path of badge-server repo (e.g. ../logos)
+        --server-dir DIR             output directory inside badge-server repo
+        --server-url URL             public origin URL of badge-server site
+        --asset-root PATH            URL path prefix where badge-server exposes assets
+        --base-url URL               explicit public base URL override for central badges
+        --readme PATH                readme: path to README file (default README.md)
+        --anchor ANCHOR              readme: shared anchor for shields group (&#39;none&#39; for per-sponsor links)
+        --height HEIGHT              readme: uniform HTML height attribute for card badges
+        --width WIDTH                readme: HTML width attribute for card badges
 </code></pre>
 
 <ul>
-  <li>Exit <code>0</code>: Success (rendered, up to date, all verified URLs reachable, or registry published).</li>
+  <li>Exit <code>0</code>: Success (rendered, up to date, all verified URLs reachable, migrated, registry published/synced, or README updated).</li>
   <li>Exit <code>1</code>: Badges are stale (<code>--check</code>) or one or more central URLs failed verification (<code>--verify</code>).</li>
   <li>Exit <code>2</code>: Configuration error (<code>Kettle::Sponsors::Error</code>) or invalid CLI options.</li>
 </ul>
 
 <h3 id="ruby-api">Ruby API</h3>
 
-<h4 id="load-sponsors--theme-and-build-readme-markup">Load Sponsors &amp; Theme and Build README Markup</h4>
+<h4 id="load-sponsors-theme--server-and-build-readme-markup">Load Sponsors, Theme &amp; Server and Build README Markup</h4>
 
 <pre class="code language-ruby"><code class="language-ruby">require &quot;kettle/sponsors&quot;
 
-loaded   = Kettle::Sponsors::Config.load_all(&quot;.structuredmerge/kettle-jem.yml&quot;)
+Kettle::Sponsors::Migrator.migrate!(project_root: Dir.pwd)
+
+loaded   = Kettle::Sponsors::Config.load_all(&quot;.kettle/sponsors.yml&quot;)
 sponsors = loaded[:sponsors]
 theme    = loaded[:theme]
+server   = loaded[:server]
 
-# Responsive &lt;a href&gt;&lt;picture&gt;...&lt;/picture&gt;&lt;/a&gt; card grid for active sponsors
-cards_html = Kettle::Sponsors::Markup.badges(sponsors, width: &quot;25%&quot;, today: Date.today)
+# Responsive &lt;a href&gt;&lt;picture&gt;...&lt;/picture&gt;&lt;/a&gt; card grid with optional uniform height
+cards_html = Kettle::Sponsors::Markup.badges(sponsors, central_base: server.base_url, height: 64, today: Date.today)
 
-# Single-line Shields.io-style badge parade for top-of-README
-parade_html = Kettle::Sponsors::Markup.shields(sponsors, today: Date.today)
+# Single-line Shields.io-style badge parade anchored as a group to #corporate-sponsorship
+parade_html = Kettle::Sponsors::Markup.shields(sponsors, central_base: server.base_url, anchor: &quot;#corporate-sponsorship&quot;, today: Date.today)
+
+# Update AST-addressable badge slots in README.md in place (returns true when changed)
+Kettle::Sponsors::ReadmeUpdater.update_file(&quot;README.md&quot;, sponsors: sponsors, server: server, card_height: 64)
 </code></pre>
 
 <h4 id="hybrid-desktop-vs-phone-variants">Hybrid Desktop vs. Phone Variants</h4>
@@ -909,7 +985,7 @@ stale = Kettle::Sponsors::Renderer.stale?(sponsors, out: Kettle::Sponsors::LOCAL
 
 <pre class="code language-ruby"><code class="language-ruby"># Merge sponsors into a central registry file (returns true if the file changed)
 changed = Kettle::Sponsors::Registry.publish(
-  from: &quot;.structuredmerge/kettle-jem.yml&quot;,
+  from: &quot;.kettle/sponsors.yml&quot;,
   registry: &quot;sponsors.yml&quot;
 )
 

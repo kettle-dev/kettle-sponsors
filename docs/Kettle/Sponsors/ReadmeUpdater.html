@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>
+  Module: Kettle::Sponsors::ReadmeUpdater
+  
+    &mdash; Documentation by YARD 0.9.46
+  
+</title>
+
+  <link rel="stylesheet" href="../../css/style.css" type="text/css">
+
+  <link rel="stylesheet" href="../../css/common.css" type="text/css">
+
+<script type="text/javascript">
+  pathId = "Kettle::Sponsors::ReadmeUpdater";
+  relpath = '../../';
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="../../js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="../../js/app.js"></script>
+
+
+  </head>
+  <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
+    <div class="nav_wrap">
+      <iframe id="nav" src="../../class_list.html?1"></iframe>
+      <div id="resizer"></div>
+    </div>
+
+    <div id="main" tabindex="-1">
+      <div id="header">
+        <div id="menu">
+  
+    <a href="../../_index.html">Index (R)</a> &raquo;
+    <span class='title'><span class='object_link'><a href="../../Kettle.html" title="Kettle (module)">Kettle</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../Sponsors.html" title="Kettle::Sponsors (module)">Sponsors</a></span></span>
+     &raquo; 
+    <span class="title">ReadmeUpdater</span>
+  
+</div>
+
+        <div id="search">
+  
+    <a class="full_list_link" id="class_list_link"
+        href="../../class_list.html">
+
+        <svg width="24" height="24">
+          <rect x="0" y="4" width="24" height="4" rx="1" ry="1"></rect>
+          <rect x="0" y="12" width="24" height="4" rx="1" ry="1"></rect>
+          <rect x="0" y="20" width="24" height="4" rx="1" ry="1"></rect>
+        </svg>
+    </a>
+  
+</div>
+        <div class="clear"></div>
+      </div>
+
+      <div id="content"><h1>Module: Kettle::Sponsors::ReadmeUpdater
+  
+  
+  
+</h1>
+<div class="box_info">
+  
+
+  
+  
+  
+  
+  
+
+  
+
+  
+  <dl>
+    <dt>Defined in:</dt>
+    <dd>lib/kettle/sponsors/readme_updater.rb
+</dd>
+  </dl>
+  
+</div>
+
+<h2>Overview</h2><div class="docstring">
+  <div class="discussion">
+    <p>Injects sponsor badge markup into AST-addressable HTML comment slots in a<br />
+Markdown file (such as +README.md+), leaving all headings and surrounding<br />
+copy untouched.</p>
+
+<p>Supported slots:</p>
+<ul>
+  <li>+<!-- kettle-sponsors:shields:start -->+ .. +<!-- kettle-sponsors:shields:end -->+<br />
+(compact small shields, anchored as a group to +anchor+ by default)</li>
+  <li>+<!-- kettle-sponsors:cards:start -->+ .. +<!-- kettle-sponsors:cards:end -->+<br />
+(responsive desktop/phone animated sponsor cards)</li>
+</ul>
+
+<p>Uses +Ast::Crispr::Replace+ with +Ast::Crispr::Markdown::Markly+ when<br />
+available (inside +kettle-jem+), and falls back to exact marker-line<br />
+replacement for standalone non-+kettle-jem+ usage.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div>
+  
+    <h2>
+      Constant Summary
+      <small><a href="#" class="constants_summary_toggle">collapse</a></small>
+    </h2>
+
+    <dl class="constants">
+      
+        <dt id="SHIELDS_SLOT-constant" class="">SHIELDS_SLOT =
+          
+        </dt>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>kettle-sponsors:shields</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+      
+        <dt id="CARDS_SLOT-constant" class="">CARDS_SLOT =
+          
+        </dt>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>kettle-sponsors:cards</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+      
+        <dt id="DEFAULT_ANCHOR-constant" class="">DEFAULT_ANCHOR =
+          
+        </dt>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>#corporate-sponsorship</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+      
+    </dl>
+  
+
+
+
+
+
+
+
+  
+    <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
+
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#ast_crispr_markdown_available%3F-class_method" title="ast_crispr_markdown_available? (class method)">.<strong>ast_crispr_markdown_available?</strong>  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#format_slot-class_method" title="format_slot (class method)">.<strong>format_slot</strong>(start_text, end_text, body)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#replace_slot-class_method" title="replace_slot (class method)">.<strong>replace_slot</strong>(content, slot, body, source_label: &quot;README.md&quot;)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#replace_with_ast_crispr-class_method" title="replace_with_ast_crispr (class method)">.<strong>replace_with_ast_crispr</strong>(content, start_text, end_text, replacement, source_label:)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#replace_with_markers-class_method" title="replace_with_markers (class method)">.<strong>replace_with_markers</strong>(content, start_text, end_text, replacement)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#update_content-class_method" title="update_content (class method)">.<strong>update_content</strong>(content, sponsors:, server: BadgeServer.new, central_base: nil, local_base: LOCAL_DIR, anchor: DEFAULT_ANCHOR, card_width: nil, card_height: nil, today: Date.today, source_label: &quot;README.md&quot;, **_options)  &#x21d2; String </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Return updated Markdown content with sponsor badge slots populated.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#update_file-class_method" title="update_file (class method)">.<strong>update_file</strong>(path, **options)  &#x21d2; Boolean </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Update sponsor badge slots in +path+ on disk if any slot content changes.</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+    
+  
+
+
+
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="ast_crispr_markdown_available?-class_method">
+  
+    .<strong>ast_crispr_markdown_available?</strong>  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+112
+113
+114
+115
+116
+117
+118
+119
+120</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 112</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_ast_crispr_markdown_available?'>ast_crispr_markdown_available?</span>
+  <span class='kw'>return</span> <span class='kw'>true</span> <span class='kw'>if</span> <span class='kw'>defined?</span><span class='lparen'>(</span><span class='const'>Ast</span><span class='op'>::</span><span class='const'>Crispr</span><span class='op'>::</span><span class='const'>Replace</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='kw'>defined?</span><span class='lparen'>(</span><span class='const'>Ast</span><span class='op'>::</span><span class='const'>Crispr</span><span class='op'>::</span><span class='const'>Markdown</span><span class='op'>::</span><span class='const'>Markly</span><span class='op'>::</span><span class='const'>Selectors</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_require'>require</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>ast/crispr</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_require'>require</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>ast/crispr/markdown/markly</span><span class='tstring_end'>&quot;</span></span>
+  <span class='kw'>true</span>
+<span class='kw'>rescue</span> <span class='const'>LoadError</span>
+  <span class='kw'>false</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="format_slot-class_method">
+  
+    .<strong>format_slot</strong>(start_text, end_text, body)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+103
+104
+105
+106
+107
+108
+109
+110</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 103</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_format_slot'>format_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_open_comment'>open_comment</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;!-- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_start_text'>start_text</span><span class='embexpr_end'>}</span><span class='tstring_content'> --&gt;</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_close_comment'>close_comment</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;!-- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_end_text'>end_text</span><span class='embexpr_end'>}</span><span class='tstring_content'> --&gt;</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_trimmed'>trimmed</span> <span class='op'>=</span> <span class='id identifier rubyid_body'>body</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span>
+  <span class='kw'>return</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_open_comment'>open_comment</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_close_comment'>close_comment</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_trimmed'>trimmed</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+
+  <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_open_comment'>open_comment</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_trimmed'>trimmed</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_close_comment'>close_comment</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="replace_slot-class_method">
+  
+    .<strong>replace_slot</strong>(content, slot, body, source_label: &quot;README.md&quot;)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 91</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_replace_slot'>replace_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_slot'>slot</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>README.md</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_start_text'>start_text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_slot'>slot</span><span class='embexpr_end'>}</span><span class='tstring_content'>:start</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_end_text'>end_text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_slot'>slot</span><span class='embexpr_end'>}</span><span class='tstring_content'>:end</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_replacement'>replacement</span> <span class='op'>=</span> <span class='id identifier rubyid_format_slot'>format_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span>
+
+  <span class='kw'>if</span> <span class='id identifier rubyid_ast_crispr_markdown_available?'>ast_crispr_markdown_available?</span>
+    <span class='id identifier rubyid_replace_with_ast_crispr'>replace_with_ast_crispr</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='id identifier rubyid_source_label'>source_label</span><span class='rparen'>)</span>
+  <span class='kw'>else</span>
+    <span class='id identifier rubyid_replace_with_markers'>replace_with_markers</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="replace_with_ast_crispr-class_method">
+  
+    .<strong>replace_with_ast_crispr</strong>(content, start_text, end_text, replacement, source_label:)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 122</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_replace_with_ast_crispr'>replace_with_ast_crispr</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='comma'>,</span> <span class='label'>source_label:</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_actor'>actor</span> <span class='op'>=</span> <span class='const'>Ast</span><span class='op'>::</span><span class='const'>Crispr</span><span class='op'>::</span><span class='const'>Replace</span><span class='period'>.</span><span class='id identifier rubyid_call'>call</span><span class='lparen'>(</span>
+    <span class='label'>content:</span> <span class='id identifier rubyid_content'>content</span><span class='comma'>,</span>
+    <span class='label'>target:</span> <span class='const'>Ast</span><span class='op'>::</span><span class='const'>Crispr</span><span class='op'>::</span><span class='const'>Markdown</span><span class='op'>::</span><span class='const'>Markly</span><span class='op'>::</span><span class='const'>Selectors</span><span class='period'>.</span><span class='id identifier rubyid_html_comment_block'>html_comment_block</span><span class='lparen'>(</span>
+      <span class='label'>start_text:</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span>
+      <span class='label'>end_text:</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span>
+      <span class='label'>span:</span> <span class='symbol'>:outermost</span><span class='comma'>,</span>
+      <span class='label'>include_trailing_gap:</span> <span class='kw'>false</span><span class='comma'>,</span>
+      <span class='label'>limit:</span> <span class='lbrace'>{</span><span class='label'>none_or_one:</span> <span class='kw'>true</span><span class='rbrace'>}</span>
+    <span class='rparen'>)</span><span class='comma'>,</span>
+    <span class='label'>replacement:</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='comma'>,</span>
+    <span class='label'>source_label:</span> <span class='id identifier rubyid_source_label'>source_label</span>
+  <span class='rparen'>)</span>
+  <span class='id identifier rubyid_actor'>actor</span><span class='period'>.</span><span class='id identifier rubyid_match_count'>match_count</span><span class='period'>.</span><span class='id identifier rubyid_positive?'>positive?</span> <span class='op'>?</span> <span class='id identifier rubyid_actor'>actor</span><span class='period'>.</span><span class='id identifier rubyid_updated_content'>updated_content</span> <span class='op'>:</span> <span class='id identifier rubyid_content'>content</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="replace_with_markers-class_method">
+  
+    .<strong>replace_with_markers</strong>(content, start_text, end_text, replacement)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 138</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_replace_with_markers'>replace_with_markers</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_open_line'>open_line</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;!-- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_start_text'>start_text</span><span class='embexpr_end'>}</span><span class='tstring_content'> --&gt;</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_close_line'>close_line</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;!-- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_end_text'>end_text</span><span class='embexpr_end'>}</span><span class='tstring_content'> --&gt;</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_lines'>lines</span> <span class='op'>=</span> <span class='id identifier rubyid_content'>content</span><span class='period'>.</span><span class='id identifier rubyid_lines'>lines</span>
+  <span class='id identifier rubyid_start_idx'>start_idx</span> <span class='op'>=</span> <span class='id identifier rubyid_lines'>lines</span><span class='period'>.</span><span class='id identifier rubyid_index'>index</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_line'>line</span><span class='op'>|</span> <span class='id identifier rubyid_line'>line</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span> <span class='op'>==</span> <span class='id identifier rubyid_open_line'>open_line</span> <span class='rbrace'>}</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_content'>content</span> <span class='kw'>unless</span> <span class='id identifier rubyid_start_idx'>start_idx</span>
+
+  <span class='id identifier rubyid_end_idx'>end_idx</span> <span class='op'>=</span> <span class='id identifier rubyid_lines'>lines</span><span class='period'>.</span><span class='id identifier rubyid_rindex'>rindex</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_line'>line</span><span class='op'>|</span> <span class='id identifier rubyid_line'>line</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span> <span class='op'>==</span> <span class='id identifier rubyid_close_line'>close_line</span> <span class='rbrace'>}</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_content'>content</span> <span class='kw'>unless</span> <span class='id identifier rubyid_end_idx'>end_idx</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_end_idx'>end_idx</span> <span class='op'>&gt;=</span> <span class='id identifier rubyid_start_idx'>start_idx</span>
+
+  <span class='id identifier rubyid_trailing_newline'>trailing_newline</span> <span class='op'>=</span> <span class='id identifier rubyid_lines'>lines</span><span class='lbracket'>[</span><span class='id identifier rubyid_end_idx'>end_idx</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_end_with?'>end_with?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_block'>block</span> <span class='op'>=</span> <span class='id identifier rubyid_trailing_newline'>trailing_newline</span> <span class='op'>?</span> <span class='id identifier rubyid_replacement'>replacement</span> <span class='op'>:</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='period'>.</span><span class='id identifier rubyid_chomp'>chomp</span>
+  <span class='lparen'>(</span><span class='id identifier rubyid_lines'>lines</span><span class='lbracket'>[</span><span class='int'>0</span><span class='op'>...</span><span class='id identifier rubyid_start_idx'>start_idx</span><span class='rbracket'>]</span> <span class='op'>+</span> <span class='lbracket'>[</span><span class='id identifier rubyid_block'>block</span><span class='rbracket'>]</span> <span class='op'>+</span> <span class='id identifier rubyid_lines'>lines</span><span class='lbracket'>[</span><span class='lparen'>(</span><span class='id identifier rubyid_end_idx'>end_idx</span> <span class='op'>+</span> <span class='int'>1</span><span class='rparen'>)</span><span class='op'>..</span><span class='rbracket'>]</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="update_content-class_method">
+  
+    .<strong>update_content</strong>(content, sponsors:, server: BadgeServer.new, central_base: nil, local_base: LOCAL_DIR, anchor: DEFAULT_ANCHOR, card_width: nil, card_height: nil, today: Date.today, source_label: &quot;README.md&quot;, **_options)  &#x21d2; <tt>String</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Return updated Markdown content with sponsor badge slots populated.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>content</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>existing Markdown content</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>sponsors</span>
+      
+      
+        <span class='type'>(<tt>Array&lt;<span class='object_link'><a href="Sponsor.html" title="Kettle::Sponsors::Sponsor (class)">Sponsor</a></span>&gt;</tt>)</span>
+      
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>server</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="BadgeServer.html" title="Kettle::Sponsors::BadgeServer (class)">BadgeServer</a></span></tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>BadgeServer.new</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>central badge-server configuration</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>central_base</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>explicit central base URL override</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>local_base</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>LOCAL_DIR</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>relative path for locally-rendered badges</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>anchor</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>false</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>DEFAULT_ANCHOR</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>group anchor for top shields (+false+ or +nil+ uses per-sponsor links)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>card_width</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>Integer</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>optional HTML width attribute for cards</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>card_height</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>Integer</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>optional HTML height attribute for cards</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>today</span>
+      
+      
+        <span class='type'>(<tt>Date</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>Date.today</tt>)</em>
+      
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>source_label</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&quot;README.md&quot;</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>label passed to AST CRISPR diagnostics</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>_options</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>forward-compatible options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 39</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_update_content'>update_content</span><span class='lparen'>(</span>
+  <span class='id identifier rubyid_content'>content</span><span class='comma'>,</span>
+  <span class='label'>sponsors:</span><span class='comma'>,</span>
+  <span class='label'>server:</span> <span class='const'><span class='object_link'><a href="BadgeServer.html" title="Kettle::Sponsors::BadgeServer (class)">BadgeServer</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="BadgeServer.html#initialize-instance_method" title="Kettle::Sponsors::BadgeServer#initialize (method)">new</a></span></span><span class='comma'>,</span>
+  <span class='label'>central_base:</span> <span class='kw'>nil</span><span class='comma'>,</span>
+  <span class='label'>local_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#LOCAL_DIR-constant" title="Kettle::Sponsors::LOCAL_DIR (constant)">LOCAL_DIR</a></span></span><span class='comma'>,</span>
+  <span class='label'>anchor:</span> <span class='const'><span class='object_link'><a href="#DEFAULT_ANCHOR-constant" title="Kettle::Sponsors::ReadmeUpdater::DEFAULT_ANCHOR (constant)">DEFAULT_ANCHOR</a></span></span><span class='comma'>,</span>
+  <span class='label'>card_width:</span> <span class='kw'>nil</span><span class='comma'>,</span>
+  <span class='label'>card_height:</span> <span class='kw'>nil</span><span class='comma'>,</span>
+  <span class='label'>today:</span> <span class='const'>Date</span><span class='period'>.</span><span class='id identifier rubyid_today'>today</span><span class='comma'>,</span>
+  <span class='label'>source_label:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>README.md</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
+  <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span>
+<span class='rparen'>)</span>
+  <span class='id identifier rubyid_central'>central</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_central_base'>central_base</span> <span class='op'>||</span> <span class='id identifier rubyid_server'>server</span><span class='period'>.</span><span class='id identifier rubyid_base_url'>base_url</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
+  <span class='id identifier rubyid_effective_anchor'>effective_anchor</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_anchor'>anchor</span> <span class='op'>==</span> <span class='kw'>false</span><span class='rparen'>)</span> <span class='op'>?</span> <span class='kw'>nil</span> <span class='op'>:</span> <span class='id identifier rubyid_anchor'>anchor</span>
+
+  <span class='id identifier rubyid_shields_html'>shields_html</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Markup.html" title="Kettle::Sponsors::Markup (module)">Markup</a></span></span><span class='period'>.</span><span class='id identifier rubyid_shields'><span class='object_link'><a href="Markup.html#shields-class_method" title="Kettle::Sponsors::Markup.shields (method)">shields</a></span></span><span class='lparen'>(</span>
+    <span class='id identifier rubyid_sponsors'>sponsors</span><span class='comma'>,</span>
+    <span class='label'>central_base:</span> <span class='id identifier rubyid_central'>central</span><span class='comma'>,</span>
+    <span class='label'>local_base:</span> <span class='id identifier rubyid_local_base'>local_base</span><span class='comma'>,</span>
+    <span class='label'>anchor:</span> <span class='id identifier rubyid_effective_anchor'>effective_anchor</span><span class='comma'>,</span>
+    <span class='label'>today:</span> <span class='id identifier rubyid_today'>today</span>
+  <span class='rparen'>)</span>
+  <span class='id identifier rubyid_cards_html'>cards_html</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Markup.html" title="Kettle::Sponsors::Markup (module)">Markup</a></span></span><span class='period'>.</span><span class='id identifier rubyid_badges'><span class='object_link'><a href="Markup.html#badges-class_method" title="Kettle::Sponsors::Markup.badges (method)">badges</a></span></span><span class='lparen'>(</span>
+    <span class='id identifier rubyid_sponsors'>sponsors</span><span class='comma'>,</span>
+    <span class='label'>central_base:</span> <span class='id identifier rubyid_central'>central</span><span class='comma'>,</span>
+    <span class='label'>local_base:</span> <span class='id identifier rubyid_local_base'>local_base</span><span class='comma'>,</span>
+    <span class='label'>width:</span> <span class='id identifier rubyid_card_width'>card_width</span><span class='comma'>,</span>
+    <span class='label'>height:</span> <span class='id identifier rubyid_card_height'>card_height</span><span class='comma'>,</span>
+    <span class='label'>today:</span> <span class='id identifier rubyid_today'>today</span>
+  <span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_updated'>updated</span> <span class='op'>=</span> <span class='id identifier rubyid_replace_slot'>replace_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#SHIELDS_SLOT-constant" title="Kettle::Sponsors::ReadmeUpdater::SHIELDS_SLOT (constant)">SHIELDS_SLOT</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_shields_html'>shields_html</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='id identifier rubyid_source_label'>source_label</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_replace_slot'>replace_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_updated'>updated</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#CARDS_SLOT-constant" title="Kettle::Sponsors::ReadmeUpdater::CARDS_SLOT (constant)">CARDS_SLOT</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_cards_html'>cards_html</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='id identifier rubyid_source_label'>source_label</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="update_file-class_method">
+  
+    .<strong>update_file</strong>(path, **options)  &#x21d2; <tt>Boolean</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Update sponsor badge slots in +path+ on disk if any slot content changes.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>path</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>path to README.md</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>options</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>forwarded to <span class='object_link'><a href="#update_content-class_method" title="Kettle::Sponsors::ReadmeUpdater.update_content (method)">update_content</a></span></p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>true when the file was modified</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 80</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_update_file'>update_file</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='kw'>false</span> <span class='kw'>unless</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_file?'>file?</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_existing'>existing</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_read'>read</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_updated'>updated</span> <span class='op'>=</span> <span class='id identifier rubyid_update_content'>update_content</span><span class='lparen'>(</span><span class='id identifier rubyid_existing'>existing</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_basename'>basename</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='kw'>false</span> <span class='kw'>if</span> <span class='id identifier rubyid_updated'>updated</span> <span class='op'>==</span> <span class='id identifier rubyid_existing'>existing</span>
+
+  <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_write'>write</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='id identifier rubyid_updated'>updated</span><span class='rparen'>)</span>
+  <span class='kw'>true</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
+
+</div>
+
+      <div id="footer">
+  Generated on Sun Nov 29 10:31:28 2026 by
+  <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.9.46 (ruby-4.0.10).
+</div>
+
+    </div>
+  </body>
+</html>

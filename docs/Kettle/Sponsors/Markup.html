@@ -90,8 +90,8 @@
   <div class="discussion">
     <p>Builds the linked, responsive badge markup:<br />
   <a href=""><picture><source phone="" /><img desktop="" /></picture></a><br />
-Badges are concatenated without whitespace so they tile as a grid.<br />
-Also builds compact single-line Shields.io-style badge parade markup.</p>
+Also builds compact single-line Shields.io-style badge parade markup,<br />
+optionally anchored as a single group to a README section heading.</p>
 
 
   </div>
@@ -117,7 +117,7 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#badge-class_method" title="badge (class method)">.<strong>badge</strong>(sponsor, base:, width: &quot;25%&quot;, **_options)  &#x21d2; String </a>
+      <a href="#badge-class_method" title="badge (class method)">.<strong>badge</strong>(sponsor, base:, width: nil, height: nil, **_options)  &#x21d2; String </a>
     
 
     
@@ -140,7 +140,7 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#badges-class_method" title="badges (class method)">.<strong>badges</strong>(sponsors, central_base: CENTRAL_BASE, local_base: LOCAL_DIR, width: &quot;25%&quot;, today: Date.today, **options)  &#x21d2; String </a>
+      <a href="#badges-class_method" title="badges (class method)">.<strong>badges</strong>(sponsors, central_base: CENTRAL_BASE, local_base: LOCAL_DIR, width: nil, height: nil, separator: &quot; &quot;, today: Date.today, **options)  &#x21d2; String </a>
     
 
     
@@ -163,7 +163,53 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#shield-class_method" title="shield (class method)">.<strong>shield</strong>(sponsor, base:, **_options)  &#x21d2; String </a>
+      <a href="#dimension_attrs-class_method" title="dimension_attrs (class method)">.<strong>dimension_attrs</strong>(width:, height:)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#normalize_anchor-class_method" title="normalize_anchor (class method)">.<strong>normalize_anchor</strong>(value)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#shield-class_method" title="shield (class method)">.<strong>shield</strong>(sponsor, base:, linked: true, href: nil, **_options)  &#x21d2; String </a>
     
 
     
@@ -186,7 +232,7 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#shields-class_method" title="shields (class method)">.<strong>shields</strong>(sponsors, central_base: CENTRAL_BASE, local_base: LOCAL_DIR, today: Date.today, **options)  &#x21d2; String </a>
+      <a href="#shields-class_method" title="shields (class method)">.<strong>shields</strong>(sponsors, central_base: CENTRAL_BASE, local_base: LOCAL_DIR, anchor: nil, separator: &quot; &quot;, today: Date.today, **options)  &#x21d2; String </a>
     
 
     
@@ -200,7 +246,7 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Build a space-separated single-line parade of compact Shields-style badges.</p>
+    <span class="summary_desc"><div class='inline'><p>Build a single-line parade of compact Shields-style badges.</p>
 </div></span>
   
 </li>
@@ -219,7 +265,7 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
       <div class="method_details first">
   <h3 class="signature first" id="badge-class_method">
   
-    .<strong>badge</strong>(sponsor, base:, width: &quot;25%&quot;, **_options)  &#x21d2; <tt>String</tt> 
+    .<strong>badge</strong>(sponsor, base:, width: nil, height: nil, **_options)  &#x21d2; <tt>String</tt> 
   
 
   
@@ -267,14 +313,31 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
         <span class='name'>width</span>
       
       
-        <span class='type'>(<tt>String</tt>)</span>
+        <span class='type'>(<tt>String</tt>, <tt>Integer</tt>, <tt>nil</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>&quot;25%&quot;</tt>)</em>
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
       
       
         &mdash;
-        <div class='inline'><p>CSS/HTML width attribute for grid tiling</p>
+        <div class='inline'><p>optional HTML width attribute (omitted by default to avoid distorting variable-width SVGs)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>height</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>Integer</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>optional HTML height attribute for uniform row height</p>
 </div>
       
     </li>
@@ -316,7 +379,6 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
       <pre class="lines">
 
 
-19
 20
 21
 22
@@ -324,16 +386,19 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
 24
 25
 26
-27</pre>
+27
+28
+29</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 19</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 20</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_badge'>badge</span><span class='lparen'>(</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='comma'>,</span> <span class='label'>base:</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>25%</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_badge'>badge</span><span class='lparen'>(</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='comma'>,</span> <span class='label'>base:</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>height:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_base'>base</span> <span class='op'>=</span> <span class='id identifier rubyid_base'>base</span><span class='period'>.</span><span class='id identifier rubyid_chomp'>chomp</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>/</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
   <span class='id identifier rubyid_alt'>alt</span> <span class='op'>=</span> <span class='const'>CGI</span><span class='period'>.</span><span class='id identifier rubyid_escapeHTML'>escapeHTML</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Sponsor: </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span><span class='embexpr_end'>}</span><span class='embexpr_beg'>#{</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> - </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_description'>description</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_description'>description</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_size_attrs'>size_attrs</span> <span class='op'>=</span> <span class='id identifier rubyid_dimension_attrs'>dimension_attrs</span><span class='lparen'>(</span><span class='label'>width:</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='label'>height:</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_picture'>picture</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;picture&gt;&lt;source media=&quot;(max-width: 600px)&quot; srcset=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_base'>base</span><span class='embexpr_end'>}</span><span class='tstring_content'>/phone/</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_slug'>slug</span><span class='embexpr_end'>}</span><span class='tstring_content'>.svg&quot;&gt;</span><span class='tstring_end'>)</span></span> <span class='op'>+</span>
-    <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;img src=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_base'>base</span><span class='embexpr_end'>}</span><span class='tstring_content'>/</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_slug'>slug</span><span class='embexpr_end'>}</span><span class='tstring_content'>.svg&quot; width=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_width'>width</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; align=&quot;top&quot; alt=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_alt'>alt</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;&lt;/picture&gt;</span><span class='tstring_end'>)</span></span>
+    <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;img src=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_base'>base</span><span class='embexpr_end'>}</span><span class='tstring_content'>/</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_slug'>slug</span><span class='embexpr_end'>}</span><span class='tstring_content'>.svg&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_size_attrs'>size_attrs</span><span class='embexpr_end'>}</span><span class='tstring_content'> align=&quot;top&quot; alt=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_alt'>alt</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;&lt;/picture&gt;</span><span class='tstring_end'>)</span></span>
   <span class='kw'>return</span> <span class='id identifier rubyid_picture'>picture</span> <span class='kw'>if</span> <span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_href'>href</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
 
   <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;a href=&quot;</span><span class='embexpr_beg'>#{</span><span class='const'>CGI</span><span class='period'>.</span><span class='id identifier rubyid_escapeHTML'>escapeHTML</span><span class='lparen'>(</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_href'>href</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_picture'>picture</span><span class='embexpr_end'>}</span><span class='tstring_content'>&lt;/a&gt;</span><span class='tstring_end'>)</span></span>
@@ -346,7 +411,7 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
       <div class="method_details ">
   <h3 class="signature " id="badges-class_method">
   
-    .<strong>badges</strong>(sponsors, central_base: CENTRAL_BASE, local_base: LOCAL_DIR, width: &quot;25%&quot;, today: Date.today, **options)  &#x21d2; <tt>String</tt> 
+    .<strong>badges</strong>(sponsors, central_base: CENTRAL_BASE, local_base: LOCAL_DIR, width: nil, height: nil, separator: &quot; &quot;, today: Date.today, **options)  &#x21d2; <tt>String</tt> 
   
 
   
@@ -405,11 +470,49 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
         <span class='name'>width</span>
       
       
+        <span class='type'>(<tt>String</tt>, <tt>Integer</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>optional HTML width attribute</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>height</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>Integer</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>optional HTML height attribute for uniform row height</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>separator</span>
+      
+      
         <span class='type'>(<tt>String</tt>)</span>
       
       
-        <em class="default">(defaults to: <tt>&quot;25%&quot;</tt>)</em>
+        <em class="default">(defaults to: <tt>&quot; &quot;</tt>)</em>
       
+      
+        &mdash;
+        <div class='inline'><p>string inserted between badges (default single space)</p>
+</div>
       
     </li>
   
@@ -463,19 +566,138 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
       <pre class="lines">
 
 
-36
-37
-38
-39
-40</pre>
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 36</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 40</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_badges'>badges</span><span class='lparen'>(</span><span class='id identifier rubyid_sponsors'>sponsors</span><span class='comma'>,</span> <span class='label'>central_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#CENTRAL_BASE-constant" title="Kettle::Sponsors::CENTRAL_BASE (constant)">CENTRAL_BASE</a></span></span><span class='comma'>,</span> <span class='label'>local_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#LOCAL_DIR-constant" title="Kettle::Sponsors::LOCAL_DIR (constant)">LOCAL_DIR</a></span></span><span class='comma'>,</span> <span class='label'>width:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>25%</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>today:</span> <span class='const'>Date</span><span class='period'>.</span><span class='id identifier rubyid_today'>today</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_badges'>badges</span><span class='lparen'>(</span>
+  <span class='id identifier rubyid_sponsors'>sponsors</span><span class='comma'>,</span>
+  <span class='label'>central_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#CENTRAL_BASE-constant" title="Kettle::Sponsors::CENTRAL_BASE (constant)">CENTRAL_BASE</a></span></span><span class='comma'>,</span>
+  <span class='label'>local_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#LOCAL_DIR-constant" title="Kettle::Sponsors::LOCAL_DIR (constant)">LOCAL_DIR</a></span></span><span class='comma'>,</span>
+  <span class='label'>width:</span> <span class='kw'>nil</span><span class='comma'>,</span>
+  <span class='label'>height:</span> <span class='kw'>nil</span><span class='comma'>,</span>
+  <span class='label'>separator:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> </span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
+  <span class='label'>today:</span> <span class='const'>Date</span><span class='period'>.</span><span class='id identifier rubyid_today'>today</span><span class='comma'>,</span>
+  <span class='op'>**</span><span class='id identifier rubyid_options'>options</span>
+<span class='rparen'>)</span>
   <span class='id identifier rubyid_sponsors'>sponsors</span><span class='period'>.</span><span class='id identifier rubyid_select'>select</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_active?'>active?</span><span class='lparen'>(</span><span class='id identifier rubyid_today'>today</span><span class='rparen'>)</span> <span class='rbrace'>}</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span>
-    <span class='id identifier rubyid_badge'>badge</span><span class='lparen'>(</span><span class='id identifier rubyid_s'>s</span><span class='comma'>,</span> <span class='label'>base:</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_local?'>local?</span> <span class='op'>?</span> <span class='id identifier rubyid_local_base'>local_base</span> <span class='op'>:</span> <span class='id identifier rubyid_central_base'>central_base</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
-  <span class='kw'>end</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span>
+    <span class='id identifier rubyid_badge'>badge</span><span class='lparen'>(</span><span class='id identifier rubyid_s'>s</span><span class='comma'>,</span> <span class='label'>base:</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_local?'>local?</span> <span class='op'>?</span> <span class='id identifier rubyid_local_base'>local_base</span> <span class='op'>:</span> <span class='id identifier rubyid_central_base'>central_base</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='label'>height:</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
+  <span class='kw'>end</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='id identifier rubyid_separator'>separator</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="dimension_attrs-class_method">
+  
+    .<strong>dimension_attrs</strong>(width:, height:)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+112
+113
+114
+115
+116
+117
+118
+119</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 112</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_dimension_attrs'>dimension_attrs</span><span class='lparen'>(</span><span class='label'>width:</span><span class='comma'>,</span> <span class='label'>height:</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_attrs'>attrs</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
+  <span class='id identifier rubyid_w'>w</span> <span class='op'>=</span> <span class='id identifier rubyid_width'>width</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span>
+  <span class='id identifier rubyid_h'>h</span> <span class='op'>=</span> <span class='id identifier rubyid_height'>height</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span>
+  <span class='id identifier rubyid_attrs'>attrs</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'> width=&quot;</span><span class='embexpr_beg'>#{</span><span class='const'>CGI</span><span class='period'>.</span><span class='id identifier rubyid_escapeHTML'>escapeHTML</span><span class='lparen'>(</span><span class='id identifier rubyid_w'>w</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;</span><span class='tstring_end'>)</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_w'>w</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+  <span class='id identifier rubyid_attrs'>attrs</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'> height=&quot;</span><span class='embexpr_beg'>#{</span><span class='const'>CGI</span><span class='period'>.</span><span class='id identifier rubyid_escapeHTML'>escapeHTML</span><span class='lparen'>(</span><span class='id identifier rubyid_h'>h</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;</span><span class='tstring_end'>)</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_h'>h</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+  <span class='id identifier rubyid_attrs'>attrs</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="normalize_anchor-class_method">
+  
+    .<strong>normalize_anchor</strong>(value)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="Error.html" title="Kettle::Sponsors::Error (class)">Error</a></span></tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+121
+122
+123
+124
+125
+126
+127</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 121</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_normalize_anchor'>normalize_anchor</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_str'>str</span> <span class='op'>=</span> <span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span>
+  <span class='kw'>return</span> <span class='kw'>if</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_str'>str</span> <span class='kw'>if</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_start_with?'>start_with?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>#</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_match?'>match?</span><span class='lparen'>(</span><span class='tstring'><span class='regexp_beg'>%r{</span><span class='tstring_content'>\Ahttps?://</span><span class='regexp_end'>}i</span></span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_raise'>raise</span> <span class='const'><span class='object_link'><a href="Error.html" title="Kettle::Sponsors::Error (class)">Error</a></span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>unsafe shields anchor </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_inspect'>inspect</span><span class='embexpr_end'>}</span><span class='tstring_content'> (expected #fragment or http(s):// URL)</span><span class='tstring_end'>&quot;</span></span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -485,7 +707,7 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
       <div class="method_details ">
   <h3 class="signature " id="shield-class_method">
   
-    .<strong>shield</strong>(sponsor, base:, **_options)  &#x21d2; <tt>String</tt> 
+    .<strong>shield</strong>(sponsor, base:, linked: true, href: nil, **_options)  &#x21d2; <tt>String</tt> 
   
 
   
@@ -530,6 +752,40 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
   
     <li>
       
+        <span class='name'>linked</span>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>true</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>whether to wrap the +<img />+ in a link (default true)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>href</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>explicit href override (e.g. shared section anchor)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
         <span class='name'>_options</span>
       
       
@@ -565,27 +821,29 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
       <pre class="lines">
 
 
-48
-49
-50
-51
-52
-53
-54
-55
-56</pre>
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 48</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 63</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_shield'>shield</span><span class='lparen'>(</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='comma'>,</span> <span class='label'>base:</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_shield'>shield</span><span class='lparen'>(</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='comma'>,</span> <span class='label'>base:</span><span class='comma'>,</span> <span class='label'>linked:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='label'>href:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_base'>base</span> <span class='op'>=</span> <span class='id identifier rubyid_base'>base</span><span class='period'>.</span><span class='id identifier rubyid_chomp'>chomp</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>/</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
   <span class='id identifier rubyid_label'>label</span> <span class='op'>=</span> <span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_label'>label</span> <span class='op'>||</span> <span class='const'><span class='object_link'><a href="Icons.html" title="Kettle::Sponsors::Icons (module)">Icons</a></span></span><span class='period'>.</span><span class='id identifier rubyid_shield_label'><span class='object_link'><a href="Icons.html#shield_label-class_method" title="Kettle::Sponsors::Icons.shield_label (method)">shield_label</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_kind'>kind</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_alt'>alt</span> <span class='op'>=</span> <span class='const'>CGI</span><span class='period'>.</span><span class='id identifier rubyid_escapeHTML'>escapeHTML</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_label'>label</span><span class='embexpr_end'>}</span><span class='tstring_content'>: </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
   <span class='id identifier rubyid_img'>img</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;img src=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_base'>base</span><span class='embexpr_end'>}</span><span class='tstring_content'>/shield/</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_slug'>slug</span><span class='embexpr_end'>}</span><span class='tstring_content'>.svg&quot; alt=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_alt'>alt</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;</span><span class='tstring_end'>)</span></span>
-  <span class='kw'>return</span> <span class='id identifier rubyid_img'>img</span> <span class='kw'>if</span> <span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_href'>href</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+  <span class='id identifier rubyid_target'>target</span> <span class='op'>=</span> <span class='id identifier rubyid_href'>href</span> <span class='op'>||</span> <span class='lparen'>(</span><span class='id identifier rubyid_linked'>linked</span> <span class='op'>?</span> <span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_href'>href</span> <span class='op'>:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_img'>img</span> <span class='kw'>if</span> <span class='id identifier rubyid_target'>target</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
 
-  <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;a href=&quot;</span><span class='embexpr_beg'>#{</span><span class='const'>CGI</span><span class='period'>.</span><span class='id identifier rubyid_escapeHTML'>escapeHTML</span><span class='lparen'>(</span><span class='id identifier rubyid_sponsor'>sponsor</span><span class='period'>.</span><span class='id identifier rubyid_href'>href</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_img'>img</span><span class='embexpr_end'>}</span><span class='tstring_content'>&lt;/a&gt;</span><span class='tstring_end'>)</span></span>
+  <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;a href=&quot;</span><span class='embexpr_beg'>#{</span><span class='const'>CGI</span><span class='period'>.</span><span class='id identifier rubyid_escapeHTML'>escapeHTML</span><span class='lparen'>(</span><span class='id identifier rubyid_target'>target</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_img'>img</span><span class='embexpr_end'>}</span><span class='tstring_content'>&lt;/a&gt;</span><span class='tstring_end'>)</span></span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -595,7 +853,7 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
       <div class="method_details ">
   <h3 class="signature " id="shields-class_method">
   
-    .<strong>shields</strong>(sponsors, central_base: CENTRAL_BASE, local_base: LOCAL_DIR, today: Date.today, **options)  &#x21d2; <tt>String</tt> 
+    .<strong>shields</strong>(sponsors, central_base: CENTRAL_BASE, local_base: LOCAL_DIR, anchor: nil, separator: &quot; &quot;, today: Date.today, **options)  &#x21d2; <tt>String</tt> 
   
 
   
@@ -603,7 +861,11 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Build a space-separated single-line parade of compact Shields-style badges.</p>
+    <p>Build a single-line parade of compact Shields-style badges.</p>
+
+<p>When +anchor+ is provided (for example +”#corporate-sponsorship”+), each<br />
+active badge links to +anchor+ (with spaces outside the +<a>+ tags so
+browsers do not render underlined spaces between badges).</a></p>
 
 
   </div>
@@ -651,6 +913,40 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
   
     <li>
       
+        <span class='name'>anchor</span>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>nil</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>nil</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>optional shared href/fragment for all shields</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>separator</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>&quot; &quot;</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>string inserted between shields (default single space)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
         <span class='name'>today</span>
       
       
@@ -699,19 +995,55 @@ Also builds compact single-line Shields.io-style badge parade markup.</p>
       <pre class="lines">
 
 
-66
-67
-68
-69
-70</pre>
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 66</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/markup.rb', line 88</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_shields'>shields</span><span class='lparen'>(</span><span class='id identifier rubyid_sponsors'>sponsors</span><span class='comma'>,</span> <span class='label'>central_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#CENTRAL_BASE-constant" title="Kettle::Sponsors::CENTRAL_BASE (constant)">CENTRAL_BASE</a></span></span><span class='comma'>,</span> <span class='label'>local_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#LOCAL_DIR-constant" title="Kettle::Sponsors::LOCAL_DIR (constant)">LOCAL_DIR</a></span></span><span class='comma'>,</span> <span class='label'>today:</span> <span class='const'>Date</span><span class='period'>.</span><span class='id identifier rubyid_today'>today</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_sponsors'>sponsors</span><span class='period'>.</span><span class='id identifier rubyid_select'>select</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_active?'>active?</span><span class='lparen'>(</span><span class='id identifier rubyid_today'>today</span><span class='rparen'>)</span> <span class='rbrace'>}</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span>
-    <span class='id identifier rubyid_shield'>shield</span><span class='lparen'>(</span><span class='id identifier rubyid_s'>s</span><span class='comma'>,</span> <span class='label'>base:</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_local?'>local?</span> <span class='op'>?</span> <span class='id identifier rubyid_local_base'>local_base</span> <span class='op'>:</span> <span class='id identifier rubyid_central_base'>central_base</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
-  <span class='kw'>end</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> </span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_shields'>shields</span><span class='lparen'>(</span>
+  <span class='id identifier rubyid_sponsors'>sponsors</span><span class='comma'>,</span>
+  <span class='label'>central_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#CENTRAL_BASE-constant" title="Kettle::Sponsors::CENTRAL_BASE (constant)">CENTRAL_BASE</a></span></span><span class='comma'>,</span>
+  <span class='label'>local_base:</span> <span class='const'><span class='object_link'><a href="../Sponsors.html#LOCAL_DIR-constant" title="Kettle::Sponsors::LOCAL_DIR (constant)">LOCAL_DIR</a></span></span><span class='comma'>,</span>
+  <span class='label'>anchor:</span> <span class='kw'>nil</span><span class='comma'>,</span>
+  <span class='label'>separator:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> </span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
+  <span class='label'>today:</span> <span class='const'>Date</span><span class='period'>.</span><span class='id identifier rubyid_today'>today</span><span class='comma'>,</span>
+  <span class='op'>**</span><span class='id identifier rubyid_options'>options</span>
+<span class='rparen'>)</span>
+  <span class='id identifier rubyid_active'>active</span> <span class='op'>=</span> <span class='id identifier rubyid_sponsors'>sponsors</span><span class='period'>.</span><span class='id identifier rubyid_select'>select</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_active?'>active?</span><span class='lparen'>(</span><span class='id identifier rubyid_today'>today</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
+  <span class='kw'>return</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_active'>active</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+
+  <span class='id identifier rubyid_target_anchor'>target_anchor</span> <span class='op'>=</span> <span class='id identifier rubyid_normalize_anchor'>normalize_anchor</span><span class='lparen'>(</span><span class='id identifier rubyid_anchor'>anchor</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_active'>active</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_s'>s</span><span class='op'>|</span>
+    <span class='id identifier rubyid_shield'>shield</span><span class='lparen'>(</span>
+      <span class='id identifier rubyid_s'>s</span><span class='comma'>,</span>
+      <span class='label'>base:</span> <span class='id identifier rubyid_s'>s</span><span class='period'>.</span><span class='id identifier rubyid_local?'>local?</span> <span class='op'>?</span> <span class='id identifier rubyid_local_base'>local_base</span> <span class='op'>:</span> <span class='id identifier rubyid_central_base'>central_base</span><span class='comma'>,</span>
+      <span class='label'>linked:</span> <span class='id identifier rubyid_target_anchor'>target_anchor</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span><span class='comma'>,</span>
+      <span class='label'>href:</span> <span class='id identifier rubyid_target_anchor'>target_anchor</span><span class='comma'>,</span>
+      <span class='op'>**</span><span class='id identifier rubyid_options'>options</span>
+    <span class='rparen'>)</span>
+  <span class='kw'>end</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='id identifier rubyid_separator'>separator</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>

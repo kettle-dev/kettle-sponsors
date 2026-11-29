@@ -180,7 +180,30 @@ badge parade without making any network calls to shields.io.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#logo_block-class_method" title="logo_block (class method)">.<strong>logo_block</strong>(uri, x:, y:, size:, rx:, bg:)  &#x21d2; Object </a>
+      <a href="#logo_block-class_method" title="logo_block (class method)">.<strong>logo_block</strong>(uri, x:, y:, size:, rx:, bg:, width: nil)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#logo_width_for-class_method" title="logo_width_for (class method)">.<strong>logo_width_for</strong>(uri, height:)  &#x21d2; Object </a>
     
 
     
@@ -386,12 +409,12 @@ badge parade without making any network calls to shields.io.</p>
       <pre class="lines">
 
 
-195
-196
-197</pre>
+209
+210
+211</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 195</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 209</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_esc'>esc</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
   <span class='const'>CGI</span><span class='period'>.</span><span class='id identifier rubyid_escapeHTML'>escapeHTML</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='rparen'>)</span>
@@ -416,12 +439,12 @@ badge parade without making any network calls to shields.io.</p>
       <pre class="lines">
 
 
-191
-192
-193</pre>
+205
+206
+207</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 191</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 205</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fmt'>fmt</span><span class='lparen'>(</span><span class='id identifier rubyid_num'>num</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_num'>num</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_sub'>sub</span><span class='lparen'>(</span><span class='tstring'><span class='regexp_beg'>/</span><span class='tstring_content'>\.0\z</span><span class='regexp_end'>/</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
@@ -434,7 +457,59 @@ badge parade without making any network calls to shields.io.</p>
       <div class="method_details ">
   <h3 class="signature " id="logo_block-class_method">
   
-    .<strong>logo_block</strong>(uri, x:, y:, size:, rx:, bg:)  &#x21d2; <tt>Object</tt> 
+    .<strong>logo_block</strong>(uri, x:, y:, size:, rx:, bg:, width: nil)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 76</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_logo_block'>logo_block</span><span class='lparen'>(</span><span class='id identifier rubyid_uri'>uri</span><span class='comma'>,</span> <span class='label'>x:</span><span class='comma'>,</span> <span class='label'>y:</span><span class='comma'>,</span> <span class='label'>size:</span><span class='comma'>,</span> <span class='label'>rx:</span><span class='comma'>,</span> <span class='label'>bg:</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='kw'>nil</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_uri'>uri</span>
+
+  <span class='id identifier rubyid_w'>w</span> <span class='op'>=</span> <span class='id identifier rubyid_width'>width</span> <span class='op'>||</span> <span class='id identifier rubyid_size'>size</span>
+  <span class='id identifier rubyid_bg_rect'>bg_rect</span> <span class='op'>=</span> <span class='kw'>if</span> <span class='id identifier rubyid_bg'>bg</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='op'>||</span> <span class='qwords_beg'>%w[</span><span class='tstring_content'>none</span><span class='words_sep'> </span><span class='tstring_content'>transparent</span><span class='tstring_end'>]</span></span><span class='period'>.</span><span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='id identifier rubyid_bg'>bg</span><span class='period'>.</span><span class='id identifier rubyid_downcase'>downcase</span><span class='rparen'>)</span>
+    <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span>
+  <span class='kw'>else</span>
+    <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;rect x=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_x'>x</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; y=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_y'>y</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; width=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_w'>w</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; height=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_size'>size</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; rx=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_rx'>rx</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; fill=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_esc'>esc</span><span class='lparen'>(</span><span class='id identifier rubyid_bg'>bg</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;/&gt;</span><span class='tstring_end'>)</span></span>
+  <span class='kw'>end</span>
+  <span class='id identifier rubyid_pad'>pad</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_size'>size</span> <span class='op'>*</span> <span class='float'>0.12</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_inner_w'>inner_w</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_w'>w</span> <span class='op'>-</span> <span class='lparen'>(</span><span class='id identifier rubyid_pad'>pad</span> <span class='op'>*</span> <span class='int'>2</span><span class='rparen'>)</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_inner_h'>inner_h</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_size'>size</span> <span class='op'>-</span> <span class='lparen'>(</span><span class='id identifier rubyid_pad'>pad</span> <span class='op'>*</span> <span class='int'>2</span><span class='rparen'>)</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span>
+  <span class='tstring'><span class='tstring_beg'>%(</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_bg_rect'>bg_rect</span><span class='embexpr_end'>}</span><span class='tstring_content'>&lt;image x=&quot;</span><span class='embexpr_beg'>#{</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span> <span class='op'>+</span> <span class='id identifier rubyid_pad'>pad</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; y=&quot;</span><span class='embexpr_beg'>#{</span><span class='lparen'>(</span><span class='id identifier rubyid_y'>y</span> <span class='op'>+</span> <span class='id identifier rubyid_pad'>pad</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; width=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_inner_w'>inner_w</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; height=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_inner_h'>inner_h</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; href=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_esc'>esc</span><span class='lparen'>(</span><span class='id identifier rubyid_uri'>uri</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; preserveAspectRatio=&quot;xMidYMid meet&quot;/&gt;</span><span class='tstring_end'>)</span></span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="logo_width_for-class_method">
+  
+    .<strong>logo_width_for</strong>(uri, height:)  &#x21d2; <tt>Object</tt> 
   
 
   
@@ -453,26 +528,18 @@ badge parade without making any network calls to shields.io.</p>
 71
 72
 73
-74
-75
-76
-77
-78</pre>
+74</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 67</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_logo_block'>logo_block</span><span class='lparen'>(</span><span class='id identifier rubyid_uri'>uri</span><span class='comma'>,</span> <span class='label'>x:</span><span class='comma'>,</span> <span class='label'>y:</span><span class='comma'>,</span> <span class='label'>size:</span><span class='comma'>,</span> <span class='label'>rx:</span><span class='comma'>,</span> <span class='label'>bg:</span><span class='rparen'>)</span>
-  <span class='kw'>return</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_uri'>uri</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_logo_width_for'>logo_width_for</span><span class='lparen'>(</span><span class='id identifier rubyid_uri'>uri</span><span class='comma'>,</span> <span class='label'>height:</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='int'>0</span> <span class='kw'>unless</span> <span class='id identifier rubyid_uri'>uri</span>
 
-  <span class='id identifier rubyid_bg_rect'>bg_rect</span> <span class='op'>=</span> <span class='kw'>if</span> <span class='id identifier rubyid_bg'>bg</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='op'>||</span> <span class='qwords_beg'>%w[</span><span class='tstring_content'>none</span><span class='words_sep'> </span><span class='tstring_content'>transparent</span><span class='tstring_end'>]</span></span><span class='period'>.</span><span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='id identifier rubyid_bg'>bg</span><span class='period'>.</span><span class='id identifier rubyid_downcase'>downcase</span><span class='rparen'>)</span>
-    <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span>
-  <span class='kw'>else</span>
-    <span class='tstring'><span class='tstring_beg'>%(</span><span class='tstring_content'>&lt;rect x=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_x'>x</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; y=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_y'>y</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; width=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_size'>size</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; height=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_size'>size</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; rx=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_rx'>rx</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; fill=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_esc'>esc</span><span class='lparen'>(</span><span class='id identifier rubyid_bg'>bg</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;/&gt;</span><span class='tstring_end'>)</span></span>
-  <span class='kw'>end</span>
-  <span class='id identifier rubyid_pad'>pad</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_size'>size</span> <span class='op'>*</span> <span class='float'>0.12</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_inner'>inner</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_size'>size</span> <span class='op'>-</span> <span class='lparen'>(</span><span class='id identifier rubyid_pad'>pad</span> <span class='op'>*</span> <span class='int'>2</span><span class='rparen'>)</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span>
-  <span class='tstring'><span class='tstring_beg'>%(</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_bg_rect'>bg_rect</span><span class='embexpr_end'>}</span><span class='tstring_content'>&lt;image x=&quot;</span><span class='embexpr_beg'>#{</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span> <span class='op'>+</span> <span class='id identifier rubyid_pad'>pad</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; y=&quot;</span><span class='embexpr_beg'>#{</span><span class='lparen'>(</span><span class='id identifier rubyid_y'>y</span> <span class='op'>+</span> <span class='id identifier rubyid_pad'>pad</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span><span class='lparen'>(</span><span class='int'>1</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; width=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_inner'>inner</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; height=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_inner'>inner</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; href=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_esc'>esc</span><span class='lparen'>(</span><span class='id identifier rubyid_uri'>uri</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; preserveAspectRatio=&quot;xMidYMid meet&quot;/&gt;</span><span class='tstring_end'>)</span></span>
+  <span class='id identifier rubyid_ratio'>ratio</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="LogoLoader.html" title="Kettle::Sponsors::LogoLoader (module)">LogoLoader</a></span></span><span class='period'>.</span><span class='id identifier rubyid_aspect_ratio'><span class='object_link'><a href="LogoLoader.html#aspect_ratio-class_method" title="Kettle::Sponsors::LogoLoader.aspect_ratio (method)">aspect_ratio</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_uri'>uri</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_height'>height</span> <span class='kw'>if</span> <span class='id identifier rubyid_ratio'>ratio</span> <span class='op'>&lt;=</span> <span class='float'>1.35</span>
+
+  <span class='lparen'>(</span><span class='id identifier rubyid_height'>height</span> <span class='op'>*</span> <span class='lbracket'>[</span><span class='id identifier rubyid_ratio'>ratio</span><span class='comma'>,</span> <span class='float'>2.6</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_min'>min</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_round'>round</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -494,18 +561,6 @@ badge parade without making any network calls to shields.io.</p>
       <pre class="lines">
 
 
-132
-133
-134
-135
-136
-137
-138
-139
-140
-141
-142
-143
 144
 145
 146
@@ -522,17 +577,31 @@ badge parade without making any network calls to shields.io.</p>
 157
 158
 159
-160</pre>
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 132</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 144</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_render_for_the_badge'>render_for_the_badge</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='comma'>,</span> <span class='id identifier rubyid_msg'>msg</span><span class='comma'>,</span> <span class='id identifier rubyid_label_color'>label_color</span><span class='comma'>,</span> <span class='id identifier rubyid_right_color'>right_color</span><span class='comma'>,</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='comma'>,</span> <span class='id identifier rubyid_font_css'>font_css</span><span class='comma'>,</span> <span class='id identifier rubyid_font_stack'>font_stack</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_up_label'>up_label</span> <span class='op'>=</span> <span class='id identifier rubyid_label'>label</span><span class='period'>.</span><span class='id identifier rubyid_upcase'>upcase</span>
   <span class='id identifier rubyid_up_msg'>up_msg</span> <span class='op'>=</span> <span class='id identifier rubyid_msg'>msg</span><span class='period'>.</span><span class='id identifier rubyid_upcase'>upcase</span>
   <span class='id identifier rubyid_height'>height</span> <span class='op'>=</span> <span class='int'>28</span>
   <span class='id identifier rubyid_logo_size'>logo_size</span> <span class='op'>=</span> <span class='int'>18</span>
-  <span class='id identifier rubyid_logo_pad'>logo_pad</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span> <span class='op'>?</span> <span class='id identifier rubyid_logo_size'>logo_size</span> <span class='op'>+</span> <span class='int'>8</span> <span class='op'>:</span> <span class='int'>0</span>
+  <span class='id identifier rubyid_logo_w'>logo_w</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_width_for'>logo_width_for</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>height:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_logo_pad'>logo_pad</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span> <span class='op'>?</span> <span class='id identifier rubyid_logo_w'>logo_w</span> <span class='op'>+</span> <span class='int'>8</span> <span class='op'>:</span> <span class='int'>0</span>
   <span class='id identifier rubyid_lw'>lw</span> <span class='op'>=</span> <span class='id identifier rubyid_text_width'>text_width</span><span class='lparen'>(</span><span class='id identifier rubyid_up_label'>up_label</span><span class='comma'>,</span> <span class='label'>char_px:</span> <span class='float'>7.4</span><span class='rparen'>)</span> <span class='op'>+</span> <span class='int'>18</span> <span class='op'>+</span> <span class='id identifier rubyid_logo_pad'>logo_pad</span>
   <span class='id identifier rubyid_rw'>rw</span> <span class='op'>=</span> <span class='id identifier rubyid_text_width'>text_width</span><span class='lparen'>(</span><span class='id identifier rubyid_up_msg'>up_msg</span><span class='comma'>,</span> <span class='label'>char_px:</span> <span class='float'>7.8</span><span class='rparen'>)</span> <span class='op'>+</span> <span class='int'>18</span>
   <span class='id identifier rubyid_total'>total</span> <span class='op'>=</span> <span class='id identifier rubyid_lw'>lw</span> <span class='op'>+</span> <span class='id identifier rubyid_rw'>rw</span>
@@ -540,7 +609,7 @@ badge parade without making any network calls to shields.io.</p>
   <span class='id identifier rubyid_rx_pos'>rx_pos</span> <span class='op'>=</span> <span class='id identifier rubyid_lw'>lw</span> <span class='op'>+</span> <span class='lparen'>(</span><span class='id identifier rubyid_rw'>rw</span> <span class='op'>/</span> <span class='float'>2.0</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_aria'>aria</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_label'>label</span><span class='embexpr_end'>}</span><span class='tstring_content'>: </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_msg'>msg</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span>
   <span class='id identifier rubyid_style_tag'>style_tag</span> <span class='op'>=</span> <span class='id identifier rubyid_font_css'>font_css</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='op'>?</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span> <span class='op'>:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;style&gt;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_font_css'>font_css</span><span class='embexpr_end'>}</span><span class='tstring_content'>&lt;/style&gt;</span><span class='tstring_end'>&quot;</span></span>
-  <span class='id identifier rubyid_logo_el'>logo_el</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_block'>logo_block</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>x:</span> <span class='int'>6</span><span class='comma'>,</span> <span class='label'>y:</span> <span class='int'>5</span><span class='comma'>,</span> <span class='label'>size:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='comma'>,</span> <span class='label'>rx:</span> <span class='int'>3</span><span class='comma'>,</span> <span class='label'>bg:</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_logo_el'>logo_el</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_block'>logo_block</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>x:</span> <span class='int'>6</span><span class='comma'>,</span> <span class='label'>y:</span> <span class='int'>5</span><span class='comma'>,</span> <span class='label'>size:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='id identifier rubyid_logo_w'>logo_w</span><span class='comma'>,</span> <span class='label'>rx:</span> <span class='int'>3</span><span class='comma'>,</span> <span class='label'>bg:</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='rparen'>)</span>
 
   <span class='heredoc_beg'>&lt;&lt;~SVG</span>
 <span class='tstring_content'>    &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_total'>total</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; height=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_height'>height</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; viewBox=&quot;0 0 </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_total'>total</span><span class='embexpr_end'>}</span><span class='tstring_content'> </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_height'>height</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; role=&quot;img&quot; aria-label=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_esc'>esc</span><span class='lparen'>(</span><span class='id identifier rubyid_aria'>aria</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;
@@ -576,19 +645,6 @@ badge parade without making any network calls to shields.io.</p>
       <pre class="lines">
 
 
-162
-163
-164
-165
-166
-167
-168
-169
-170
-171
-172
-173
-174
 175
 176
 177
@@ -603,15 +659,30 @@ badge parade without making any network calls to shields.io.</p>
 186
 187
 188
-189</pre>
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 162</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 175</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_render_social'>render_social</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='comma'>,</span> <span class='id identifier rubyid_msg'>msg</span><span class='comma'>,</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='comma'>,</span> <span class='id identifier rubyid_font_css'>font_css</span><span class='comma'>,</span> <span class='id identifier rubyid_font_stack'>font_stack</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_height'>height</span> <span class='op'>=</span> <span class='int'>20</span>
   <span class='id identifier rubyid_logo_size'>logo_size</span> <span class='op'>=</span> <span class='int'>14</span>
-  <span class='id identifier rubyid_logo_pad'>logo_pad</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span> <span class='op'>?</span> <span class='id identifier rubyid_logo_size'>logo_size</span> <span class='op'>+</span> <span class='int'>6</span> <span class='op'>:</span> <span class='int'>0</span>
+  <span class='id identifier rubyid_logo_w'>logo_w</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_width_for'>logo_width_for</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>height:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_logo_pad'>logo_pad</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span> <span class='op'>?</span> <span class='id identifier rubyid_logo_w'>logo_w</span> <span class='op'>+</span> <span class='int'>6</span> <span class='op'>:</span> <span class='int'>0</span>
   <span class='id identifier rubyid_lw'>lw</span> <span class='op'>=</span> <span class='id identifier rubyid_text_width'>text_width</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='comma'>,</span> <span class='label'>char_px:</span> <span class='float'>6.8</span><span class='rparen'>)</span> <span class='op'>+</span> <span class='int'>12</span> <span class='op'>+</span> <span class='id identifier rubyid_logo_pad'>logo_pad</span>
   <span class='id identifier rubyid_rw'>rw</span> <span class='op'>=</span> <span class='id identifier rubyid_text_width'>text_width</span><span class='lparen'>(</span><span class='id identifier rubyid_msg'>msg</span><span class='comma'>,</span> <span class='label'>char_px:</span> <span class='float'>6.4</span><span class='rparen'>)</span> <span class='op'>+</span> <span class='int'>12</span>
   <span class='id identifier rubyid_gap'>gap</span> <span class='op'>=</span> <span class='int'>6</span>
@@ -620,7 +691,7 @@ badge parade without making any network calls to shields.io.</p>
   <span class='id identifier rubyid_rx_pos'>rx_pos</span> <span class='op'>=</span> <span class='id identifier rubyid_lw'>lw</span> <span class='op'>+</span> <span class='id identifier rubyid_gap'>gap</span> <span class='op'>+</span> <span class='lparen'>(</span><span class='id identifier rubyid_rw'>rw</span> <span class='op'>/</span> <span class='float'>2.0</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_aria'>aria</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_label'>label</span><span class='embexpr_end'>}</span><span class='tstring_content'>: </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_msg'>msg</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span>
   <span class='id identifier rubyid_style_tag'>style_tag</span> <span class='op'>=</span> <span class='id identifier rubyid_font_css'>font_css</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='op'>?</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span> <span class='op'>:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;style&gt;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_font_css'>font_css</span><span class='embexpr_end'>}</span><span class='tstring_content'>&lt;/style&gt;</span><span class='tstring_end'>&quot;</span></span>
-  <span class='id identifier rubyid_logo_el'>logo_el</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_block'>logo_block</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>x:</span> <span class='int'>4</span><span class='comma'>,</span> <span class='label'>y:</span> <span class='int'>3</span><span class='comma'>,</span> <span class='label'>size:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='comma'>,</span> <span class='label'>rx:</span> <span class='int'>2</span><span class='comma'>,</span> <span class='label'>bg:</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_logo_el'>logo_el</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_block'>logo_block</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>x:</span> <span class='int'>4</span><span class='comma'>,</span> <span class='label'>y:</span> <span class='int'>3</span><span class='comma'>,</span> <span class='label'>size:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='id identifier rubyid_logo_w'>logo_w</span><span class='comma'>,</span> <span class='label'>rx:</span> <span class='int'>2</span><span class='comma'>,</span> <span class='label'>bg:</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='rparen'>)</span>
 
   <span class='heredoc_beg'>&lt;&lt;~SVG</span>
 <span class='tstring_content'>    &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_total'>total</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; height=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_height'>height</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; viewBox=&quot;0 0 </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_total'>total</span><span class='embexpr_end'>}</span><span class='tstring_content'> </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_height'>height</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; role=&quot;img&quot; aria-label=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_esc'>esc</span><span class='lparen'>(</span><span class='id identifier rubyid_aria'>aria</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;
@@ -656,17 +727,6 @@ badge parade without making any network calls to shields.io.</p>
       <pre class="lines">
 
 
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
 91
 92
 93
@@ -689,14 +749,27 @@ badge parade without making any network calls to shields.io.</p>
 110
 111
 112
-113</pre>
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 80</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 91</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_render_standard'>render_standard</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='comma'>,</span> <span class='id identifier rubyid_msg'>msg</span><span class='comma'>,</span> <span class='id identifier rubyid_label_color'>label_color</span><span class='comma'>,</span> <span class='id identifier rubyid_right_color'>right_color</span><span class='comma'>,</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='comma'>,</span> <span class='id identifier rubyid_font_css'>font_css</span><span class='comma'>,</span> <span class='id identifier rubyid_font_stack'>font_stack</span><span class='comma'>,</span> <span class='label'>height:</span><span class='comma'>,</span> <span class='label'>rx:</span><span class='comma'>,</span> <span class='label'>gradient:</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_logo_size'>logo_size</span> <span class='op'>=</span> <span class='id identifier rubyid_height'>height</span> <span class='op'>-</span> <span class='int'>6</span>
-  <span class='id identifier rubyid_logo_pad'>logo_pad</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span> <span class='op'>?</span> <span class='id identifier rubyid_logo_size'>logo_size</span> <span class='op'>+</span> <span class='int'>6</span> <span class='op'>:</span> <span class='int'>0</span>
+  <span class='id identifier rubyid_logo_w'>logo_w</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_width_for'>logo_width_for</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>height:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_logo_pad'>logo_pad</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_uri'>logo_uri</span> <span class='op'>?</span> <span class='id identifier rubyid_logo_w'>logo_w</span> <span class='op'>+</span> <span class='int'>6</span> <span class='op'>:</span> <span class='int'>0</span>
   <span class='id identifier rubyid_lw'>lw</span> <span class='op'>=</span> <span class='id identifier rubyid_text_width'>text_width</span><span class='lparen'>(</span><span class='id identifier rubyid_label'>label</span><span class='comma'>,</span> <span class='label'>char_px:</span> <span class='float'>6.4</span><span class='rparen'>)</span> <span class='op'>+</span> <span class='int'>12</span> <span class='op'>+</span> <span class='id identifier rubyid_logo_pad'>logo_pad</span>
   <span class='id identifier rubyid_rw'>rw</span> <span class='op'>=</span> <span class='id identifier rubyid_text_width'>text_width</span><span class='lparen'>(</span><span class='id identifier rubyid_msg'>msg</span><span class='comma'>,</span> <span class='label'>char_px:</span> <span class='float'>6.4</span><span class='rparen'>)</span> <span class='op'>+</span> <span class='int'>12</span>
   <span class='id identifier rubyid_total'>total</span> <span class='op'>=</span> <span class='id identifier rubyid_lw'>lw</span> <span class='op'>+</span> <span class='id identifier rubyid_rw'>rw</span>
@@ -708,7 +781,7 @@ badge parade without making any network calls to shields.io.</p>
 
   <span class='id identifier rubyid_grad_def'>grad_def</span><span class='comma'>,</span> <span class='id identifier rubyid_grad_rect'>grad_rect</span> <span class='op'>=</span> <span class='id identifier rubyid_standard_gradient'>standard_gradient</span><span class='lparen'>(</span><span class='id identifier rubyid_gradient'>gradient</span><span class='comma'>,</span> <span class='id identifier rubyid_total'>total</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_style_tag'>style_tag</span> <span class='op'>=</span> <span class='id identifier rubyid_font_css'>font_css</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='op'>?</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span> <span class='op'>:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;style&gt;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_font_css'>font_css</span><span class='embexpr_end'>}</span><span class='tstring_content'>&lt;/style&gt;</span><span class='tstring_end'>&quot;</span></span>
-  <span class='id identifier rubyid_logo_el'>logo_el</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_block'>logo_block</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>x:</span> <span class='int'>4</span><span class='comma'>,</span> <span class='label'>y:</span> <span class='int'>3</span><span class='comma'>,</span> <span class='label'>size:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='comma'>,</span> <span class='label'>rx:</span> <span class='int'>2</span><span class='comma'>,</span> <span class='label'>bg:</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_logo_el'>logo_el</span> <span class='op'>=</span> <span class='id identifier rubyid_logo_block'>logo_block</span><span class='lparen'>(</span><span class='id identifier rubyid_logo_uri'>logo_uri</span><span class='comma'>,</span> <span class='label'>x:</span> <span class='int'>4</span><span class='comma'>,</span> <span class='label'>y:</span> <span class='int'>3</span><span class='comma'>,</span> <span class='label'>size:</span> <span class='id identifier rubyid_logo_size'>logo_size</span><span class='comma'>,</span> <span class='label'>width:</span> <span class='id identifier rubyid_logo_w'>logo_w</span><span class='comma'>,</span> <span class='label'>rx:</span> <span class='int'>2</span><span class='comma'>,</span> <span class='label'>bg:</span> <span class='id identifier rubyid_logo_bg'>logo_bg</span><span class='rparen'>)</span>
 
   <span class='heredoc_beg'>&lt;&lt;~SVG</span>
 <span class='tstring_content'>    &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_total'>total</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; height=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_height'>height</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; viewBox=&quot;0 0 </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_total'>total</span><span class='embexpr_end'>}</span><span class='tstring_content'> </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_height'>height</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot; role=&quot;img&quot; aria-label=&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_esc'>esc</span><span class='lparen'>(</span><span class='id identifier rubyid_aria'>aria</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>&quot;&gt;
@@ -784,25 +857,25 @@ badge parade without making any network calls to shields.io.</p>
       <pre class="lines">
 
 
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
 127
 128
 129
-130</pre>
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 115</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/shield_renderer.rb', line 127</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_standard_gradient'>standard_gradient</span><span class='lparen'>(</span><span class='id identifier rubyid_gradient'>gradient</span><span class='comma'>,</span> <span class='id identifier rubyid_total'>total</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span>
   <span class='kw'>case</span> <span class='id identifier rubyid_gradient'>gradient</span>

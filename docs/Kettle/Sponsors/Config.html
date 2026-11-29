@@ -88,8 +88,11 @@
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    <p>Loads sponsors and optional theme settings from a kettle-jem config file<br />
-or a standalone registry.</p>
+    <p>Loads sponsors, theme, badge-server, and README layout settings from the<br />
+canonical +.kettle/sponsors.yml+ (or a standalone registry YAML).</p>
+
+<p>Legacy +.structuredmerge/kettle-jem.yml+ sponsor keys are never read here;<br />
+run <span class='object_link'><a href="Migrator.html#migrate!-class_method" title="Kettle::Sponsors::Migrator.migrate! (method)">Migrator.migrate!</a></span> first so legacy config is migrated once and removed.</p>
 
 
   </div>
@@ -138,7 +141,7 @@ or a standalone registry.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#load_all-class_method" title="load_all (class method)">.<strong>load_all</strong>(path)  &#x21d2; Hash{Symbol =&gt; Object} </a>
+      <a href="#load_all-class_method" title="load_all (class method)">.<strong>load_all</strong>(path, env: ENV, **_options)  &#x21d2; Hash{Symbol =&gt; Object} </a>
     
 
     
@@ -152,7 +155,53 @@ or a standalone registry.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Load both sponsors and theme from +path+.</p>
+    <span class="summary_desc"><div class='inline'><p>Load sponsors, theme, badge server, and README options from +path+.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#load_readme_options-class_method" title="load_readme_options (class method)">.<strong>load_readme_options</strong>(path)  &#x21d2; Hash{Symbol =&gt; Object} </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Load optional README badge-slot layout settings from top-level +readme:+.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#load_server-class_method" title="load_server (class method)">.<strong>load_server</strong>(path, env: ENV, **_options)  &#x21d2; BadgeServer </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Load badge-server settings from top-level +server:+, with ENV fallbacks.</p>
 </div></span>
   
 </li>
@@ -175,7 +224,30 @@ or a standalone registry.</p>
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Load theme settings from +readme.sponsor_theme+, +sponsor_theme+, or +theme+.</p>
+    <span class="summary_desc"><div class='inline'><p>Load theme settings from top-level +theme:+.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#project_root_for-class_method" title="project_root_for (class method)">.<strong>project_root_for</strong>(path)  &#x21d2; String </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Resolve the project root for a config file path.</p>
 </div></span>
   
 </li>
@@ -244,8 +316,7 @@ or a standalone registry.</p>
       
       
         &mdash;
-        <div class='inline'><p>kettle-jem.yml (sponsors under readme.corporate_sponsors)<br />
-or a registry file with a top-level +sponsors:+ list.</p>
+        <div class='inline'><p>path to +.kettle/sponsors.yml+ or a registry file</p>
 </div>
       
     </li>
@@ -289,8 +360,6 @@ or a registry file with a top-level +sponsors:+ list.</p>
       <pre class="lines">
 
 
-16
-17
 18
 19
 20
@@ -303,15 +372,13 @@ or a registry file with a top-level +sponsors:+ list.</p>
 27</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 16</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 18</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_load'>load</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='id identifier rubyid_read_yaml'>read_yaml</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='lbracket'>[</span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
 
-  <span class='id identifier rubyid_entries'>entries</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>sponsors</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span> <span class='op'>||</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_dig'>dig</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>readme</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>corporate_sponsors</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='op'>||</span>
-    <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_dig'>dig</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>sponsorships</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>corporate</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>corporate_sponsors</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span>
-  <span class='id identifier rubyid_sponsors'>sponsors</span> <span class='op'>=</span> <span class='const'>Array</span><span class='lparen'>(</span><span class='id identifier rubyid_entries'>entries</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_entry'>entry</span><span class='op'>|</span> <span class='const'><span class='object_link'><a href="Sponsor.html" title="Kettle::Sponsors::Sponsor (class)">Sponsor</a></span></span><span class='period'>.</span><span class='id identifier rubyid_from_h'><span class='object_link'><a href="Sponsor.html#from_h-class_method" title="Kettle::Sponsors::Sponsor.from_h (method)">from_h</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
+  <span class='id identifier rubyid_sponsors'>sponsors</span> <span class='op'>=</span> <span class='const'>Array</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>sponsors</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_entry'>entry</span><span class='op'>|</span> <span class='const'><span class='object_link'><a href="Sponsor.html" title="Kettle::Sponsors::Sponsor (class)">Sponsor</a></span></span><span class='period'>.</span><span class='id identifier rubyid_from_h'><span class='object_link'><a href="Sponsor.html#from_h-class_method" title="Kettle::Sponsors::Sponsor.from_h (method)">from_h</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_entry'>entry</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
   <span class='id identifier rubyid_dupes'>dupes</span> <span class='op'>=</span> <span class='id identifier rubyid_sponsors'>sponsors</span><span class='period'>.</span><span class='id identifier rubyid_group_by'>group_by</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:slug</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_select'>select</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid__'>_</span><span class='comma'>,</span> <span class='id identifier rubyid_list'>list</span><span class='op'>|</span> <span class='id identifier rubyid_list'>list</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span> <span class='op'>&gt;</span> <span class='int'>1</span> <span class='rbrace'>}</span><span class='period'>.</span><span class='id identifier rubyid_keys'>keys</span>
   <span class='id identifier rubyid_raise'>raise</span> <span class='const'><span class='object_link'><a href="Error.html" title="Kettle::Sponsors::Error (class)">Error</a></span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>sponsor slug collision: </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_dupes'>dupes</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>, </span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_dupes'>dupes</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
 
@@ -325,7 +392,7 @@ or a registry file with a top-level +sponsors:+ list.</p>
       <div class="method_details ">
   <h3 class="signature " id="load_all-class_method">
   
-    .<strong>load_all</strong>(path)  &#x21d2; <tt>Hash{Symbol =&gt; Object}</tt> 
+    .<strong>load_all</strong>(path, env: ENV, **_options)  &#x21d2; <tt>Hash{Symbol =&gt; Object}</tt> 
   
 
   
@@ -333,7 +400,7 @@ or a registry file with a top-level +sponsors:+ list.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Load both sponsors and theme from +path+.</p>
+    <p>Load sponsors, theme, badge server, and README options from +path+.</p>
 
 
   </div>
@@ -353,6 +420,38 @@ or a registry file with a top-level +sponsors:+ list.</p>
       
     </li>
   
+    <li>
+      
+        <span class='name'>env</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>ENV</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>environment variables for server fallbacks</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>_options</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>forward-compatible options</p>
+</div>
+      
+    </li>
+  
 </ul>
 
 <p class="tag_title">Returns:</p>
@@ -366,7 +465,7 @@ or a registry file with a top-level +sponsors:+ list.</p>
       
       
         &mdash;
-        <div class='inline'><p>+{sponsors: Array<Sponsor>, theme: Theme}+</Sponsor></p>
+        <div class='inline'><p>+theme:, server:, readme:+</p>
 </div>
       
     </li>
@@ -379,15 +478,223 @@ or a registry file with a top-level +sponsors:+ list.</p>
       <pre class="lines">
 
 
-43
-44
-45</pre>
+74
+75
+76
+77
+78
+79
+80
+81</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 43</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 74</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_load_all'>load_all</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
-  <span class='lbrace'>{</span><span class='label'>sponsors:</span> <span class='id identifier rubyid_load'>load</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='label'>theme:</span> <span class='id identifier rubyid_load_theme'>load_theme</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span><span class='rbrace'>}</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_load_all'>load_all</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='label'>env:</span> <span class='const'>ENV</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span><span class='rparen'>)</span>
+  <span class='lbrace'>{</span>
+    <span class='label'>sponsors:</span> <span class='id identifier rubyid_load'>load</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span><span class='comma'>,</span>
+    <span class='label'>theme:</span> <span class='id identifier rubyid_load_theme'>load_theme</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span><span class='comma'>,</span>
+    <span class='label'>server:</span> <span class='id identifier rubyid_load_server'>load_server</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='label'>env:</span> <span class='id identifier rubyid_env'>env</span><span class='rparen'>)</span><span class='comma'>,</span>
+    <span class='label'>readme:</span> <span class='id identifier rubyid_load_readme_options'>load_readme_options</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
+  <span class='rbrace'>}</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="load_readme_options-class_method">
+  
+    .<strong>load_readme_options</strong>(path)  &#x21d2; <tt>Hash{Symbol =&gt; Object}</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Load optional README badge-slot layout settings from top-level +readme:+.</p>
+
+<p>Supported keys: +shields_anchor+, +card_height+, +card_width+, +local_dir+.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>path</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>path to +.kettle/sponsors.yml+</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Hash{Symbol =&gt; Object}</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 55</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_load_readme_options'>load_readme_options</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='id identifier rubyid_read_yaml'>read_yaml</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_raw'>raw</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>readme</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span>
+  <span class='kw'>return</span> <span class='lbrace'>{</span><span class='rbrace'>}</span> <span class='kw'>unless</span> <span class='id identifier rubyid_raw'>raw</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Hash</span><span class='rparen'>)</span>
+
+  <span class='id identifier rubyid_opts'>opts</span> <span class='op'>=</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>
+  <span class='id identifier rubyid_opts'>opts</span><span class='lbracket'>[</span><span class='symbol'>:anchor</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_raw'>raw</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>shields_anchor</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_raw'>raw</span><span class='period'>.</span><span class='id identifier rubyid_key?'>key?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>shields_anchor</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_opts'>opts</span><span class='lbracket'>[</span><span class='symbol'>:card_height</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_raw'>raw</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_height</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_raw'>raw</span><span class='period'>.</span><span class='id identifier rubyid_key?'>key?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_height</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_opts'>opts</span><span class='lbracket'>[</span><span class='symbol'>:card_width</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_raw'>raw</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_width</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_raw'>raw</span><span class='period'>.</span><span class='id identifier rubyid_key?'>key?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_width</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_opts'>opts</span><span class='lbracket'>[</span><span class='symbol'>:local_dir</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_raw'>raw</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>local_dir</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span> <span class='kw'>if</span> <span class='id identifier rubyid_raw'>raw</span><span class='period'>.</span><span class='id identifier rubyid_key?'>key?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>local_dir</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='op'>!</span><span class='id identifier rubyid_raw'>raw</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>local_dir</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
+  <span class='id identifier rubyid_opts'>opts</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="load_server-class_method">
+  
+    .<strong>load_server</strong>(path, env: ENV, **_options)  &#x21d2; <tt><span class='object_link'><a href="BadgeServer.html" title="Kettle::Sponsors::BadgeServer (class)">BadgeServer</a></span></tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Load badge-server settings from top-level +server:+, with ENV fallbacks.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>path</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>path to +.kettle/sponsors.yml+ or registry YAML</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>env</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>ENV</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>environment variables for fallback overrides</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>_options</span>
+      
+      
+        <span class='type'>(<tt>Hash</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>forward-compatible options</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="BadgeServer.html" title="Kettle::Sponsors::BadgeServer (class)">BadgeServer</a></span></tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+44
+45
+46
+47</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 44</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_load_server'>load_server</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='label'>env:</span> <span class='const'>ENV</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='id identifier rubyid_read_yaml'>read_yaml</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
+  <span class='const'><span class='object_link'><a href="BadgeServer.html" title="Kettle::Sponsors::BadgeServer (class)">BadgeServer</a></span></span><span class='period'>.</span><span class='id identifier rubyid_from_h'><span class='object_link'><a href="BadgeServer.html#from_h-class_method" title="Kettle::Sponsors::BadgeServer.from_h (method)">from_h</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>server</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='label'>env:</span> <span class='id identifier rubyid_env'>env</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -405,7 +712,7 @@ or a registry file with a top-level +sponsors:+ list.</p>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Load theme settings from +readme.sponsor_theme+, +sponsor_theme+, or +theme+.</p>
+    <p>Load theme settings from top-level +theme:+.</p>
 
 
   </div>
@@ -424,7 +731,7 @@ or a registry file with a top-level +sponsors:+ list.</p>
       
       
         &mdash;
-        <div class='inline'><p>path to config or registry YAML</p>
+        <div class='inline'><p>path to +.kettle/sponsors.yml+ or registry YAML</p>
 </div>
       
     </li>
@@ -454,16 +761,86 @@ or a registry file with a top-level +sponsors:+ list.</p>
 33
 34
 35
-36
-37</pre>
+36</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 33</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_load_theme'>load_theme</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='id identifier rubyid_read_yaml'>read_yaml</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_raw'>raw</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_dig'>dig</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>readme</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>sponsor_theme</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>sponsor_theme</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span> <span class='op'>||</span> <span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>theme</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span>
-  <span class='const'><span class='object_link'><a href="Theme.html" title="Kettle::Sponsors::Theme (class)">Theme</a></span></span><span class='period'>.</span><span class='id identifier rubyid_from_h'><span class='object_link'><a href="Theme.html#from_h-class_method" title="Kettle::Sponsors::Theme.from_h (method)">from_h</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_raw'>raw</span><span class='rparen'>)</span>
+  <span class='const'><span class='object_link'><a href="Theme.html" title="Kettle::Sponsors::Theme (class)">Theme</a></span></span><span class='period'>.</span><span class='id identifier rubyid_from_h'><span class='object_link'><a href="Theme.html#from_h-class_method" title="Kettle::Sponsors::Theme.from_h (method)">from_h</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>theme</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="project_root_for-class_method">
+  
+    .<strong>project_root_for</strong>(path)  &#x21d2; <tt>String</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Resolve the project root for a config file path. When +path+ lives inside<br />
+a +.kettle/+ directory, returns its parent directory; otherwise returns<br />
++File.dirname(path)+.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>path</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+89
+90
+91
+92</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 89</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_project_root_for'>project_root_for</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_dir'>dir</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_dirname'>dirname</span><span class='lparen'>(</span><span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_expand_path'>expand_path</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span><span class='rparen'>)</span>
+  <span class='lparen'>(</span><span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_basename'>basename</span><span class='lparen'>(</span><span class='id identifier rubyid_dir'>dir</span><span class='rparen'>)</span> <span class='op'>==</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>.kettle</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span> <span class='op'>?</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_dirname'>dirname</span><span class='lparen'>(</span><span class='id identifier rubyid_dir'>dir</span><span class='rparen'>)</span> <span class='op'>:</span> <span class='id identifier rubyid_dir'>dir</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -485,14 +862,14 @@ or a registry file with a top-level +sponsors:+ list.</p>
       <pre class="lines">
 
 
-47
-48
-49
-50
-51</pre>
+94
+95
+96
+97
+98</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 47</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/config.rb', line 94</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_read_yaml'>read_yaml</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='lbrace'>{</span><span class='rbrace'>}</span> <span class='kw'>unless</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_file?'>file?</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>

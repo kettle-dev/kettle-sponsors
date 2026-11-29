@@ -70,7 +70,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 and <a href="https://tom.preston-werner.com/2022/05/23/major-version-numbers-are-not-sacred.html">yes</a>, platform and engine support are part of the <a href="https://github.com/semver/semver/issues/716#issuecomment-869336139">public API</a>.<br>
 Please file a bug if you notice a violation of semantic versioning.</p>
 
-<h2 id="unreleased"><a href="https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.1...HEAD">Unreleased</a></h2>
+<h2 id="unreleased"><a href="https://github.com/kettle-dev/kettle-sponsors/compare/v1.0.0...HEAD">Unreleased</a></h2>
 
 <h3 id="added">Added</h3>
 
@@ -84,6 +84,42 @@ Please file a bug if you notice a violation of semantic versioning.</p>
 
 <h3 id="security">Security</h3>
 
+<h2 id="100---2026-11-29">
+<a href="https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.1...v1.0.0">1.0.0</a> - 2026-11-29</h2>
+
+<ul>
+  <li>TAG: <a href="https://github.com/kettle-dev/kettle-sponsors/releases/tag/v1.0.0">v1.0.0</a>
+</li>
+  <li>COVERAGE: 97.02% – 1171/1207 lines in 21 files</li>
+  <li>BRANCH COVERAGE: 80.86% – 414/512 branches in 21 files</li>
+  <li>56.25% documented</li>
+</ul>
+
+<h3 id="added-1">Added</h3>
+
+<ul>
+  <li>Canonical <code>.kettle/sponsors.yml</code> configuration file with one-time <code>Kettle::Sponsors::Migrator</code> (and <code>kettle-sponsors migrate</code> CLI subcommand) that moves and prunes legacy <code>.structuredmerge/kettle-jem.yml</code> sponsor keys while preserving comments (#6).</li>
+  <li>AST-addressable README slot injection (<code>Kettle::Sponsors::ReadmeUpdater</code> and <code>kettle-sponsors readme</code>) populating <code>&lt;!-- kettle-sponsors:shields:start/end --&gt;</code> and <code>&lt;!-- kettle-sponsors:cards:start/end --&gt;</code> via <code>Ast::Crispr::Replace</code> on <code>html_comment_block</code> (with marker fallback) (#6).</li>
+  <li>Central badge-server configuration (<code>Kettle::Sponsors::BadgeServer</code>, <code>server:</code> block, <code>KETTLE_SPONSORS_SERVER_*</code> ENV overrides) and <code>kettle-sponsors sync</code> subcommand (#6).</li>
+  <li>Partial date support (<code>YYYY-MM</code> and <code>YYYY</code>) in <code>Sponsor#parse_date</code> (start-of-period for <code>since</code>, end-of-period for <code>until</code>) (#7).</li>
+  <li>Aspect-ratio-aware logo tiles (<code>LogoLoader.dimensions</code> / <code>aspect_ratio</code> for PNG, JPEG, WebP, and SVG) so wide wordmarks render legibly across desktop, phone, and shield variants (#7).</li>
+  <li>Optional <code>Theme</code> fixed grid dimensions (<code>card_width</code>, <code>card_height</code>, <code>phone_width</code>) with clean 2-line description wrapping (#7).</li>
+</ul>
+
+<h3 id="changed-1">Changed</h3>
+
+<ul>
+  <li>Default animation mode changed to <code>always</code> (honoring <code>prefers-reduced-motion: reduce</code>), <code>Markup.badges</code> omits <code>width=</code> by default and supports <code>height:</code>/<code>width:</code> options, and <code>Verifier</code> checks <code>shield/&lt;slug&gt;.svg</code> URLs (#6).</li>
+  <li>
+<code>kettle-sponsors</code> and <code>--check</code> default <code>--out</code> to <code>readme.local_dir</code> from <code>.kettle/sponsors.yml</code> when <code>--out</code> is omitted (#7).</li>
+</ul>
+
+<h3 id="fixed-1">Fixed</h3>
+
+<ul>
+  <li>Anchored <code>Markup.shields</code> now wraps each shield individually in <code>&lt;a href="#anchor"&gt;</code> separated by spaces outside the link so browsers do not render underlined spaces between badges (#7).</li>
+</ul>
+
 <h2 id="011---2026-11-27">
 <a href="https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.0...v0.1.1">0.1.1</a> - 2026-11-27</h2>
 
@@ -95,7 +131,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>59.62% documented</li>
 </ul>
 
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 
 <ul>
   <li>Embedded sponsor logo support (<code>logo</code> / <code>image_src</code> / <code>img_src</code>) via <code>Kettle::Sponsors::LogoLoader</code>: offline local file &amp; <code>data:</code> URI base64 embedding by default, with opt-in cached remote HTTP(S) fetching (<code>fetch_logos: true</code> / <code>--fetch-logos</code>).</li>
@@ -105,7 +141,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>Kind-specific CSS animations (<code>Kettle::Sponsors::Animations</code>, <code>animate: none | hover | always</code>, honoring <code>prefers-reduced-motion</code>): 3D metallic gold/silver coins (<code>financial</code>), ECG heartbeat sparkline (<code>compute</code>), glowing keyboard (<code>time</code>), and interlocking gears (<code>services</code>).</li>
 </ul>
 
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 13 project files since the last release:
@@ -123,7 +159,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   </li>
 </ul>
 
-<h3 id="fixed-1">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 
 <ul>
   <li>Completed the user-managed <code>README.md</code> sections (<code>Synopsis</code>, <code>Configuration</code>, and <code>Basic Usage</code>) documenting <code>kettle-jem</code> plugin setup, sponsor configuration options, CLI usage, the Ruby API, and generated SVG badge examples hosted in <code>docs/images/</code>.</li>
@@ -141,7 +177,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>Initial release</li>
 </ul>
 
-<h3 id="added-2">Added</h3>
+<h3 id="added-3">Added</h3>
 
 <ul>
   <li>kettle-jem-template-20260720-005 - README Support &amp; Community links now<br>
@@ -166,7 +202,7 @@ engine support needs.</p>
 <code>kettle-sponsors publish --from PATH --registry PATH</code> merges sponsors by slug into a central registry file (deterministic, idempotent)</li>
 </ul>
 
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 6 project files:
@@ -203,7 +239,7 @@ installing the main Gemfile bundle.</p>
   </li>
 </ul>
 
-<h3 id="fixed-2">Fixed</h3>
+<h3 id="fixed-3">Fixed</h3>
 
 <ul>
   <li>kettle-jem-template-20260720-003 - StructuredMerge Git diff driver config now<br>
