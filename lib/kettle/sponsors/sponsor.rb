@@ -15,13 +15,13 @@ module Kettle
       def self.from_h(hash)
         new(
           name: hash["name"],
-          href: hash["target_href"] || hash["url"],
+          href: hash["target_href"],
           since: hash["since"],
           until_date: hash["until"],
           description: hash["description"],
           badge: hash["badge"],
           kind: hash["kind"],
-          logo: hash["logo"] || hash["image_src"] || hash["img_src"],
+          logo: hash["logo"],
           label: hash["label"],
           color: hash["color"],
           logo_background: hash["logo_background"]

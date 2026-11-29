@@ -28,8 +28,8 @@ module Kettle
           url: h["url"] || env["KETTLE_SPONSORS_SERVER_URL"],
           asset_root: h["asset_root"] || env["KETTLE_SPONSORS_SERVER_ASSET_ROOT"],
           base_url: h["base_url"] || env["KETTLE_SPONSORS_SERVER_BASE_URL"],
-          path: h["path"] || h["clone_path"] || h["local_path"] || env["KETTLE_SPONSORS_SERVER_PATH"],
-          dir: h["dir"] || h["output_dir"] || env["KETTLE_SPONSORS_SERVER_DIR"],
+          path: h["path"] || env["KETTLE_SPONSORS_SERVER_PATH"],
+          dir: h["dir"] || env["KETTLE_SPONSORS_SERVER_DIR"],
           registry: h["registry"] || env["KETTLE_SPONSORS_SERVER_REGISTRY"]
         )
       end

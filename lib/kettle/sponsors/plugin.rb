@@ -2,8 +2,9 @@
 
 module Kettle
   module Sponsors
-    # kettle-jem plugin: renders locally-hosted badges and injects sponsor badge
-    # slots into README.md after template files exist.
+    # kettle-jem plugin: migrates legacy sponsor config once to +.kettle/sponsors.yml+,
+    # renders locally-hosted badges, and injects sponsor badge slots into README.md
+    # after template files exist.
     # Central badges need no local files; they are referenced by URL.
     module Plugin
       module_function
@@ -15,8 +16,20 @@ module Kettle
       end
 
       def apply(context)
+        migrate_legacy(context)
         render_local(context)
         update_readme(context)
+      end
+
+      def migrate_legacy(context)
+        result = Migrator.migrate!(project_root: context.project_root)
+        return unless result[:migrated]
+
+        context.helpers.record_template_result(result[:target], :replace)
+        context.helpers.record_template_result(result[:source], result[:deleted_source] ? :delete : :replace)
+        context.out.report_detail("[kettle-sponsors] Migrated legacy sponsor config to #{CONFIG_PATH}")
+      rescue Error => e
+        context.out.warning("[kettle-sponsors] #{e.message}")
       end
 
       def render_local(context)

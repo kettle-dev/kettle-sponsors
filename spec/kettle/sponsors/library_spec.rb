@@ -11,7 +11,7 @@ RSpec.describe Kettle::Sponsors do
   let(:gh) do
     Kettle::Sponsors::Sponsor.from_h(
       "name" => "GitHub",
-      "url" => "https://github.com",
+      "target_href" => "https://github.com",
       "since" => "2026-08-29",
       "description" => "Copilot Max",
       "kind" => "compute",
@@ -27,7 +27,7 @@ RSpec.describe Kettle::Sponsors do
   end
 
   describe Kettle::Sponsors::Sponsor do
-    it "normalizes aliases, kind, logo, slug and window" do
+    it "normalizes canonical fields, kind, logo, slug and window" do
       expect(gh.href).to eq("https://github.com")
       expect(gh.slug).to eq("github")
       expect(gh.kind).to eq("compute")
@@ -37,16 +37,15 @@ RSpec.describe Kettle::Sponsors do
       expect(expired.kind).to eq("financial")
     end
 
-    it "accepts image_src and img_src aliases for logo" do
-      s1 = described_class.from_h("name" => "A", "image_src" => "logos/a.svg")
-      s2 = described_class.from_h("name" => "B", "img_src" => "https://example.com/b.png")
-      expect(s1.logo).to eq("logos/a.svg")
-      expect(s2.logo).to eq("https://example.com/b.png")
+    it "ignores legacy aliases in canonical Sponsor.from_h" do
+      s = described_class.from_h("name" => "A", "url" => "https://old.example", "image_src" => "logos/a.svg")
+      expect(s.href).to eq("")
+      expect(s.logo).to be_nil
     end
 
     it "rejects invalid links, badge modes, kinds, dates, and logo schemes" do
       expect { described_class.from_h("name" => "") }.to raise_error(Kettle::Sponsors::Error)
-      expect { described_class.from_h("name" => "X", "url" => "javascript:alert(1)") }.to raise_error(Kettle::Sponsors::Error)
+      expect { described_class.from_h("name" => "X", "target_href" => "javascript:alert(1)") }.to raise_error(Kettle::Sponsors::Error)
       expect { described_class.from_h("name" => "X", "badge" => "nope") }.to raise_error(Kettle::Sponsors::Error)
       expect { described_class.from_h("name" => "X", "kind" => "magic") }.to raise_error(Kettle::Sponsors::Error)
       expect { described_class.from_h("name" => "X", "since" => "not-a-date") }.to raise_error(Kettle::Sponsors::Error)
@@ -157,30 +156,37 @@ RSpec.describe Kettle::Sponsors do
   end
 
   describe Kettle::Sponsors::Config do
-    it "loads sponsors, theme, server, and readme options and detects slug collisions" do
+    it "loads canonical .kettle/sponsors.yml only, detects slug collisions, and resolves project root" do
       Dir.mktmpdir do |dir|
-        path = File.join(dir, "c.yml")
-        File.write(path, "readme:\n  corporate_sponsors:\n    - name: A B\n    - name: a-b\n")
+        kettle_dir = File.join(dir, ".kettle")
+        FileUtils.mkdir_p(kettle_dir)
+        path = File.join(kettle_dir, "sponsors.yml")
+
+        File.write(path, "sponsors:\n  - name: A B\n  - name: a-b\n")
         expect { described_class.load(path) }.to raise_error(Kettle::Sponsors::Error, /collision/)
 
+        # Legacy nested keys are NOT read by Config (must go through Migrator first)
+        legacy = File.join(dir, "legacy.yml")
+        File.write(legacy, "readme:\n  corporate_sponsors:\n    - name: Ignored\n")
+        expect(described_class.load(legacy)).to be_empty
+
         File.write(path, <<~YAML)
+          theme:
+            background: "#111111"
+            animate: hover
+          server:
+            url: https://cdn.example.org
+            asset_root: sponsors
+            path: ../logos
+            dir: docs/sponsors
           readme:
-            sponsor_theme:
-              background: "#111111"
-              animate: hover
-            sponsor_server:
-              url: https://cdn.example.org
-              asset_root: sponsors
-              path: ../logos
-              dir: docs/sponsors
-            sponsor_badges:
-              shields_anchor: "#sponsors"
-              card_height: 64
-              card_width: 220
-              local_dir: assets/sponsors
-            corporate_sponsors:
-              - name: A
-                kind: time
+            shields_anchor: "#sponsors"
+            card_height: 64
+            card_width: 220
+            local_dir: assets/sponsors
+          sponsors:
+            - name: A
+              kind: time
         YAML
         loaded = described_class.load_all(path, env: {})
         expect(loaded[:sponsors].map(&:name)).to eq(["A"])
@@ -191,9 +197,119 @@ RSpec.describe Kettle::Sponsors do
         expect(loaded[:server].path).to eq("../logos")
         expect(loaded[:server].dir).to eq("docs/sponsors")
         expect(loaded[:readme]).to eq(anchor: "#sponsors", card_height: 64, card_width: 220, local_dir: "assets/sponsors")
+        expect(described_class.project_root_for(path)).to eq(dir)
+        expect(described_class.project_root_for(legacy)).to eq(dir)
         expect(described_class.load(File.join(dir, "missing.yml"))).to be_empty
         expect(described_class.load_theme(File.join(dir, "missing.yml")).background).to eq("#0d1117")
         expect(described_class.load_server(File.join(dir, "missing.yml"), env: {}).base_url).to eq(Kettle::Sponsors::CENTRAL_BASE)
+      end
+    end
+  end
+
+  describe Kettle::Sponsors::Migrator do
+    it "migrates legacy kettle-jem.yml sponsor keys to .kettle/sponsors.yml and prunes them while preserving comments" do
+      Dir.mktmpdir do |dir|
+        sm_dir = File.join(dir, ".structuredmerge")
+        FileUtils.mkdir_p(sm_dir)
+        legacy_path = File.join(sm_dir, "kettle-jem.yml")
+        target_path = File.join(dir, Kettle::Sponsors::CONFIG_PATH)
+
+        File.write(legacy_path, <<~YAML)
+          # Top comment preserved
+          readme:
+            top_logos: org
+            # Keep this comment
+            corporate_sponsors:
+              - name: Acme Corp
+                url: https://acme.example
+                img_src: docs/images/acme.svg
+                kind: compute
+                since: 2026-01-15
+            sponsor_theme:
+              background: "#14211f"
+              coin_metal: silver
+            sponsor_server:
+              url: https://logos.example.org
+              asset_root: sponsors
+              clone_path: ../logos
+              output_dir: docs/sponsors
+            sponsor_badges:
+              shields_anchor: "#sponsors"
+              card_height: 64
+            # Badge comment preserved
+            badges:
+              fossa: false
+          licenses:
+            - MIT
+        YAML
+
+        result = described_class.migrate!(project_root: dir)
+        expect(result[:migrated]).to be(true)
+        expect(result[:deleted_source]).to be(false)
+        expect(File.file?(target_path)).to be(true)
+
+        loaded = Kettle::Sponsors::Config.load_all(target_path, env: {})
+        expect(loaded[:sponsors].map(&:name)).to eq(["Acme Corp"])
+        expect(loaded[:sponsors].first.href).to eq("https://acme.example")
+        expect(loaded[:sponsors].first.logo).to eq("docs/images/acme.svg")
+        expect(loaded[:sponsors].first.kind).to eq("compute")
+        expect(loaded[:theme].background).to eq("#14211f")
+        expect(loaded[:theme].coin_metal).to eq("silver")
+        expect(loaded[:server].base_url).to eq("https://logos.example.org/sponsors")
+        expect(loaded[:server].path).to eq("../logos")
+        expect(loaded[:server].dir).to eq("docs/sponsors")
+        expect(loaded[:readme]).to eq(anchor: "#sponsors", card_height: 64)
+
+        remaining_text = File.read(legacy_path)
+        expect(remaining_text).to include("# Top comment preserved", "# Badge comment preserved", "top_logos: org", "fossa: false", "- MIT")
+        expect(remaining_text).not_to include("corporate_sponsors", "sponsor_theme", "sponsor_server", "sponsor_badges")
+        remaining_yaml = YAML.safe_load(remaining_text, permitted_classes: [Date], aliases: true)
+        expect(remaining_yaml.dig("readme", "top_logos")).to eq("org")
+        expect(remaining_yaml.dig("readme", "badges", "fossa")).to be(false)
+        expect(remaining_yaml["licenses"]).to eq(["MIT"])
+
+        # Second run is a deterministic no-op
+        expect(described_class.migrate!(project_root: dir)[:migrated]).to be(false)
+      end
+    end
+
+    it "merges with existing .kettle/sponsors.yml (canonical wins) and deletes empty dedicated legacy files" do
+      Dir.mktmpdir do |dir|
+        target = File.join(dir, Kettle::Sponsors::CONFIG_PATH)
+        FileUtils.mkdir_p(File.dirname(target))
+        File.write(target, <<~YAML)
+          theme:
+            coin_metal: gold
+          sponsors:
+            - name: Acme
+              target_href: https://canonical.example
+        YAML
+
+        legacy = File.join(dir, "old-sponsors.yml")
+        File.write(legacy, <<~YAML)
+          sponsorships:
+            corporate:
+              - name: Acme
+                url: https://legacy.example
+              - name: Beta
+                url: https://beta.example
+          sponsor_theme:
+            coin_metal: silver
+            background: "#222222"
+        YAML
+
+        result = described_class.migrate!(project_root: dir, legacy_path: legacy)
+        expect(result[:migrated]).to be(true)
+        expect(result[:deleted_source]).to be(true)
+        expect(File.exist?(legacy)).to be(false)
+
+        loaded = Kettle::Sponsors::Config.load_all(target, env: {})
+        expect(loaded[:theme].coin_metal).to eq("gold")
+        expect(loaded[:theme].background).to eq("#222222")
+        by_slug = loaded[:sponsors].to_h { |s| [s.slug, s] }
+        expect(by_slug.keys).to contain_exactly("acme", "beta")
+        expect(by_slug["acme"].href).to eq("https://canonical.example")
+        expect(by_slug["beta"].href).to eq("https://beta.example")
       end
     end
   end
@@ -370,7 +486,7 @@ RSpec.describe Kettle::Sponsors do
     end
 
     it "uses the local directory for local sponsors and supports individual or group-anchored shield parades" do
-      local = Kettle::Sponsors::Sponsor.from_h("name" => "Loc", "url" => "https://l.example", "badge" => "local", "kind" => "services")
+      local = Kettle::Sponsors::Sponsor.from_h("name" => "Loc", "target_href" => "https://l.example", "badge" => "local", "kind" => "services")
       unlinked = Kettle::Sponsors::Sponsor.from_h("name" => "Bare", "badge" => "local")
       expect(described_class.badges([local, unlinked], today: today)).to include("</a> <picture>")
 
@@ -506,7 +622,7 @@ RSpec.describe Kettle::Sponsors do
       Dir.mktmpdir do |dir|
         cfg = File.join(dir, "c.yml")
         out = File.join(dir, "out")
-        File.write(cfg, "sponsors:\n  - name: GitHub\n    url: https://github.com\n    kind: compute\n")
+        File.write(cfg, "sponsors:\n  - name: GitHub\n    target_href: https://github.com\n    kind: compute\n")
         io = StringIO.new
         args = ["--config", cfg, "--out", out, "--animate", "hover", "--shield-style", "plastic", "--coin-metal", "silver"]
         expect(described_class.new(args + ["--check"], out: io).run).to eq(1)
@@ -517,23 +633,24 @@ RSpec.describe Kettle::Sponsors do
       end
     end
 
-    it "supports sync and readme subcommands and badge-server flags" do
+    it "supports migrate, sync, and readme subcommands and badge-server flags" do
       Dir.mktmpdir do |dir|
         server_dir = File.join(dir, "logos")
         FileUtils.mkdir_p(server_dir)
-        cfg = File.join(dir, "kettle-jem.yml")
+        kettle_dir = File.join(dir, ".kettle")
+        FileUtils.mkdir_p(kettle_dir)
+        cfg = File.join(kettle_dir, "sponsors.yml")
         readme = File.join(dir, "README.md")
         File.write(cfg, <<~YAML)
-          readme:
-            sponsor_server:
-              url: https://logos.example.org
-              asset_root: assets/sponsors
-              path: #{server_dir}
-              dir: docs/assets/sponsors
-            corporate_sponsors:
-              - name: GitHub
-                target_href: https://github.com
-                kind: compute
+          server:
+            url: https://logos.example.org
+            asset_root: assets/sponsors
+            path: logos
+            dir: docs/assets/sponsors
+          sponsors:
+            - name: GitHub
+              target_href: https://github.com
+              kind: compute
         YAML
         File.write(readme, <<~MD)
           <!-- kettle-sponsors:shields:start -->
@@ -552,6 +669,13 @@ RSpec.describe Kettle::Sponsors do
         updated = File.read(readme)
         expect(updated).to include("https://logos.example.org/assets/sponsors/shield/github.svg")
         expect(updated).to include('height="64"')
+
+        legacy = File.join(dir, "legacy-jem.yml")
+        migrated_target = File.join(dir, "migrated.yml")
+        File.write(legacy, "readme:\n  top_logos: org\n  corporate_sponsors:\n    - name: Legacy\n      url: https://legacy.example\n")
+        expect(described_class.new(["migrate", "--from", legacy, "--config", migrated_target], out: io, env: {}).run).to eq(0)
+        expect(io.string).to include("migrated legacy sponsor config")
+        expect(Kettle::Sponsors::Config.load(migrated_target).map(&:name)).to eq(["Legacy"])
       end
     end
   end
@@ -563,16 +687,18 @@ RSpec.describe Kettle::Sponsors do
       Kettle::Sponsors.register_kettle_jem_plugin(registrar)
     end
 
-    it "renders local sponsors and updates README badge slots, recording modified files" do
+    it "migrates legacy config first, renders local sponsors, and updates README badge slots" do
       Dir.mktmpdir do |dir|
         FileUtils.mkdir_p(File.join(dir, ".structuredmerge"))
-        File.write(File.join(dir, Kettle::Sponsors::CONFIG_PATH), <<~YAML)
+        legacy_path = File.join(dir, Kettle::Sponsors::LEGACY_CONFIG_PATH)
+        File.write(legacy_path, <<~YAML)
           readme:
+            top_logos: org
             sponsor_badges:
               card_height: 64
             corporate_sponsors:
               - name: Loc
-                target_href: https://loc.example
+                url: https://loc.example
                 badge: local
               - name: Cen
                 target_href: https://cen.example
@@ -595,9 +721,13 @@ RSpec.describe Kettle::Sponsors do
         allow(helpers).to receive(:record_template_result) { |p, a| recorded << [File.basename(p), a] }
         context = double("context", project_root: dir, helpers: helpers, out: double("out", report_detail: nil, warning: nil))
         described_class.apply(context)
-        expect(recorded.map(&:first)).to eq(%w[loc.svg loc.svg loc.svg README.md])
+
+        expect(File.file?(File.join(dir, Kettle::Sponsors::CONFIG_PATH))).to be(true)
+        expect(File.read(legacy_path)).not_to include("corporate_sponsors", "sponsor_badges")
+        expect(File.read(legacy_path)).to include("top_logos: org")
+        expect(recorded.map(&:first)).to eq(%w[sponsors.yml kettle-jem.yml loc.svg loc.svg loc.svg README.md])
         readme = File.read(readme_path)
-        expect(readme).to include('<a href="#corporate-sponsorship"><img src="docs/assets/images/sponsors/shield/loc.svg" alt="sponsor: Loc"> <img src="https://logos.galtzo.com/assets/images/sponsors/shield/cen.svg" alt="sponsor: Cen"></a>')
+        expect(readme).to include('<a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/cen.svg" alt="sponsor: Cen"> <img src="docs/assets/images/sponsors/shield/loc.svg" alt="sponsor: Loc"></a>')
         expect(readme).to include('height="64"')
       end
     end
@@ -610,9 +740,9 @@ RSpec.describe Kettle::Sponsors do
 
     it "merges by slug (incoming wins), keeps registry-only entries, sorts, and is idempotent" do
       Dir.mktmpdir do |dir|
-        from = File.join(dir, "family.yml")
+        from = File.join(dir, "sponsors.yml")
         reg = File.join(dir, "sub", "sponsors.yml")
-        write(from, "readme:\n  corporate_sponsors:\n    - name: GitHub\n      target_href: https://github.com\n      image_src: https://x/y.png\n      kind: compute\n      until: 2027-01-01\n")
+        write(from, "sponsors:\n  - name: GitHub\n    target_href: https://github.com\n    logo: https://x/y.png\n    kind: compute\n    until: 2027-01-01\n")
         FileUtils.mkdir_p(File.dirname(reg))
         write(reg, "sponsors:\n  - name: Zeta\n    target_href: https://z.example\n  - name: GitHub\n    target_href: https://old.example\n")
 
@@ -641,7 +771,7 @@ RSpec.describe Kettle::Sponsors do
       Dir.mktmpdir do |dir|
         from = File.join(dir, "f.yml")
         reg = File.join(dir, "r.yml")
-        File.write(from, "corporate_sponsors:\n  - name: A\n    url: https://a.example\n")
+        File.write(from, "sponsors:\n  - name: A\n    target_href: https://a.example\n")
         io = StringIO.new
         expect(Kettle::Sponsors::CLI.new(["publish", "--from", from, "--registry", reg], out: io, env: {}).run).to eq(0)
         expect(io.string).to include("registry updated")
