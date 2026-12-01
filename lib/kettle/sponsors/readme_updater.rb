@@ -1,5 +1,9 @@
 # frozen_string_literal: true
 
+require "cgi"
+require "ast/crispr"
+require "ast/crispr/markdown/markly"
+
 module Kettle
   module Sponsors
     # Injects sponsor badge markup into AST-addressable HTML comment slots in a
