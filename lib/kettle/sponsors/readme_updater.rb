@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "cgi/escape"
 require "ast/crispr"
 require "ast/crispr/markdown/markly"
 
