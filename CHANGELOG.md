@@ -38,6 +38,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Framing: the gem is presented as working in any project (any markdown file with the marker slots plus a sponsors config), not only kettle-jem/kettle-family managed projects — summary, description, and synopsis updated; the kettle-jem plugin remains an optional integration.
 
+- Phone badges: the top-right kind icon pill is now 2x as large (32x32, icon at 1.66 scale) for legibility, and auto-width cards reserve the wider pill.
+
 ### Deprecated
 
 ### Removed

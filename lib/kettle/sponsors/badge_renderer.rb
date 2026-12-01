@@ -118,7 +118,7 @@ module Kettle
         logo_h = 28
         logo_w = logo_tile_width(logo_uri, height: logo_h, max_ratio: 2.4, max_width: 68)
         tx = logo_uri ? (8 + logo_w + 8) : 11
-        pill_pad = 26
+        pill_pad = 52
 
         if theme.phone_width
           w = theme.phone_width
@@ -148,8 +148,8 @@ module Kettle
         <<~SVG
           <svg xmlns="http://www.w3.org/2000/svg" width="#{w}" height="#{h}" viewBox="0 0 #{w} #{h}" role="img" aria-label="#{esc(label)}">#{style_tag}
             <rect x=".5" y=".5" width="#{w - 1}" height="#{h - 1}" rx="5" fill="#{esc(theme.background)}" stroke="#{esc(theme.border)}"/>#{logo_tag}
-            <rect x="#{w - 22}" y="6" width="16" height="16" rx="4" fill="#{esc(theme.background)}" stroke="#{esc(theme.border)}" stroke-width="0.8"/>
-            <g transform="translate(#{w - 19},9) scale(0.83)">#{Icons.svg(sponsor.kind, color: accent)}</g>
+            <rect x="#{w - 38}" y="6" width="32" height="32" rx="8" fill="#{esc(theme.background)}" stroke="#{esc(theme.border)}" stroke-width="0.8"/>
+            <g transform="translate(#{w - 35},9) scale(1.66)">#{Icons.svg(sponsor.kind, color: accent)}</g>
             <text x="#{tx}" y="17" font-family="#{esc(font_stack)}" font-size="11.5" font-weight="700" fill="#{esc(theme.text)}">#{esc(sponsor.name)}</text>
             <text x="#{tx}" y="29" font-family="#{esc(font_stack)}" font-size="8.5" fill="#{esc(theme.muted)}">#{esc(since)}</text>#{desc_tag}
           </svg>
