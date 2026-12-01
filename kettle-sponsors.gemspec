@@ -12,8 +12,8 @@ Gem::Specification.new do |spec|
   spec.authors = ["Peter H. Boling"]
   spec.email = ["floss@galtzo.com"]
 
-  spec.summary = "💎 Sponsor badges for any project's README"
-  spec.description = "💎 Renders, verifies, and publishes sponsor badges (central or locally hosted SVGs) for any project's README — just a markdown file with HTML comment marker slots and a sponsors.yml config. Integrates as a kettle-jem plugin for templated READMEs, or standalone via the kettle-sponsors CLI."
+  spec.summary = "🎖️ Sponsor badges for any project's README"
+  spec.description = "🎖️ Renders, verifies, and publishes sponsor badges (central or locally hosted SVGs) for any project's README — just a markdown file with HTML comment marker slots and a sponsors.yml config. Integrates as a kettle-jem plugin for templated READMEs, or standalone via the kettle-sponsors CLI."
   spec.homepage = "https://github.com/kettle-dev/kettle-sponsors"
   spec.licenses = ["MIT"]
   spec.required_ruby_version = ">= 4.0.0"
