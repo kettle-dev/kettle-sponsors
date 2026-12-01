@@ -653,13 +653,6 @@ RSpec.describe Kettle::Sponsors do
       expect(cleared).to eq(readme_template)
     end
 
-    it "produces identical output using the marker fallback when ast-crispr-markdown-markly is unavailable" do
-      allow(described_class).to receive(:ast_crispr_markdown_available?).and_return(false)
-      updated = described_class.update_content(readme_template, sponsors: [gh], anchor: false, today: today)
-      expect(updated).to include('<a href="https://github.com"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/github.svg" alt="compute: GitHub"></a>')
-      expect(described_class.update_content(updated, sponsors: [gh], anchor: false, today: today)).to eq(updated)
-    end
-
     it "updates README files on disk and skips missing or unchanged files" do
       Dir.mktmpdir do |dir|
         readme = File.join(dir, "README.md")

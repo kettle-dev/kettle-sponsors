@@ -92,12 +92,7 @@ module Kettle
         start_text = "#{slot}:start"
         end_text = "#{slot}:end"
         replacement = format_slot(start_text, end_text, body)
-
-        if ast_crispr_markdown_available?
-          replace_with_ast_crispr(content, start_text, end_text, replacement, source_label: source_label)
-        else
-          replace_with_markers(content, start_text, end_text, replacement)
-        end
+        replace_with_ast_crispr(content, start_text, end_text, replacement, source_label: source_label)
       end
 
       def format_slot(start_text, end_text, body)
@@ -107,16 +102,6 @@ module Kettle
         return "#{open_comment}\n#{close_comment}\n" if trimmed.empty?
 
         "#{open_comment}\n#{trimmed}\n#{close_comment}\n"
-      end
-
-      def ast_crispr_markdown_available?
-        return true if defined?(Ast::Crispr::Replace) && defined?(Ast::Crispr::Markdown::Markly::Selectors)
-
-        require "ast/crispr"
-        require "ast/crispr/markdown/markly"
-        true
-      rescue LoadError
-        false
       end
 
       def replace_with_ast_crispr(content, start_text, end_text, replacement, source_label:)

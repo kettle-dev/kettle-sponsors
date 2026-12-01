@@ -34,6 +34,8 @@ Please file a bug if you notice a violation of semantic versioning.
   - other (1)
   - workflows (4)
 
+- BREAKING: Ruby floor raised from >= 3.2 to >= 4.0, and AST-based README slot injection is now non-optional: ast-crispr and ast-crispr-markdown-markly (>= 7.1.22) are declared runtime dependencies, so badge slot injection always uses the StructuredMerge AST stack. The marker-based string fallback is removed. Requires a major version bump at release.
+
 ### Deprecated
 
 ### Removed
