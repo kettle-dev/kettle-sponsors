@@ -1,19 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="304" height="52" viewBox="0 0 304 52" role="img" aria-label="Beacon OSS, Services, sponsor">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="64" viewBox="0 0 420 64" role="img" aria-label="Beacon OSS, Services, sponsor, Security audits and dependency scanning">
   <defs><filter id="nglow" x="-35%" y="-60%" width="170%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.1" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   <style>.ks-gear1,.ks-gear2{transform-box:fill-box;transform-origin:center}
-svg .ks-gear1{animation:ks-cw 6s linear infinite}
-svg .ks-gear2{animation:ks-ccw 4.5s linear infinite}
+svg .ks-gear1{animation:ks-cw 12s linear infinite}
+svg .ks-gear2{animation:ks-ccw 9s linear infinite}
 @keyframes ks-cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes ks-ccw{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
 @media (prefers-reduced-motion:reduce){.ks-gear1,.ks-gear2{animation:none!important}}</style>
-  <rect x=".5" y=".5" width="303" height="51" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <rect x=".5" y=".5" width="419" height="63" rx="6" fill="#0d1117" stroke="#30363d"/>
   <g opacity="0.65" filter="url(#nglow)">
-  <g class="ks-gear1"><polygon points="273.2,23.0 276.4,24.8 275.6,27.6 272.0,27.6 270.5,29.5 271.5,33.0 269.0,34.5 266.4,31.9 264.0,32.2 262.2,35.4 259.4,34.6 259.4,31.0 257.5,29.5 254.0,30.5 252.5,28.0 255.1,25.4 254.8,23.0 251.6,21.2 252.4,18.4 256.0,18.4 257.5,16.5 256.5,13.0 259.0,11.5 261.6,14.1 264.0,13.8 265.8,10.6 268.6,11.4 268.6,15.0 270.5,16.5 274.0,15.5 275.5,18.0 272.9,20.6" fill="none" stroke="#f0883e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="264" cy="23" r="4.0" fill="none" stroke="__COLOR__" stroke-width="1.1"/></g>
-  <g class="ks-gear2"><polygon points="290.3,35.0 292.6,36.6 291.7,39.2 288.9,39.0 287.2,40.5 286.9,43.3 284.2,43.8 282.9,41.2 280.8,40.5 278.2,41.7 276.5,39.6 278.1,37.2 277.7,35.0 275.4,33.4 276.3,30.8 279.1,31.0 280.8,29.5 281.1,26.7 283.8,26.2 285.1,28.8 287.2,29.5 289.8,28.3 291.5,30.4 289.9,32.8" fill="none" stroke="#f0883e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="284" cy="35" r="2.6" fill="none" stroke="__COLOR__" stroke-width="1.1"/></g>
+  <g class="ks-gear1"><polygon points="389.2,28.0 392.4,29.8 391.6,32.6 388.0,32.6 386.5,34.5 387.5,38.0 385.0,39.5 382.4,36.9 380.0,37.2 378.2,40.4 375.4,39.6 375.4,36.0 373.5,34.5 370.0,35.5 368.5,33.0 371.1,30.4 370.8,28.0 367.6,26.2 368.4,23.4 372.0,23.4 373.5,21.5 372.5,18.0 375.0,16.5 377.6,19.1 380.0,18.8 381.8,15.6 384.6,16.4 384.6,20.0 386.5,21.5 390.0,20.5 391.5,23.0 388.9,25.6" fill="none" stroke="#f0883e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="380" cy="28" r="4.0" fill="none" stroke="__COLOR__" stroke-width="1.1"/></g>
+  <g class="ks-gear2"><polygon points="406.3,44.0 408.6,45.6 407.7,48.2 404.9,48.0 403.2,49.5 402.9,52.3 400.2,52.8 398.9,50.2 396.8,49.5 394.2,50.7 392.5,48.6 394.1,46.2 393.7,44.0 391.4,42.4 392.3,39.8 395.1,40.0 396.8,38.5 397.1,35.7 399.8,35.2 401.1,37.8 403.2,38.5 405.8,37.3 407.5,39.4 405.9,41.8" fill="none" stroke="#f0883e" stroke-width="1.25" stroke-linejoin="round"/><circle cx="400" cy="44" r="2.6" fill="none" stroke="__COLOR__" stroke-width="1.1"/></g>
 </g>
-  <rect x="11" y="8" width="36" height="36" rx="7" fill="#ffffff"/>
-  <image x="15" y="12" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSI3LjUiIHI9IjIuOCIgZmlsbD0iI2Q5NzcwNiIvPgogIDxwYXRoIGQ9Ik02LjUgNy41QTUuNSA1LjUgMCAwIDEgMTcuNSA3LjUiIHN0cm9rZT0iIzdjM2FlZCIgc3Ryb2tlLXdpZHRoPSIxLjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik05IDIxLjVMMTAuNSAxMi41SDEzLjVMMTUgMjEuNUg5WiIgZmlsbD0iIzRjMWQ5NSIvPgo8L3N2Zz4K" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="11" y="14" width="36" height="36" rx="7" fill="#ffffff"/>
+  <image x="15" y="18" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSI3LjUiIHI9IjIuOCIgZmlsbD0iI2Q5NzcwNiIvPgogIDxwYXRoIGQ9Ik02LjUgNy41QTUuNSA1LjUgMCAwIDEgMTcuNSA3LjUiIHN0cm9rZT0iIzdjM2FlZCIgc3Ryb2tlLXdpZHRoPSIxLjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik05IDIxLjVMMTAuNSAxMi41SDEzLjVMMTUgMjEuNUg5WiIgZmlsbD0iIzRjMWQ5NSIvPgo8L3N2Zz4K" preserveAspectRatio="xMidYMid meet"/>
   <text x="58" y="21" font-family="system-ui,-apple-system,&#39;Segoe UI&#39;,Roboto,sans-serif" font-size="14" font-weight="700" fill="#f0f6fc">Beacon OSS</text>
   <g transform="translate(58,26.5)"><path d="M9.8 2.2a2.5 2.5 0 0 0-3.3 3.3L2.3 9.7a1 1 0 1 0 1.4 1.4l4.2-4.2a2.5 2.5 0 0 0 3.3-3.3L9.6 5.2 8.2 3.8l1.6-1.6Z" fill="none" stroke="#f0883e" stroke-width="1.1" stroke-linejoin="round"/></g>
   <text x="74" y="36" font-family="system-ui,-apple-system,&#39;Segoe UI&#39;,Roboto,sans-serif" font-size="10.5" fill="#8b949e">Services · sponsor</text>
+  <text x="58" y="52" font-family="system-ui,-apple-system,&#39;Segoe UI&#39;,Roboto,sans-serif" font-size="10.5" fill="#c9d1d9">Security audits and dependency scanning</text>
 </svg>

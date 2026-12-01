@@ -40,6 +40,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Phone badges: the top-right kind icon pill is now 2x as large (32x32, icon at 1.66 scale) for legibility, and auto-width cards reserve the wider pill.
 
+- README examples regenerated with current animations (50% slower defaults) and the 2x phone corner pill, and the fake sponsor entries now match their kinds (financial: recurring donation; services: security audits and dependency scanning) instead of mismatched descriptions.
+
 ### Deprecated
 
 ### Removed

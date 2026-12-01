@@ -24,7 +24,7 @@ Generated from a sample sponsor configuration using `kettle-sponsors` (SVGs host
 
 **Responsive sponsor cards** (hybrid desktop/phone layout, embedded logos, contribution kinds, and optional kind-specific animations; switches automatically to `docs/images/phone/` below `600px`):
 
-<a href="https://acme.example"><picture><source media="(max-width: 600px)" srcset="docs/images/phone/acme-corp.svg"><img src="docs/images/acme-corp.svg" align="top" alt="Sponsor: Acme Corp - Cloud infrastructure"></picture></a> <a href="https://northwind.example"><picture><source media="(max-width: 600px)" srcset="docs/images/phone/northwind-labs.svg"><img src="docs/images/northwind-labs.svg" align="top" alt="Sponsor: Northwind Labs - Automated build pipelines and CI runners for open source"></picture></a> <picture><source media="(max-width: 600px)" srcset="docs/images/phone/cedar-pine.svg"><img src="docs/images/cedar-pine.svg" align="top" alt="Sponsor: Cedar &amp; Pine - Core maintainer hours"></picture> <a href="https://beacon.example"><picture><source media="(max-width: 600px)" srcset="docs/images/phone/beacon-oss.svg"><img src="docs/images/beacon-oss.svg" align="top" alt="Sponsor: Beacon OSS"></picture></a>
+<a href="https://acme.example"><picture><source media="(max-width: 600px)" srcset="docs/images/phone/acme-corp.svg"><img src="docs/images/acme-corp.svg" align="top" alt="Sponsor: Acme Corp - Monthly recurring donation"></picture></a> <a href="https://northwind.example"><picture><source media="(max-width: 600px)" srcset="docs/images/phone/northwind-labs.svg"><img src="docs/images/northwind-labs.svg" align="top" alt="Sponsor: Northwind Labs - Automated build pipelines and CI runners for open source"></picture></a> <picture><source media="(max-width: 600px)" srcset="docs/images/phone/cedar-pine.svg"><img src="docs/images/cedar-pine.svg" align="top" alt="Sponsor: Cedar &amp; Pine - Core maintainer hours"></picture> <a href="https://beacon.example"><picture><source media="(max-width: 600px)" srcset="docs/images/phone/beacon-oss.svg"><img src="docs/images/beacon-oss.svg" align="top" alt="Sponsor: Beacon OSS - Security audits and dependency scanning"></picture></a>
 
 **Small badge parade** (single-line Shields.io-style offline SVGs for the top of a README):
 
@@ -89,7 +89,7 @@ sponsors:
     target_href: https://acme.example
     logo: docs/images/logos/acme-corp.svg
     since: 2026-01-15
-    description: Cloud infrastructure
+    description: Monthly recurring donation
     kind: financial
     badge: local
   - name: Northwind Labs
@@ -108,6 +108,7 @@ sponsors:
   - name: Beacon OSS
     target_href: https://beacon.example
     logo: docs/images/logos/beacon-oss.svg
+    description: Security audits and dependency scanning
     kind: services
     badge: local
 ```
