@@ -16,7 +16,7 @@
 
 ## 🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"/></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"/></a>
 
-`Kettle::Sponsors` renders, verifies, and publishes responsive corporate sponsor badges (cards and Shields.io-style small pills) for [kettle-jem](https://github.com/structuredmerge/structuredmerge-ruby/tree/main/gems/kettle-jem) and [kettle-family](https://github.com/kettle-dev/kettle-family) managed project READMEs.
+`Kettle::Sponsors` renders, verifies, and publishes responsive corporate sponsor badges (cards and Shields.io-style small pills) for any project's README. It works in any project: a markdown file containing the HTML comment marker slots (`<!-- kettle-sponsors:shields:start/end -->`, `<!-- kettle-sponsors:cards:start/end -->`) and a sponsors config (`.kettle/sponsors.yml` or `--config PATH`) are all it needs. In [kettle-jem](https://github.com/structuredmerge/structuredmerge-ruby/tree/main/gems/kettle-jem) and [kettle-family](https://github.com/kettle-dev/kettle-family) managed projects it also integrates as a plugin, but that integration is optional — the standalone `kettle-sponsors` CLI renders, injects, and publishes the same badges anywhere.
 
 ### Example Output
 

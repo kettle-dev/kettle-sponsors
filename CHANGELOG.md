@@ -36,6 +36,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - BREAKING: Ruby floor raised from >= 3.2 to >= 4.0, and AST-based README slot injection is now non-optional: ast-crispr and ast-crispr-markdown-markly (>= 7.1.22) are declared runtime dependencies, so badge slot injection always uses the StructuredMerge AST stack. The marker-based string fallback is removed. Requires a major version bump at release.
 
+- Framing: the gem is presented as working in any project (any markdown file with the marker slots plus a sponsors config), not only kettle-jem/kettle-family managed projects — summary, description, and synopsis updated; the kettle-jem plugin remains an optional integration.
+
 ### Deprecated
 
 ### Removed
