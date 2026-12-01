@@ -825,7 +825,7 @@ Thanks for RTFM. ☺️
 | Field | Value |
 |---|---|
 | Package | kettle-sponsors |
-| Description | 💎 Renders, verifies, and publishes sponsor badges (central or locally hosted SVGs) for kettle-jem and kettle-family managed project READMEs. |
+| Description | 💎 Renders, verifies, and publishes sponsor badges (central or locally hosted SVGs) for any project's README — just a markdown file with HTML comment marker slots and a sponsors.yml config. Integrates as a kettle-jem plugin for templated READMEs, or standalone via the kettle-sponsors CLI. |
 | Homepage | https://github.com/kettle-dev/kettle-sponsors |
 | Source | https://github.com/kettle-dev/kettle-sponsors |
 | License | `MIT` |
