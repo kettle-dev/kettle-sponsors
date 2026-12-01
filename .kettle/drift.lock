@@ -1,13 +1,4 @@
 {
-  "- dependencies (2)\n- documentation (1)": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        30,
-        89
-      ]
-    }
-  ],
   "- ruby: \"ruby\"\nappraisal: \"current\"": [
     {
       "file": ".github/workflows/current.yml",
@@ -32,6 +23,15 @@
       "lines": [
         44,
         50
+      ]
+    }
+  ],
+  "if respond_to?(:generator_only)\ngenerator_only do": [
+    {
+      "file": "Appraisal.root.gemfile",
+      "lines": [
+        18,
+        27
       ]
     }
   ],

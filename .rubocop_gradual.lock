@@ -1,5 +1,8 @@
 {
-  "spec/kettle/sponsors/library_spec.rb:1413549468": [
+  "kettle-sponsors.gemspec:2823840359": [
+    [19, 32, 10, "Gemspec/RequiredRubyVersion: `required_ruby_version` and `TargetRubyVersion` (3.2, which may be specified in .rubocop.yml) should be equal.", 3888670706]
+  ],
+  "spec/kettle/sponsors/library_spec.rb:371874910": [
     [6, 1, 31, "RSpec/SpecFilePathFormat: Spec path should end with `kettle/sponsors*_spec.rb`.", 2751346313]
   ]
 }
