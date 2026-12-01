@@ -42,7 +42,8 @@ module Kettle
       attr_reader :background, :border, :text, :muted, :description,
         :logo_background, :accents, :coin_metal, :label_color, :color,
         :font, :font_file, :font_family, :animate, :shield_style,
-        :fetch_logos, :logo_cache, :card_width, :card_height, :phone_width
+        :fetch_logos, :logo_cache, :card_width, :card_height, :phone_width,
+        :speed
 
       # Build a Theme from a YAML-loaded Hash.
       #
@@ -70,7 +71,8 @@ module Kettle
           logo_cache: h["logo_cache"],
           card_width: h["card_width"],
           card_height: h["card_height"],
-          phone_width: h["phone_width"]
+          phone_width: h["phone_width"],
+          speed: h["speed"]
         )
       end
 
@@ -95,6 +97,7 @@ module Kettle
         card_width: nil,
         card_height: nil,
         phone_width: nil,
+        speed: nil,
         **_options
       )
         @background = (background || "#0d1117").to_s
@@ -123,6 +126,7 @@ module Kettle
         @card_width = normalize_dimension(card_width, name: "card_width", min: 160)
         @card_height = normalize_dimension(card_height, name: "card_height", min: 52)
         @phone_width = normalize_dimension(phone_width, name: "phone_width", min: 140)
+        @speed = normalize_speed(speed)
       end
 
       # @param kind [String] sponsor kind
@@ -171,7 +175,8 @@ module Kettle
           logo_cache: overrides.fetch(:logo_cache, logo_cache),
           card_width: overrides.fetch(:card_width, card_width),
           card_height: overrides.fetch(:card_height, card_height),
-          phone_width: overrides.fetch(:phone_width, phone_width)
+          phone_width: overrides.fetch(:phone_width, phone_width),
+          speed: overrides.fetch(:speed, speed)
         )
       end
 
@@ -199,7 +204,8 @@ module Kettle
           "logo_cache" => logo_cache,
           "card_width" => card_width,
           "card_height" => card_height,
-          "phone_width" => phone_width
+          "phone_width" => phone_width,
+          "speed" => speed
         }
       end
 
@@ -227,6 +233,20 @@ module Kettle
         dim
       rescue ArgumentError, TypeError
         raise Error, "invalid #{name} #{value.inspect}"
+      end
+
+      # Animation speed multiplier. +1.0+ is the default pace (animation
+      # durations were halved from the original values when this knob was
+      # introduced, so +speed: 2.0+ restores the original pacing). Higher is
+      # faster; +0.5+ is half the default speed.
+      #
+      # @param value [Object] configured speed (number or numeric string)
+      # @return [Float] validated speed multiplier
+      def normalize_speed(value)
+        s = value.nil? ? 1.0 : Float(value.to_s, exception: false)
+        raise Error, "invalid speed #{value.inspect} (must be a number greater than 0)" if s.nil? || s <= 0
+
+        s
       end
     end
   end

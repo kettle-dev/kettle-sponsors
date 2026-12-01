@@ -114,6 +114,36 @@ RSpec.describe Kettle::Sponsors do
       expect([sized.card_width, sized.card_height, sized.phone_width]).to eq([432, 78, 386])
       expect(sized.to_h).to include("card_width" => 432, "card_height" => 78, "phone_width" => 386)
     end
+
+    it "defaults speed to 1.0, accepts numeric strings, and validates positivity" do
+      expect(described_class.new.speed).to eq(1.0)
+      expect(described_class.new(speed: 2.0).speed).to eq(2.0)
+      expect(described_class.from_h("speed" => "0.5").speed).to eq(0.5)
+
+      expect { described_class.new(speed: 0) }.to raise_error(Kettle::Sponsors::Error)
+      expect { described_class.new(speed: -1) }.to raise_error(Kettle::Sponsors::Error)
+      expect { described_class.new(speed: "fast") }.to raise_error(Kettle::Sponsors::Error)
+
+      copy = described_class.new(speed: 1.5).with(animate: "hover")
+      expect(copy.speed).to eq(1.5)
+      expect(copy.to_h).to include("speed" => 1.5)
+    end
+  end
+
+  describe Kettle::Sponsors::Animations do
+    it "scales animation durations and delays by theme.speed" do
+      default_css = described_class.build("compute", width: 440, height: 92, theme: Kettle::Sponsors::Theme.new)[:css]
+      expect(default_css).to include("ks-ecg 3.6s")
+
+      fast_css = described_class.build("compute", width: 440, height: 92, theme: Kettle::Sponsors::Theme.new(speed: 2.0))[:css]
+      expect(fast_css).to include("ks-ecg 1.8s")
+
+      slow_css = described_class.build("financial", width: 440, height: 92, theme: Kettle::Sponsors::Theme.new(speed: 0.5))[:css]
+      expect(slow_css).to include("ks-fall 10.4s")
+
+      time_css = described_class.build("time", width: 440, height: 92, theme: Kettle::Sponsors::Theme.new)[:css]
+      expect(time_css).to include("ks-type 4.6s ease-out -0.4s")
+    end
   end
 
   describe Kettle::Sponsors::BadgeServer do

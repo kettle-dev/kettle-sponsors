@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- Animation speed control: new `speed:` theme option (`Kettle::Sponsors::Theme#speed`) — a multiplier dividing every animation duration/delay (default 1.0; 2.0 is twice as fast, 0.5 half as fast). The previous hardcoded pacing was slowed 50% when the option was introduced, so `speed: 2.0` restores the original pacing. Documented in the Theme Options table.
+
 ### Changed
 
 - [kc] kettle-jem/prepare: updated 11 project files since the last release:

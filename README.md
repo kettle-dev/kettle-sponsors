@@ -155,6 +155,7 @@ theme:
   font: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"
   font_file: assets/fonts/Inter-Regular.ttf
   animate: hover
+  speed: 1.0
   shield_style: flat
   fetch_logos: false
   logo_cache: tmp/sponsor-logos
@@ -187,6 +188,7 @@ Example custom theme (`sm-urb-design` dark-teal palette with `coin_metal: silver
 | `font_file` | `nil` | Optional path to a `.ttf`, `.otf`, `.woff`, or `.woff2` file. When set, `FontSubsetter` invokes `pyftsubset` (from `fonttools`, if on `PATH`) to subset the font to only the unique characters used in each SVG and embeds `@font-face` as a base64 `data:` URI (falling back to embedding the full source font if `pyftsubset` is unavailable). |
 | `font_family` | sanitized `font_file` basename | Custom `@font-face` family name when `font_file` is set. |
 | `animate` | `"always"` | Kind-specific animation mode: `"always"` (default — runs continuously inside GitHub README `<img>` tags, where browsers disable `:hover`), `"hover"` (triggers on `svg:hover` — ideal for inline SVGs / `<object>` web embeds), or `"none"`. All animations honor `prefers-reduced-motion: reduce`. |
+| `speed` | `1.0` | Animation speed multiplier. Every animation duration and delay is divided by this value, so `2.0` plays twice as fast and `0.5` half as fast as the default pace. (`2.0` restores the pacing from before this option existed — the default was slowed 50% when the option was introduced.) Must be a number greater than 0. |
 | `shield_style` | `"flat"` | Small badge style matching Shields.io: `"flat"`, `"flat-square"`, `"plastic"`, `"for-the-badge"`, or `"social"`. |
 | `fetch_logos` | `false` | Offline by default (local files and `data:` URIs only). Set `true` (or pass `--fetch-logos`) to download and embed remote `http(s)://` logos. |
 | `logo_cache` | `nil` | Optional directory used to cache downloaded remote logos across runs. |

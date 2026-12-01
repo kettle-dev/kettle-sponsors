@@ -61,9 +61,9 @@ module Kettle
 
         css = <<~CSS.chomp
           .ks-drop{opacity:0;transform:translateY(-28px)}
-          #{sel} .ks-d1{animation:ks-fall 2.6s cubic-bezier(.32,0,.67,.95) infinite}
-          #{sel} .ks-d2{animation:ks-fall 2.6s cubic-bezier(.32,0,.67,.95) .85s infinite}
-          #{sel} .ks-d3{animation:ks-fall 2.6s cubic-bezier(.32,0,.67,.95) 1.7s infinite}
+          #{sel} .ks-d1{animation:ks-fall #{css_duration(5.2, theme)} cubic-bezier(.32,0,.67,.95) infinite}
+          #{sel} .ks-d2{animation:ks-fall #{css_duration(5.2, theme)} cubic-bezier(.32,0,.67,.95) #{css_duration(1.7, theme)} infinite}
+          #{sel} .ks-d3{animation:ks-fall #{css_duration(5.2, theme)} cubic-bezier(.32,0,.67,.95) #{css_duration(3.4, theme)} infinite}
           @keyframes ks-fall{0%{opacity:0;transform:translateY(-26px)}14%{opacity:1}58%{opacity:1;transform:translateY(0)}74%{opacity:1;transform:translateY(-2px)}86%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
           @media (prefers-reduced-motion:reduce){.ks-drop{animation:none!important;opacity:0}}
         CSS
@@ -112,8 +112,8 @@ module Kettle
         css = <<~CSS.chomp
           .ks-ecg-pulse{stroke-dasharray:34 150;stroke-dashoffset:184;opacity:0;transition:opacity .35s ease-out}
           .ks-ecg-dot{opacity:0;transition:opacity .35s ease-out}
-          #{sel} .ks-ecg-pulse{opacity:1;animation:ks-ecg 1.8s linear infinite}
-          #{sel} .ks-ecg-dot{opacity:1;animation:ks-dot 1.8s ease-in-out infinite}
+          #{sel} .ks-ecg-pulse{opacity:1;animation:ks-ecg #{css_duration(3.6, theme)} linear infinite}
+          #{sel} .ks-ecg-dot{opacity:1;animation:ks-dot #{css_duration(3.6, theme)} ease-in-out infinite}
           @keyframes ks-ecg{0%{stroke-dashoffset:184}100%{stroke-dashoffset:0}}
           @keyframes ks-dot{0%,100%{opacity:.25;r:1.5}45%{opacity:1;r:2.6}}
           @media (prefers-reduced-motion:reduce){.ks-ecg-pulse,.ks-ecg-dot{animation:none!important;opacity:0}}
@@ -134,16 +134,17 @@ module Kettle
         accent = esc(theme.accent_for("time"))
         sel = trigger_prefix(theme)
         # Prime-staggered durations and delays simulate organic slow random typing
-        # with a bright strike and smooth residual glow decay.
+        # with a bright strike and smooth residual glow decay. Base timings are
+        # scaled by theme.speed (1.0 default; higher is faster).
         active_keys = {
-          [0, 1] => ["2.3s", "-0.2s"],
-          [0, 4] => ["3.7s", "0.9s"],
-          [1, 0] => ["4.1s", "0.4s"],
-          [1, 2] => ["2.9s", "-0.75s"],
-          [1, 5] => ["5.3s", "1.4s"],
-          [2, 1] => ["3.1s", "1.8s"],
-          [2, 3] => ["4.7s", "0.6s"],
-          [2, 4] => ["5.9s", "2.3s"]
+          [0, 1] => [4.6, -0.4],
+          [0, 4] => [7.4, 1.8],
+          [1, 0] => [8.2, 0.8],
+          [1, 2] => [5.8, -1.5],
+          [1, 5] => [10.6, 2.8],
+          [2, 1] => [6.2, 3.6],
+          [2, 3] => [9.4, 1.2],
+          [2, 4] => [11.8, 4.6]
         }
 
         css_rules = [
@@ -166,7 +167,7 @@ module Kettle
 
             idx += 1
             dur, delay = timing
-            css_rules << "#{sel} .ks-k#{idx}{animation:ks-type #{dur} ease-out #{delay} infinite}"
+            css_rules << "#{sel} .ks-k#{idx}{animation:ks-type #{css_duration(dur, theme)} ease-out #{css_duration(delay, theme)} infinite}"
             lit_keys << %(<rect class="ks-key-lit ks-k#{idx}" x="#{kx}" y="#{ky}" width="9.5" height="8" rx="1.5" fill="#{accent}" stroke="#{accent}" stroke-width="0.6" filter="url(#nglow)"/>)
           end
         end
@@ -185,8 +186,8 @@ module Kettle
 
         css = <<~CSS.chomp
           .ks-gear1,.ks-gear2{transform-box:fill-box;transform-origin:center}
-          #{sel} .ks-gear1{animation:ks-cw 6s linear infinite}
-          #{sel} .ks-gear2{animation:ks-ccw 4.5s linear infinite}
+          #{sel} .ks-gear1{animation:ks-cw #{css_duration(12, theme)} linear infinite}
+          #{sel} .ks-gear2{animation:ks-ccw #{css_duration(9, theme)} linear infinite}
           @keyframes ks-cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
           @keyframes ks-ccw{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
           @media (prefers-reduced-motion:reduce){.ks-gear1,.ks-gear2{animation:none!important}}
@@ -207,6 +208,17 @@ module Kettle
 
       def trigger_prefix(theme)
         (theme.animate == "always") ? "svg" : "svg:hover"
+      end
+
+      # Format a base animation duration or delay (in seconds, measured at the
+      # default pace) as a CSS time string scaled by theme.speed: duration is
+      # divided by speed, so speed 2.0 plays twice as fast as the default.
+      #
+      # @param seconds [Numeric] base seconds at speed 1.0 (may be negative for delays)
+      # @param theme [Theme]
+      # @return [String] e.g. "5.2s" or "-0.4s"
+      def css_duration(seconds, theme)
+        "#{format("%g", (seconds.to_f / theme.speed).round(3))}s"
       end
 
       # Render a single 3D metallic coin (extruded cylinder edge + top ellipse + inner rim).
