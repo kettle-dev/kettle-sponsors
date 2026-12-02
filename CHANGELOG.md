@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.0] - 2026-12-01
+
+- TAG: [v2.0.0][2.0.0t]
+- COVERAGE: 96.61% -- 1167/1208 lines in 21 files
+- BRANCH COVERAGE: 80.66% -- 413/512 branches in 21 files
+- 56.44% documented
+
+### Added
+
 - Animation speed control: new `speed:` theme option (`Kettle::Sponsors::Theme#speed`) — a multiplier dividing every animation duration/delay (default 1.0; 2.0 is twice as fast, 0.5 half as fast). The previous hardcoded pacing was slowed 50% when the option was introduced, so `speed: 2.0` restores the original pacing. Documented in the Theme Options table.
 
 ### Changed
@@ -42,14 +61,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - Phone badges: the top-right kind icon pill is now 2x as large (32x32, icon at 1.66 scale) for legibility, and auto-width cards reserve the wider pill.
 
 - README examples regenerated with current animations (50% slower defaults) and the 2x phone corner pill, and the fake sponsor entries now match their kinds (financial: recurring donation; services: security audits and dependency scanning) instead of mismatched descriptions.
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [1.0.0] - 2026-11-29
 
@@ -201,7 +212,9 @@ Please file a bug if you notice a violation of semantic versioning.
   setup-ruby Bundler install path for direct appraisal Gemfiles, avoiding rv
   lockfile parser failures on Git and path dependencies.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/kettle-dev/kettle-sponsors/compare/v1.0.0...v2.0.0
+[2.0.0t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.0
 [1.0.0]: https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.1...v1.0.0
 [1.0.0t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v1.0.0
 [0.1.1]: https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.0...v0.1.1

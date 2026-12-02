@@ -70,7 +70,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 and <a href="https://tom.preston-werner.com/2022/05/23/major-version-numbers-are-not-sacred.html">yes</a>, platform and engine support are part of the <a href="https://github.com/semver/semver/issues/716#issuecomment-869336139">public API</a>.<br>
 Please file a bug if you notice a violation of semantic versioning.</p>
 
-<h2 id="unreleased"><a href="https://github.com/kettle-dev/kettle-sponsors/compare/v1.0.0...HEAD">Unreleased</a></h2>
+<h2 id="unreleased"><a href="https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.0...HEAD">Unreleased</a></h2>
 
 <h3 id="added">Added</h3>
 
@@ -84,6 +84,53 @@ Please file a bug if you notice a violation of semantic versioning.</p>
 
 <h3 id="security">Security</h3>
 
+<h2 id="200---2026-12-01">
+<a href="https://github.com/kettle-dev/kettle-sponsors/compare/v1.0.0...v2.0.0">2.0.0</a> - 2026-12-01</h2>
+
+<ul>
+  <li>TAG: <a href="https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.0">v2.0.0</a>
+</li>
+  <li>COVERAGE: 96.61% – 1167/1208 lines in 21 files</li>
+  <li>BRANCH COVERAGE: 80.66% – 413/512 branches in 21 files</li>
+  <li>56.44% documented</li>
+</ul>
+
+<h3 id="added-1">Added</h3>
+
+<ul>
+  <li>Animation speed control: new <code>speed:</code> theme option (<code>Kettle::Sponsors::Theme#speed</code>) — a multiplier dividing every animation duration/delay (default 1.0; 2.0 is twice as fast, 0.5 half as fast). The previous hardcoded pacing was slowed 50% when the option was introduced, so <code>speed: 2.0</code> restores the original pacing. Documented in the Theme Options table.</li>
+</ul>
+
+<h3 id="changed-1">Changed</h3>
+
+<ul>
+  <li>[kc] kettle-jem/prepare: updated 12 project files since the last release:
+    <ul>
+      <li>configuration (1)</li>
+      <li>dependencies (9)</li>
+      <li>other (2)</li>
+    </ul>
+  </li>
+  <li>[kc] kettle-jem/template: updated 16 project files since the last release:
+    <ul>
+      <li>dependencies (4)</li>
+      <li>documentation (1)</li>
+      <li>other (3)</li>
+      <li>workflows (8)</li>
+    </ul>
+  </li>
+  <li>
+    <p>BREAKING: Ruby floor raised from &gt;= 3.2 to &gt;= 4.0, and AST-based README slot injection is now non-optional: ast-crispr and ast-crispr-markdown-markly (&gt;= 7.1.22) are declared runtime dependencies, so badge slot injection always uses the StructuredMerge AST stack. The marker-based string fallback is removed. Requires a major version bump at release.</p>
+  </li>
+  <li>
+    <p>Framing: the gem is presented as working in any project (any markdown file with the marker slots plus a sponsors config), not only kettle-jem/kettle-family managed projects — summary, description, and synopsis updated; the kettle-jem plugin remains an optional integration.</p>
+  </li>
+  <li>
+    <p>Phone badges: the top-right kind icon pill is now 2x as large (32x32, icon at 1.66 scale) for legibility, and auto-width cards reserve the wider pill.</p>
+  </li>
+  <li>README examples regenerated with current animations (50% slower defaults) and the 2x phone corner pill, and the fake sponsor entries now match their kinds (financial: recurring donation; services: security audits and dependency scanning) instead of mismatched descriptions.</li>
+</ul>
+
 <h2 id="100---2026-11-29">
 <a href="https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.1...v1.0.0">1.0.0</a> - 2026-11-29</h2>
 
@@ -95,7 +142,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>56.25% documented</li>
 </ul>
 
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 
 <ul>
   <li>Canonical <code>.kettle/sponsors.yml</code> configuration file with one-time <code>Kettle::Sponsors::Migrator</code> (and <code>kettle-sponsors migrate</code> CLI subcommand) that moves and prunes legacy <code>.structuredmerge/kettle-jem.yml</code> sponsor keys while preserving comments (#6).</li>
@@ -106,7 +153,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>Optional <code>Theme</code> fixed grid dimensions (<code>card_width</code>, <code>card_height</code>, <code>phone_width</code>) with clean 2-line description wrapping (#7).</li>
 </ul>
 
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 
 <ul>
   <li>Default animation mode changed to <code>always</code> (honoring <code>prefers-reduced-motion: reduce</code>), <code>Markup.badges</code> omits <code>width=</code> by default and supports <code>height:</code>/<code>width:</code> options, and <code>Verifier</code> checks <code>shield/&lt;slug&gt;.svg</code> URLs (#6).</li>
@@ -131,7 +178,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>59.62% documented</li>
 </ul>
 
-<h3 id="added-2">Added</h3>
+<h3 id="added-3">Added</h3>
 
 <ul>
   <li>Embedded sponsor logo support (<code>logo</code> / <code>image_src</code> / <code>img_src</code>) via <code>Kettle::Sponsors::LogoLoader</code>: offline local file &amp; <code>data:</code> URI base64 embedding by default, with opt-in cached remote HTTP(S) fetching (<code>fetch_logos: true</code> / <code>--fetch-logos</code>).</li>
@@ -141,7 +188,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>Kind-specific CSS animations (<code>Kettle::Sponsors::Animations</code>, <code>animate: none | hover | always</code>, honoring <code>prefers-reduced-motion</code>): 3D metallic gold/silver coins (<code>financial</code>), ECG heartbeat sparkline (<code>compute</code>), glowing keyboard (<code>time</code>), and interlocking gears (<code>services</code>).</li>
 </ul>
 
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 13 project files since the last release:
@@ -177,7 +224,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>Initial release</li>
 </ul>
 
-<h3 id="added-3">Added</h3>
+<h3 id="added-4">Added</h3>
 
 <ul>
   <li>kettle-jem-template-20260720-005 - README Support &amp; Community links now<br>
@@ -202,7 +249,7 @@ engine support needs.</p>
 <code>kettle-sponsors publish --from PATH --registry PATH</code> merges sponsors by slug into a central registry file (deterministic, idempotent)</li>
 </ul>
 
-<h3 id="changed-3">Changed</h3>
+<h3 id="changed-4">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 6 project files:

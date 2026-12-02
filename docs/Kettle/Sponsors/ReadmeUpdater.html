@@ -154,29 +154,6 @@ replacement for standalone non-+kettle-jem+ usage.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#ast_crispr_markdown_available%3F-class_method" title="ast_crispr_markdown_available? (class method)">.<strong>ast_crispr_markdown_available?</strong>  &#x21d2; Boolean </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'>
-</div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
       <a href="#format_slot-class_method" title="format_slot (class method)">.<strong>format_slot</strong>(start_text, end_text, body)  &#x21d2; Object </a>
     
 
@@ -323,72 +300,7 @@ replacement for standalone non-+kettle-jem+ usage.</p>
 
     
       <div class="method_details first">
-  <h3 class="signature first" id="ast_crispr_markdown_available?-class_method">
-  
-    .<strong>ast_crispr_markdown_available?</strong>  &#x21d2; <tt>Boolean</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-
-
-  </div>
-</div>
-<div class="tags">
-  
-<p class="tag_title">Returns:</p>
-<ul class="return">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>Boolean</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-112
-113
-114
-115
-116
-117
-118
-119
-120</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 112</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_ast_crispr_markdown_available?'>ast_crispr_markdown_available?</span>
-  <span class='kw'>return</span> <span class='kw'>true</span> <span class='kw'>if</span> <span class='kw'>defined?</span><span class='lparen'>(</span><span class='const'>Ast</span><span class='op'>::</span><span class='const'>Crispr</span><span class='op'>::</span><span class='const'>Replace</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='kw'>defined?</span><span class='lparen'>(</span><span class='const'>Ast</span><span class='op'>::</span><span class='const'>Crispr</span><span class='op'>::</span><span class='const'>Markdown</span><span class='op'>::</span><span class='const'>Markly</span><span class='op'>::</span><span class='const'>Selectors</span><span class='rparen'>)</span>
-
-  <span class='id identifier rubyid_require'>require</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>ast/crispr</span><span class='tstring_end'>&quot;</span></span>
-  <span class='id identifier rubyid_require'>require</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>ast/crispr/markdown/markly</span><span class='tstring_end'>&quot;</span></span>
-  <span class='kw'>true</span>
-<span class='kw'>rescue</span> <span class='const'>LoadError</span>
-  <span class='kw'>false</span>
-<span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="format_slot-class_method">
+  <h3 class="signature first" id="format_slot-class_method">
   
     .<strong>format_slot</strong>(start_text, end_text, body)  &#x21d2; <tt>Object</tt> 
   
@@ -402,17 +314,17 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
+101
+102
 103
 104
 105
 106
 107
-108
-109
-110</pre>
+108</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 103</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 101</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_format_slot'>format_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_open_comment'>open_comment</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;!-- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_start_text'>start_text</span><span class='embexpr_end'>}</span><span class='tstring_content'> --&gt;</span><span class='tstring_end'>&quot;</span></span>
@@ -442,31 +354,21 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-91
-92
-93
 94
 95
 96
 97
 98
-99
-100
-101</pre>
+99</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 91</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 94</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_replace_slot'>replace_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_slot'>slot</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>README.md</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
   <span class='id identifier rubyid_start_text'>start_text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_slot'>slot</span><span class='embexpr_end'>}</span><span class='tstring_content'>:start</span><span class='tstring_end'>&quot;</span></span>
   <span class='id identifier rubyid_end_text'>end_text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_slot'>slot</span><span class='embexpr_end'>}</span><span class='tstring_content'>:end</span><span class='tstring_end'>&quot;</span></span>
   <span class='id identifier rubyid_replacement'>replacement</span> <span class='op'>=</span> <span class='id identifier rubyid_format_slot'>format_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span>
-
-  <span class='kw'>if</span> <span class='id identifier rubyid_ast_crispr_markdown_available?'>ast_crispr_markdown_available?</span>
-    <span class='id identifier rubyid_replace_with_ast_crispr'>replace_with_ast_crispr</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='id identifier rubyid_source_label'>source_label</span><span class='rparen'>)</span>
-  <span class='kw'>else</span>
-    <span class='id identifier rubyid_replace_with_markers'>replace_with_markers</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='rparen'>)</span>
-  <span class='kw'>end</span>
+  <span class='id identifier rubyid_replace_with_ast_crispr'>replace_with_ast_crispr</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='id identifier rubyid_source_label'>source_label</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -488,24 +390,24 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
 122
 123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136</pre>
+124</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 122</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 110</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_replace_with_ast_crispr'>replace_with_ast_crispr</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='comma'>,</span> <span class='label'>source_label:</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_actor'>actor</span> <span class='op'>=</span> <span class='const'>Ast</span><span class='op'>::</span><span class='const'>Crispr</span><span class='op'>::</span><span class='const'>Replace</span><span class='period'>.</span><span class='id identifier rubyid_call'>call</span><span class='lparen'>(</span>
@@ -542,23 +444,23 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
 138
-139
-140
-141
-142
-143
-144
-145
-146
-147
-148
-149
-150
-151</pre>
+139</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 138</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 126</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_replace_with_markers'>replace_with_markers</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_open_line'>open_line</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;!-- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_start_text'>start_text</span><span class='embexpr_end'>}</span><span class='tstring_content'> --&gt;</span><span class='tstring_end'>&quot;</span></span>
@@ -794,9 +696,6 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-39
-40
-41
 42
 43
 44
@@ -828,10 +727,13 @@ replacement for standalone non-+kettle-jem+ usage.</p>
 70
 71
 72
-73</pre>
+73
+74
+75
+76</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 39</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 42</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_update_content'>update_content</span><span class='lparen'>(</span>
   <span class='id identifier rubyid_content'>content</span><span class='comma'>,</span>
@@ -949,19 +851,19 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-80
-81
-82
 83
 84
 85
 86
 87
 88
-89</pre>
+89
+90
+91
+92</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 80</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 83</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_update_file'>update_file</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>false</span> <span class='kw'>unless</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_file?'>file?</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>

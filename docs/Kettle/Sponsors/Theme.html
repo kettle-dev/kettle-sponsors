@@ -721,6 +721,34 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <li class="public ">
   <span class="summary_signature">
     
+      <a href="#speed-instance_method" title="#speed (instance method)">#<strong>speed</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute speed.</p>
+</div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#text-instance_method" title="#text (instance method)">#<strong>text</strong>  &#x21d2; Object </a>
     
 
@@ -887,7 +915,7 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(background: nil, border: nil, text: nil, muted: nil, description: nil, logo_background: nil, accents: nil, coin_metal: nil, label_color: nil, color: nil, font: nil, font_file: nil, font_family: nil, animate: nil, shield_style: nil, fetch_logos: nil, logo_cache: nil, card_width: nil, card_height: nil, phone_width: nil, **_options)  &#x21d2; Theme </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(background: nil, border: nil, text: nil, muted: nil, description: nil, logo_background: nil, accents: nil, coin_metal: nil, label_color: nil, color: nil, font: nil, font_file: nil, font_family: nil, animate: nil, shield_style: nil, fetch_logos: nil, logo_cache: nil, card_width: nil, card_height: nil, phone_width: nil, speed: nil, **_options)  &#x21d2; Theme </a>
     
 
     
@@ -965,7 +993,7 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(background: nil, border: nil, text: nil, muted: nil, description: nil, logo_background: nil, accents: nil, coin_metal: nil, label_color: nil, color: nil, font: nil, font_file: nil, font_family: nil, animate: nil, shield_style: nil, fetch_logos: nil, logo_cache: nil, card_width: nil, card_height: nil, phone_width: nil, **_options)  &#x21d2; <tt><span class='object_link'><a href="" title="Kettle::Sponsors::Theme (class)">Theme</a></span></tt> 
+    #<strong>initialize</strong>(background: nil, border: nil, text: nil, muted: nil, description: nil, logo_background: nil, accents: nil, coin_metal: nil, label_color: nil, color: nil, font: nil, font_file: nil, font_family: nil, animate: nil, shield_style: nil, fetch_logos: nil, logo_cache: nil, card_width: nil, card_height: nil, phone_width: nil, speed: nil, **_options)  &#x21d2; <tt><span class='object_link'><a href="" title="Kettle::Sponsors::Theme (class)">Theme</a></span></tt> 
   
 
   
@@ -1000,8 +1028,6 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <pre class="lines">
 
 
-77
-78
 79
 80
 81
@@ -1049,10 +1075,14 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
 123
 124
 125
-126</pre>
+126
+127
+128
+129
+130</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 77</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 79</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span>
   <span class='label'>background:</span> <span class='kw'>nil</span><span class='comma'>,</span>
@@ -1075,6 +1105,7 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
   <span class='label'>card_width:</span> <span class='kw'>nil</span><span class='comma'>,</span>
   <span class='label'>card_height:</span> <span class='kw'>nil</span><span class='comma'>,</span>
   <span class='label'>phone_width:</span> <span class='kw'>nil</span><span class='comma'>,</span>
+  <span class='label'>speed:</span> <span class='kw'>nil</span><span class='comma'>,</span>
   <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span>
 <span class='rparen'>)</span>
   <span class='ivar'>@background</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_background'>background</span> <span class='op'>||</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>#0d1117</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
@@ -1103,6 +1134,7 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
   <span class='ivar'>@card_width</span> <span class='op'>=</span> <span class='id identifier rubyid_normalize_dimension'>normalize_dimension</span><span class='lparen'>(</span><span class='id identifier rubyid_card_width'>card_width</span><span class='comma'>,</span> <span class='label'>name:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_width</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>min:</span> <span class='int'>160</span><span class='rparen'>)</span>
   <span class='ivar'>@card_height</span> <span class='op'>=</span> <span class='id identifier rubyid_normalize_dimension'>normalize_dimension</span><span class='lparen'>(</span><span class='id identifier rubyid_card_height'>card_height</span><span class='comma'>,</span> <span class='label'>name:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_height</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>min:</span> <span class='int'>52</span><span class='rparen'>)</span>
   <span class='ivar'>@phone_width</span> <span class='op'>=</span> <span class='id identifier rubyid_normalize_dimension'>normalize_dimension</span><span class='lparen'>(</span><span class='id identifier rubyid_phone_width'>phone_width</span><span class='comma'>,</span> <span class='label'>name:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>phone_width</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='label'>min:</span> <span class='int'>140</span><span class='rparen'>)</span>
+  <span class='ivar'>@speed</span> <span class='op'>=</span> <span class='id identifier rubyid_normalize_speed'>normalize_speed</span><span class='lparen'>(</span><span class='id identifier rubyid_speed'>speed</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1915,6 +1947,48 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       
       <span id=""></span>
       <div class="method_details ">
+  <h3 class="signature " id="speed-instance_method">
+  
+    #<strong>speed</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the value of attribute speed.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+42
+43
+44</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 42</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_speed'>speed</span>
+  <span class='ivar'>@speed</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
+      <span id=""></span>
+      <div class="method_details ">
   <h3 class="signature " id="text-instance_method">
   
     #<strong>text</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
@@ -2020,7 +2094,6 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <pre class="lines">
 
 
-51
 52
 53
 54
@@ -2044,10 +2117,12 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
 72
 73
 74
-75</pre>
+75
+76
+77</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 51</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 52</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_from_h'>from_h</span><span class='lparen'>(</span><span class='id identifier rubyid_hash'>hash</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_h'>h</span> <span class='op'>=</span> <span class='id identifier rubyid_hash'>hash</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Hash</span><span class='rparen'>)</span> <span class='op'>?</span> <span class='id identifier rubyid_hash'>hash</span> <span class='op'>:</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>
@@ -2071,7 +2146,8 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
     <span class='label'>logo_cache:</span> <span class='id identifier rubyid_h'>h</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>logo_cache</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='comma'>,</span>
     <span class='label'>card_width:</span> <span class='id identifier rubyid_h'>h</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_width</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='comma'>,</span>
     <span class='label'>card_height:</span> <span class='id identifier rubyid_h'>h</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_height</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='comma'>,</span>
-    <span class='label'>phone_width:</span> <span class='id identifier rubyid_h'>h</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>phone_width</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span>
+    <span class='label'>phone_width:</span> <span class='id identifier rubyid_h'>h</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>phone_width</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span><span class='comma'>,</span>
+    <span class='label'>speed:</span> <span class='id identifier rubyid_h'>h</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>speed</span><span class='tstring_end'>&quot;</span></span><span class='rbracket'>]</span>
   <span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -2146,12 +2222,12 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <pre class="lines">
 
 
-130
-131
-132</pre>
+134
+135
+136</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 130</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 134</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_accent_for'>accent_for</span><span class='lparen'>(</span><span class='id identifier rubyid_kind'>kind</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_accents'>accents</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='id identifier rubyid_kind'>kind</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DEFAULT_ACCENTS-constant" title="Kettle::Sponsors::Theme::DEFAULT_ACCENTS (constant)">DEFAULT_ACCENTS</a></span></span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>financial</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='rparen'>)</span>
@@ -2203,12 +2279,12 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <pre class="lines">
 
 
-140
-141
-142</pre>
+144
+145
+146</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 140</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 144</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_animated?'>animated?</span>
   <span class='id identifier rubyid_animate'>animate</span> <span class='op'>!=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>none</span><span class='tstring_end'>&quot;</span></span>
@@ -2260,12 +2336,12 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <pre class="lines">
 
 
-135
-136
-137</pre>
+139
+140
+141</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 135</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 139</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_coin_palette'>coin_palette</span>
   <span class='const'><span class='object_link'><a href="#COIN_PALETTES-constant" title="Kettle::Sponsors::Theme::COIN_PALETTES (constant)">COIN_PALETTES</a></span></span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='id identifier rubyid_coin_metal'>coin_metal</span><span class='rparen'>)</span>
@@ -2317,12 +2393,12 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <pre class="lines">
 
 
-145
-146
-147</pre>
+149
+150
+151</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 145</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 149</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fetch_logos?'>fetch_logos?</span>
   <span class='ivar'>@fetch_logos</span>
@@ -2370,11 +2446,6 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <pre class="lines">
 
 
-181
-182
-183
-184
-185
 186
 187
 188
@@ -2393,10 +2464,16 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
 201
 202
 203
-204</pre>
+204
+205
+206
+207
+208
+209
+210</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 181</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 186</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_to_h'>to_h</span>
   <span class='lbrace'>{</span>
@@ -2419,7 +2496,8 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
     <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>logo_cache</span><span class='tstring_end'>&quot;</span></span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_logo_cache'>logo_cache</span><span class='comma'>,</span>
     <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_width</span><span class='tstring_end'>&quot;</span></span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_card_width'>card_width</span><span class='comma'>,</span>
     <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>card_height</span><span class='tstring_end'>&quot;</span></span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_card_height'>card_height</span><span class='comma'>,</span>
-    <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>phone_width</span><span class='tstring_end'>&quot;</span></span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_phone_width'>phone_width</span>
+    <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>phone_width</span><span class='tstring_end'>&quot;</span></span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_phone_width'>phone_width</span><span class='comma'>,</span>
+    <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>speed</span><span class='tstring_end'>&quot;</span></span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_speed'>speed</span>
   <span class='rbrace'>}</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -2484,10 +2562,6 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
       <pre class="lines">
 
 
-153
-154
-155
-156
 157
 158
 159
@@ -2507,10 +2581,15 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
 173
 174
 175
-176</pre>
+176
+177
+178
+179
+180
+181</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 153</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/theme.rb', line 157</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_with'>with</span><span class='lparen'>(</span><span class='op'>**</span><span class='id identifier rubyid_overrides'>overrides</span><span class='rparen'>)</span>
   <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span>
@@ -2533,7 +2612,8 @@ Shields.io-compatible small badge style, and offline vs. remote logo loading.</p
     <span class='label'>logo_cache:</span> <span class='id identifier rubyid_overrides'>overrides</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:logo_cache</span><span class='comma'>,</span> <span class='id identifier rubyid_logo_cache'>logo_cache</span><span class='rparen'>)</span><span class='comma'>,</span>
     <span class='label'>card_width:</span> <span class='id identifier rubyid_overrides'>overrides</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:card_width</span><span class='comma'>,</span> <span class='id identifier rubyid_card_width'>card_width</span><span class='rparen'>)</span><span class='comma'>,</span>
     <span class='label'>card_height:</span> <span class='id identifier rubyid_overrides'>overrides</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:card_height</span><span class='comma'>,</span> <span class='id identifier rubyid_card_height'>card_height</span><span class='rparen'>)</span><span class='comma'>,</span>
-    <span class='label'>phone_width:</span> <span class='id identifier rubyid_overrides'>overrides</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:phone_width</span><span class='comma'>,</span> <span class='id identifier rubyid_phone_width'>phone_width</span><span class='rparen'>)</span>
+    <span class='label'>phone_width:</span> <span class='id identifier rubyid_overrides'>overrides</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:phone_width</span><span class='comma'>,</span> <span class='id identifier rubyid_phone_width'>phone_width</span><span class='rparen'>)</span><span class='comma'>,</span>
+    <span class='label'>speed:</span> <span class='id identifier rubyid_overrides'>overrides</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:speed</span><span class='comma'>,</span> <span class='id identifier rubyid_speed'>speed</span><span class='rparen'>)</span>
   <span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
