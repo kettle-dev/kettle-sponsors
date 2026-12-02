@@ -24,14 +24,15 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/prepare: updated 11 project files since the last release:
+- [kc] kettle-jem/prepare: updated 12 project files since the last release:
+  - configuration (1)
   - dependencies (9)
   - other (2)
 
-- [kc] kettle-jem/template: updated 15 project files since the last release:
+- [kc] kettle-jem/template: updated 16 project files since the last release:
   - dependencies (4)
   - documentation (1)
-  - other (2)
+  - other (3)
   - workflows (8)
 
 - BREAKING: Ruby floor raised from >= 3.2 to >= 4.0, and AST-based README slot injection is now non-optional: ast-crispr and ast-crispr-markdown-markly (>= 7.1.22) are declared runtime dependencies, so badge slot injection always uses the StructuredMerge AST stack. The marker-based string fallback is removed. Requires a major version bump at release.
