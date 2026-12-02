@@ -459,6 +459,11 @@ license_eye:
     - name: simplecov-rcov
       version: 0.3.7
       license: MIT
+    # citrus 3.0.2 ships no license metadata in its gemspec; its README
+    # carries the MIT text verbatim. Declared without a version pin so the
+    # entry survives dependency bumps.
+    - name: citrus
+      license: MIT
 
 # Machine / automation accounts to exclude from generated copyright output.
 #
