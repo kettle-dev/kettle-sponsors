@@ -22,10 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 9 project files since the last release:
-  - dependencies (7)
-  - other (2)
-
 ### Deprecated
 
 ### Removed
@@ -33,6 +29,19 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [2.0.1] - 2026-12-03
+
+- TAG: [v2.0.1][2.0.1t]
+- COVERAGE: 96.62% -- 1171/1212 lines in 21 files
+- BRANCH COVERAGE: 80.81% -- 417/516 branches in 21 files
+- 56.19% documented
+
+### Changed
+
+- [kc] kettle-jem/template: updated 9 project files since the last release:
+  - dependencies (7)
+  - other (2)
 
 ## [2.0.0] - 2026-12-03
 
@@ -242,7 +251,9 @@ Please file a bug if you notice a violation of semantic versioning.
   setup-ruby Bundler install path for direct appraisal Gemfiles, avoiding rv
   lockfile parser failures on Git and path dependencies.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.0...v2.0.1
+[2.0.1t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.1
 [2.0.0]: https://github.com/kettle-dev/kettle-sponsors/compare/v1.0.0...v2.0.0
 [2.0.0t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.0
 [1.0.0]: https://github.com/kettle-dev/kettle-sponsors/compare/v0.1.1...v1.0.0
