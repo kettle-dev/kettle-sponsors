@@ -541,7 +541,7 @@ files:
   CHANGELOG.md:
     recipe: template_source_application_CHANGELOG_md
     action: write
-    dest_sha256: a2df9a0adf14aaabd088269e0ce46f0f3ff1679d531586a7898181f4cea8a135
+    dest_sha256: 7ebac3219da9efbc59883fd05eea0e3aa20c1e564e035c73d3a70a1c945a9434
     input_fingerprint: 6bf93bb403088c15a2f403fe2d4b4d735189eef0f2e32b35bc551737f85a7cca
     template_sources:
     - CHANGELOG.md.example
