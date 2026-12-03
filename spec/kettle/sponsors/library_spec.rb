@@ -231,6 +231,7 @@ RSpec.describe Kettle::Sponsors do
             card_height: 64
             card_width: 220
             local_dir: assets/sponsors
+            attribution: false
           sponsors:
             - name: A
               kind: time
@@ -243,7 +244,7 @@ RSpec.describe Kettle::Sponsors do
         expect(loaded[:server].base_url).to eq("https://cdn.example.org/sponsors")
         expect(loaded[:server].path).to eq("../logos")
         expect(loaded[:server].dir).to eq("docs/sponsors")
-        expect(loaded[:readme]).to eq(anchor: "#sponsors", card_height: 64, card_width: 220, local_dir: "assets/sponsors")
+        expect(loaded[:readme]).to eq(anchor: "#sponsors", card_height: 64, card_width: 220, local_dir: "assets/sponsors", attribution: false)
         expect(described_class.project_root_for(path)).to eq(dir)
         expect(described_class.project_root_for(legacy)).to eq(dir)
         expect(described_class.load(File.join(dir, "missing.yml"))).to be_empty
@@ -640,9 +641,27 @@ RSpec.describe Kettle::Sponsors do
         "<!-- kettle-sponsors:cards:start -->\n" \
         '<a href="https://github.com"><picture><source media="(max-width: 600px)" srcset="https://cdn.example.org/sponsors/phone/github.svg">' \
         '<img src="https://cdn.example.org/sponsors/github.svg" height="64" align="top" alt="Sponsor: GitHub - Copilot Max"></picture></a>' \
+        "\n\n#{described_class::ATTRIBUTION_MARKUP}" \
         "\n<!-- kettle-sponsors:cards:end -->"
       )
       expect(updated).to include("Keep this prose intact.", "Become a sponsor!")
+
+      # attribution: false omits the blurb cleanly
+      without_attribution = described_class.update_content(
+        updated,
+        sponsors: [gh, expired],
+        server: server,
+        card_height: 64,
+        attribution: false,
+        today: today
+      )
+      expect(without_attribution).not_to include("kettle-sponsors](https://github.com/kettle-dev/kettle-sponsors)")
+      expect(without_attribution).to include(
+        "<!-- kettle-sponsors:cards:start -->\n" \
+        '<a href="https://github.com"><picture><source media="(max-width: 600px)" srcset="https://cdn.example.org/sponsors/phone/github.svg">' \
+        '<img src="https://cdn.example.org/sponsors/github.svg" height="64" align="top" alt="Sponsor: GitHub - Copilot Max"></picture></a>' \
+        "\n<!-- kettle-sponsors:cards:end -->"
+      )
 
       # Second pass with identical input is a no-op
       second = described_class.update_content(updated, sponsors: [gh, expired], server: server, card_height: 64, today: today)

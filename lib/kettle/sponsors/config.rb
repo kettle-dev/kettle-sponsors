@@ -48,7 +48,7 @@ module Kettle
 
       # Load optional README badge-slot layout settings from top-level +readme:+.
       #
-      # Supported keys: +shields_anchor+, +card_height+, +card_width+, +local_dir+.
+      # Supported keys: +shields_anchor+, +card_height+, +card_width+, +local_dir+, +attribution+.
       #
       # @param path [String] path to +.kettle/sponsors.yml+
       # @return [Hash{Symbol => Object}]
@@ -62,6 +62,7 @@ module Kettle
         opts[:card_height] = raw["card_height"] if raw.key?("card_height")
         opts[:card_width] = raw["card_width"] if raw.key?("card_width")
         opts[:local_dir] = raw["local_dir"] if raw.key?("local_dir") && !raw["local_dir"].to_s.strip.empty?
+        opts[:attribution] = raw["attribution"] if raw.key?("attribution")
         opts
       end
 

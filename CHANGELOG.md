@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- `ReadmeUpdater` now appends a `Create sponsorship badges for your project with kettle-sponsors` attribution blurb after non-empty card badges inside the `kettle-sponsors:cards` slot by default. Disable it per project with `readme.attribution: false` in `.kettle/sponsors.yml` or `--no-attribution` on the CLI; omitted automatically when there are no active sponsors.
+
 ### Changed
 
 ### Deprecated

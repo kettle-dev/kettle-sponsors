@@ -107,7 +107,8 @@ module Kettle
           local_base: local_dir,
           anchor: readme_opts.fetch(:anchor, ReadmeUpdater::DEFAULT_ANCHOR),
           card_width: readme_opts[:card_width],
-          card_height: readme_opts[:card_height]
+          card_height: readme_opts[:card_height],
+          attribution: readme_opts.fetch(:attribution, true)
         )
         @out.puts(changed ? "README updated: #{@readme_path}" : "README unchanged")
         0
@@ -175,6 +176,7 @@ module Kettle
           end
           o.on("--height HEIGHT", "readme: uniform HTML height attribute for card badges") { |v| @readme_overrides[:card_height] = v }
           o.on("--width WIDTH", "readme: HTML width attribute for card badges") { |v| @readme_overrides[:card_width] = v }
+          o.on("--[no-]attribution", "readme: append kettle-sponsors attribution blurb after cards (default true)") { |v| @readme_overrides[:attribution] = v }
         end
       end
     end

@@ -22,6 +22,7 @@ module Kettle
       SHIELDS_SLOT = "kettle-sponsors:shields"
       CARDS_SLOT = "kettle-sponsors:cards"
       DEFAULT_ANCHOR = "#corporate-sponsorship"
+      ATTRIBUTION_MARKUP = "<sub>Create sponsorship badges for your project with [kettle-sponsors](https://github.com/kettle-dev/kettle-sponsors).</sub>"
 
       module_function
 
@@ -35,6 +36,7 @@ module Kettle
       # @param anchor [String, false, nil] group anchor for top shields (+false+ or +nil+ uses per-sponsor links)
       # @param card_width [String, Integer, nil] optional HTML width attribute for cards
       # @param card_height [String, Integer, nil] optional HTML height attribute for cards
+      # @param attribution [Boolean] append kettle-sponsors attribution blurb after cards (default +true+)
       # @param today [Date]
       # @param source_label [String] label passed to AST CRISPR diagnostics
       # @param _options [Hash] forward-compatible options
@@ -48,6 +50,7 @@ module Kettle
         anchor: DEFAULT_ANCHOR,
         card_width: nil,
         card_height: nil,
+        attribution: true,
         today: Date.today,
         source_label: "README.md",
         **_options
@@ -70,6 +73,7 @@ module Kettle
           height: card_height,
           today: today
         )
+        cards_html = "#{cards_html}\n\n#{ATTRIBUTION_MARKUP}" if attribution && !cards_html.empty?
 
         updated = replace_slot(content.to_s, SHIELDS_SLOT, shields_html, source_label: source_label)
         replace_slot(updated, CARDS_SLOT, cards_html, source_label: source_label)

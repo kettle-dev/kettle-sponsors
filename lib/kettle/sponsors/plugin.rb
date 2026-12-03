@@ -64,7 +64,8 @@ module Kettle
           local_base: local_dir,
           anchor: readme_opts.fetch(:anchor, ReadmeUpdater::DEFAULT_ANCHOR),
           card_width: readme_opts[:card_width],
-          card_height: readme_opts[:card_height]
+          card_height: readme_opts[:card_height],
+          attribution: readme_opts.fetch(:attribution, true)
         )
         return unless changed
 
