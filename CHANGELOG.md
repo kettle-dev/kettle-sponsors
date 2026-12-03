@@ -22,10 +22,10 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 13 project files since the last release:
-  - dependencies (4)
+- [kc] kettle-jem/template: updated 17 project files since the last release:
+  - dependencies (7)
   - documentation (2)
-  - other (1)
+  - other (2)
   - workflows (6)
 
 - kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
