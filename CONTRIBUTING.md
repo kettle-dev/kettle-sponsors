@@ -36,20 +36,6 @@ AI-assisted PRs are welcome as long as you review the diff, run the test suite, 
 This repository ships an `AGENTS.md` with project conventions and is actively developed using [Cloudroom][🖇cloudroom].
 If you want to try Cloudroom, signing up with [my referral link][🖇cloudroom] supports ongoing maintenance of this project at no extra cost to you.
 
-## Ruby engine CI branches
-
-Pull requests run MRI workflows by default. JRuby and TruffleRuby workflows are
-available by branch naming convention so ordinary PRs do not spend CI time on
-alternate Ruby engines.
-
-- Use a branch named `jruby/*` to run JRuby workflows for a pull request.
-- Use a branch named `truffleruby/*` to run TruffleRuby workflows for a pull
-  request.
-- Use a branch named `engines/*` to run both JRuby and TruffleRuby workflows for
-  a pull request.
-
-Pushes to the default branch continue to run the configured engine workflows.
-
 ## Executables vs Rake tasks
 
 Executables shipped by dependencies, such as kettle-dev, and stone_checksums, are available
