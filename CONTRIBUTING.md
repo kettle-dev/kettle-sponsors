@@ -30,6 +30,12 @@ Follow these instructions:
 8. Create new Pull Request.
 9. Announce it in the project tag on [RubyForum][✉️ruby-forum] or the org channel on [Discord][✉️discord-invite]!
 
+### AI-assisted contributions
+
+AI-assisted PRs are welcome as long as you review the diff, run the test suite, and comply with the DCO above.
+This repository ships an `AGENTS.md` with project conventions and is actively developed using [Cloudroom][🖇cloudroom].
+If you want to try Cloudroom, signing up with [my referral link][🖇cloudroom] supports ongoing maintenance of this project at no extra cost to you.
+
 ## Ruby engine CI branches
 
 Pull requests run MRI workflows by default. JRuby and TruffleRuby workflows are
@@ -143,7 +149,7 @@ For a quick starting point, this repository’s `mise.toml` defines the shared d
 
 From time to time the [appraisal2][🚎appraisal2] gemfiles in `gemfiles/` will need to be updated.
 Generated appraisal and CI workflow floors are controlled by `ruby.test_minimum`
-in `.structuredmerge/kettle-jem.yml`; this project was templated with `ruby.test_minimum: 3.2.0`.
+in `.structuredmerge/kettle-jem.yml`; this project was templated with `ruby.test_minimum: 4.0.0`.
 That value describes the lowest Ruby version expected to run the test/development
 toolchain, and it may be higher than the gemspec runtime floor.
 
@@ -245,7 +251,8 @@ NOTE: To build without signing the gem set `SKIP_GEM_SIGNING` to any value in th
 3. Run `bundle exec kettle-release`.
 4. Stay awake and monitor the release process for any errors, and answer any prompts.
 
-#### Manual process
+<details markdown="1">
+<summary>Manual process</summary>
 
 1. Run `bin/setup && bin/rake` as a "test, coverage, & linting" sanity check
 2. Update the version number in `version.rb`, and ensure `CHANGELOG.md` reflects changes
@@ -273,6 +280,8 @@ NOTE: To build without signing the gem set `SKIP_GEM_SIGNING` to any value in th
 14. Run `bundle exec rake release` which will create a git tag for the version,
     push git commits and tags, and push the `.gem` file to the gem host configured in the gemspec.
 
+</details>
+
 The automated `kettle-release` flow runs the build and release tasks with a
 temporary `BUNDLE_LOCKFILE`. Bundler can rewrite a tracked lockfile while
 reconciling the host platform even after the release lockfile has been
@@ -283,49 +292,27 @@ this with `BUNDLE_FROZEN=true`: frozen mode fails when Bundler needs that
 reconciliation.
 
 [📜src-gl]: https://gitlab.com/kettle-dev/kettle-sponsors
-
 [📜src-cb]: https://codeberg.org/kettle-dev/kettle-sponsors
-
 [📜src-gh]: https://github.com/kettle-dev/kettle-sponsors
-
 [🧪build]: https://github.com/kettle-dev/kettle-sponsors/actions
-
 [🤝conduct]: https://github.com/kettle-dev/kettle-sponsors/blob/main/CODE_OF_CONDUCT.md
-
 [🖐contrib-rocks]: https://contrib.rocks
-
 [🖐contributors]: https://github.com/kettle-dev/kettle-sponsors/graphs/contributors
-
 [🚎contributors-gl]: https://gitlab.com/kettle-dev/kettle-sponsors/-/graphs/main
-
 [🖐contributors-img]: https://contrib.rocks/image?repo=kettle-dev/kettle-sponsors
-
 [💎gem-coop]: https://gem.coop
-
 [🔒️rubygems-security-guide]: https://guides.rubygems.org/security/#building-gems
-
 [🔒️rubygems-checksums-pr]: https://github.com/rubygems/rubygems/pull/6022
-
 [🔒️rubygems-guides-pr]: https://github.com/rubygems/guides/pull/325
-
 [💎stone_checksums]: https://github.com/galtzo-floss/stone_checksums
-
 [📗keep-changelog]: https://keepachangelog.com/en/1.0.0/
-
 [📗keep-changelog-img]: https://img.shields.io/badge/keep--a--changelog-1.0.0-FFDD67.svg?style=flat
-
 [📌semver-breaking]: https://github.com/semver/semver/issues/716#issuecomment-869336139
-
 [📌major-versions-not-sacred]: https://tom.preston-werner.com/2022/05/23/major-version-numbers-are-not-sacred.html
-
 [🚎appraisal2]: https://github.com/appraisal-rb/appraisal2
-
 [🏃‍♂️runner-tool-cache]: https://github.com/ruby/ruby-builder/releases/tag/toolcache
-
 [✉️discord-invite]: https://discord.gg/3qme4XHNKN
-
 [✉️discord-invite-img]: https://img.shields.io/discord/1373797679469170758?style=flat&logo=discord
-
 [✉️ruby-forum]: https://www.rubyforum.org/tag/kettle-dev
-
 [✉️ruby-forum-img]: https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&style=flat&logo=discourse&label=Ruby%20Users%20Forum
+[🖇cloudroom]: https://go.cloudroom.dev/u9f53f181a
