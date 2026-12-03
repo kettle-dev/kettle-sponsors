@@ -134,6 +134,11 @@ replacement for standalone non-+kettle-jem+ usage.</p>
         </dt>
         <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>#corporate-sponsorship</span><span class='tstring_end'>&quot;</span></span></pre></dd>
       
+        <dt id="ATTRIBUTION_MARKUP-constant" class="">ATTRIBUTION_MARKUP =
+          
+        </dt>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;sub&gt;Create sponsorship badges for your project with [kettle-sponsors](https://github.com/kettle-dev/kettle-sponsors).&lt;/sub&gt;</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+      
     </dl>
   
 
@@ -246,7 +251,7 @@ replacement for standalone non-+kettle-jem+ usage.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#update_content-class_method" title="update_content (class method)">.<strong>update_content</strong>(content, sponsors:, server: BadgeServer.new, central_base: nil, local_base: LOCAL_DIR, anchor: DEFAULT_ANCHOR, card_width: nil, card_height: nil, today: Date.today, source_label: &quot;README.md&quot;, **_options)  &#x21d2; String </a>
+      <a href="#update_content-class_method" title="update_content (class method)">.<strong>update_content</strong>(content, sponsors:, server: BadgeServer.new, central_base: nil, local_base: LOCAL_DIR, anchor: DEFAULT_ANCHOR, card_width: nil, card_height: nil, attribution: true, today: Date.today, source_label: &quot;README.md&quot;, **_options)  &#x21d2; String </a>
     
 
     
@@ -314,17 +319,17 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-101
-102
-103
-104
 105
 106
 107
-108</pre>
+108
+109
+110
+111
+112</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 101</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 105</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_format_slot'>format_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_open_comment'>open_comment</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;!-- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_start_text'>start_text</span><span class='embexpr_end'>}</span><span class='tstring_content'> --&gt;</span><span class='tstring_end'>&quot;</span></span>
@@ -354,15 +359,15 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-94
-95
-96
-97
 98
-99</pre>
+99
+100
+101
+102
+103</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 94</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 98</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_replace_slot'>replace_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_slot'>slot</span><span class='comma'>,</span> <span class='id identifier rubyid_body'>body</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>README.md</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
   <span class='id identifier rubyid_start_text'>start_text</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_slot'>slot</span><span class='embexpr_end'>}</span><span class='tstring_content'>:start</span><span class='tstring_end'>&quot;</span></span>
@@ -390,10 +395,6 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-110
-111
-112
-113
 114
 115
 116
@@ -404,10 +405,14 @@ replacement for standalone non-+kettle-jem+ usage.</p>
 121
 122
 123
-124</pre>
+124
+125
+126
+127
+128</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 110</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 114</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_replace_with_ast_crispr'>replace_with_ast_crispr</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='comma'>,</span> <span class='label'>source_label:</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_actor'>actor</span> <span class='op'>=</span> <span class='const'>Ast</span><span class='op'>::</span><span class='const'>Crispr</span><span class='op'>::</span><span class='const'>Replace</span><span class='period'>.</span><span class='id identifier rubyid_call'>call</span><span class='lparen'>(</span>
@@ -444,10 +449,6 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-126
-127
-128
-129
 130
 131
 132
@@ -457,10 +458,14 @@ replacement for standalone non-+kettle-jem+ usage.</p>
 136
 137
 138
-139</pre>
+139
+140
+141
+142
+143</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 126</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 130</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_replace_with_markers'>replace_with_markers</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='comma'>,</span> <span class='id identifier rubyid_start_text'>start_text</span><span class='comma'>,</span> <span class='id identifier rubyid_end_text'>end_text</span><span class='comma'>,</span> <span class='id identifier rubyid_replacement'>replacement</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_open_line'>open_line</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>&lt;!-- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_start_text'>start_text</span><span class='embexpr_end'>}</span><span class='tstring_content'> --&gt;</span><span class='tstring_end'>&quot;</span></span>
@@ -484,7 +489,7 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <div class="method_details ">
   <h3 class="signature " id="update_content-class_method">
   
-    .<strong>update_content</strong>(content, sponsors:, server: BadgeServer.new, central_base: nil, local_base: LOCAL_DIR, anchor: DEFAULT_ANCHOR, card_width: nil, card_height: nil, today: Date.today, source_label: &quot;README.md&quot;, **_options)  &#x21d2; <tt>String</tt> 
+    .<strong>update_content</strong>(content, sponsors:, server: BadgeServer.new, central_base: nil, local_base: LOCAL_DIR, anchor: DEFAULT_ANCHOR, card_width: nil, card_height: nil, attribution: true, today: Date.today, source_label: &quot;README.md&quot;, **_options)  &#x21d2; <tt>String</tt> 
   
 
   
@@ -631,6 +636,23 @@ replacement for standalone non-+kettle-jem+ usage.</p>
   
     <li>
       
+        <span class='name'>attribution</span>
+      
+      
+        <span class='type'>(<tt>Boolean</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>true</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>append kettle-sponsors attribution blurb after cards (default +true+)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
         <span class='name'>today</span>
       
       
@@ -696,8 +718,6 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-42
-43
 44
 45
 46
@@ -730,10 +750,14 @@ replacement for standalone non-+kettle-jem+ usage.</p>
 73
 74
 75
-76</pre>
+76
+77
+78
+79
+80</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 42</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 44</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_update_content'>update_content</span><span class='lparen'>(</span>
   <span class='id identifier rubyid_content'>content</span><span class='comma'>,</span>
@@ -744,6 +768,7 @@ replacement for standalone non-+kettle-jem+ usage.</p>
   <span class='label'>anchor:</span> <span class='const'><span class='object_link'><a href="#DEFAULT_ANCHOR-constant" title="Kettle::Sponsors::ReadmeUpdater::DEFAULT_ANCHOR (constant)">DEFAULT_ANCHOR</a></span></span><span class='comma'>,</span>
   <span class='label'>card_width:</span> <span class='kw'>nil</span><span class='comma'>,</span>
   <span class='label'>card_height:</span> <span class='kw'>nil</span><span class='comma'>,</span>
+  <span class='label'>attribution:</span> <span class='kw'>true</span><span class='comma'>,</span>
   <span class='label'>today:</span> <span class='const'>Date</span><span class='period'>.</span><span class='id identifier rubyid_today'>today</span><span class='comma'>,</span>
   <span class='label'>source_label:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>README.md</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span>
   <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span>
@@ -766,6 +791,7 @@ replacement for standalone non-+kettle-jem+ usage.</p>
     <span class='label'>height:</span> <span class='id identifier rubyid_card_height'>card_height</span><span class='comma'>,</span>
     <span class='label'>today:</span> <span class='id identifier rubyid_today'>today</span>
   <span class='rparen'>)</span>
+  <span class='id identifier rubyid_cards_html'>cards_html</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_cards_html'>cards_html</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n\n</span><span class='embexpr_beg'>#{</span><span class='const'><span class='object_link'><a href="#ATTRIBUTION_MARKUP-constant" title="Kettle::Sponsors::ReadmeUpdater::ATTRIBUTION_MARKUP (constant)">ATTRIBUTION_MARKUP</a></span></span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_attribution'>attribution</span> <span class='op'>&amp;&amp;</span> <span class='op'>!</span><span class='id identifier rubyid_cards_html'>cards_html</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
 
   <span class='id identifier rubyid_updated'>updated</span> <span class='op'>=</span> <span class='id identifier rubyid_replace_slot'>replace_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#SHIELDS_SLOT-constant" title="Kettle::Sponsors::ReadmeUpdater::SHIELDS_SLOT (constant)">SHIELDS_SLOT</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_shields_html'>shields_html</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='id identifier rubyid_source_label'>source_label</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_replace_slot'>replace_slot</span><span class='lparen'>(</span><span class='id identifier rubyid_updated'>updated</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#CARDS_SLOT-constant" title="Kettle::Sponsors::ReadmeUpdater::CARDS_SLOT (constant)">CARDS_SLOT</a></span></span><span class='comma'>,</span> <span class='id identifier rubyid_cards_html'>cards_html</span><span class='comma'>,</span> <span class='label'>source_label:</span> <span class='id identifier rubyid_source_label'>source_label</span><span class='rparen'>)</span>
@@ -851,19 +877,19 @@ replacement for standalone non-+kettle-jem+ usage.</p>
       <pre class="lines">
 
 
-83
-84
-85
-86
 87
 88
 89
 90
 91
-92</pre>
+92
+93
+94
+95
+96</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 83</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/readme_updater.rb', line 87</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_update_file'>update_file</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>false</span> <span class='kw'>unless</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_file?'>file?</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>

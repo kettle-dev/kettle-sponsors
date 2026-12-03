@@ -20,50 +20,28 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
-- `ReadmeUpdater` now appends a `Create sponsorship badges for your project with kettle-sponsors` attribution blurb after non-empty card badges inside the `kettle-sponsors:cards` slot by default. Disable it per project with `readme.attribution: false` in `.kettle/sponsors.yml` or `--no-attribution` on the CLI; omitted automatically when there are no active sponsors.
-
 ### Changed
-
-- [kc] kettle-jem/prepare: updated 9 project files since the last release:
-  - dependencies (8)
-  - documentation (1)
-
-- kettle-jem-template-20261203-002 - Updated `CODE_OF_CONDUCT.md` and README
-  badges from Contributor Covenant 2.1 to Contributor Covenant 3.0.
-- kettle-jem-template-20261203-004 - Development Gemfiles now pass
-  `relative_paths: true` to `nomono` (`>= 1.1.20`) so sibling `Gemfile.lock`
-  PATH remotes stay relative and checkout-independent.
-- kettle-jem-template-20261203-006 - Trimmed generated `AGENTS.md` to ~4k
-  characters by removing duplicate sections, a hardcoded local path, and
-  IDE-specific tool names.
-
-- [kc] kettle-jem/template: updated 9 project files since the last release:
-  - dependencies (2)
-  - documentation (3)
-  - other (4)
 
 ### Deprecated
 
 ### Removed
 
-- kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
-  and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
-  Vulnerability Reporting.
-
 ### Fixed
 
 ### Security
 
-## [2.0.0] - 2026-12-01
+## [2.0.0] - 2026-12-03
 
 - TAG: [v2.0.0][2.0.0t]
-- COVERAGE: 96.61% -- 1167/1208 lines in 21 files
-- BRANCH COVERAGE: 80.66% -- 413/512 branches in 21 files
-- 56.44% documented
+- COVERAGE: 96.62% -- 1171/1212 lines in 21 files
+- BRANCH COVERAGE: 80.81% -- 417/516 branches in 21 files
+- 56.19% documented
 
 ### Added
 
 - Animation speed control: new `speed:` theme option (`Kettle::Sponsors::Theme#speed`) — a multiplier dividing every animation duration/delay (default 1.0; 2.0 is twice as fast, 0.5 half as fast). The previous hardcoded pacing was slowed 50% when the option was introduced, so `speed: 2.0` restores the original pacing. Documented in the Theme Options table.
+
+- `ReadmeUpdater` now appends a `Create sponsorship badges for your project with kettle-sponsors` attribution blurb after non-empty card badges inside the `kettle-sponsors:cards` slot by default. Disable it per project with `readme.attribution: false` in `.kettle/sponsors.yml` or `--no-attribution` on the CLI; omitted automatically when there are no active sponsors.
 
 ### Changed
 
@@ -85,6 +63,30 @@ Please file a bug if you notice a violation of semantic versioning.
 - Phone badges: the top-right kind icon pill is now 2x as large (32x32, icon at 1.66 scale) for legibility, and auto-width cards reserve the wider pill.
 
 - README examples regenerated with current animations (50% slower defaults) and the 2x phone corner pill, and the fake sponsor entries now match their kinds (financial: recurring donation; services: security audits and dependency scanning) instead of mismatched descriptions.
+
+- [kc] kettle-jem/prepare: updated 9 project files since the last release:
+  - dependencies (8)
+  - documentation (1)
+
+- kettle-jem-template-20261203-002 - Updated `CODE_OF_CONDUCT.md` and README
+  badges from Contributor Covenant 2.1 to Contributor Covenant 3.0.
+- kettle-jem-template-20261203-004 - Development Gemfiles now pass
+  `relative_paths: true` to `nomono` (`>= 1.1.20`) so sibling `Gemfile.lock`
+  PATH remotes stay relative and checkout-independent.
+- kettle-jem-template-20261203-006 - Trimmed generated `AGENTS.md` to ~4k
+  characters by removing duplicate sections, a hardcoded local path, and
+  IDE-specific tool names.
+
+- [kc] kettle-jem/template: updated 9 project files since the last release:
+  - dependencies (2)
+  - documentation (3)
+  - other (4)
+
+### Removed
+
+- kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
+  and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
+  Vulnerability Reporting.
 
 ## [1.0.0] - 2026-11-29
 

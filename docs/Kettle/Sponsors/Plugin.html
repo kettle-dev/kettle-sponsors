@@ -444,7 +444,8 @@ Central badges need no local files; they are referenced by URL.</p>
 72
 73
 74
-75</pre>
+75
+76</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/kettle/sponsors/plugin.rb', line 51</span>
@@ -465,7 +466,8 @@ Central badges need no local files; they are referenced by URL.</p>
     <span class='label'>local_base:</span> <span class='id identifier rubyid_local_dir'>local_dir</span><span class='comma'>,</span>
     <span class='label'>anchor:</span> <span class='id identifier rubyid_readme_opts'>readme_opts</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:anchor</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="ReadmeUpdater.html" title="Kettle::Sponsors::ReadmeUpdater (module)">ReadmeUpdater</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="ReadmeUpdater.html#DEFAULT_ANCHOR-constant" title="Kettle::Sponsors::ReadmeUpdater::DEFAULT_ANCHOR (constant)">DEFAULT_ANCHOR</a></span></span><span class='rparen'>)</span><span class='comma'>,</span>
     <span class='label'>card_width:</span> <span class='id identifier rubyid_readme_opts'>readme_opts</span><span class='lbracket'>[</span><span class='symbol'>:card_width</span><span class='rbracket'>]</span><span class='comma'>,</span>
-    <span class='label'>card_height:</span> <span class='id identifier rubyid_readme_opts'>readme_opts</span><span class='lbracket'>[</span><span class='symbol'>:card_height</span><span class='rbracket'>]</span>
+    <span class='label'>card_height:</span> <span class='id identifier rubyid_readme_opts'>readme_opts</span><span class='lbracket'>[</span><span class='symbol'>:card_height</span><span class='rbracket'>]</span><span class='comma'>,</span>
+    <span class='label'>attribution:</span> <span class='id identifier rubyid_readme_opts'>readme_opts</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='symbol'>:attribution</span><span class='comma'>,</span> <span class='kw'>true</span><span class='rparen'>)</span>
   <span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>unless</span> <span class='id identifier rubyid_changed'>changed</span>
 
