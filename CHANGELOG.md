@@ -22,6 +22,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+- Widen `ast-crispr` and `ast-crispr-markdown-markly` runtime dependencies from `~> 7.1, >= 7.1.22` to `>= 7.1.22, < 9` to support StructuredMerge 8.x alongside 7.1.x.
+
 ### Deprecated
 
 ### Removed

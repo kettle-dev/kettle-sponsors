@@ -99,8 +99,8 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   # Utilities
-  spec.add_dependency("ast-crispr", "~> 7.1", ">= 7.1.22")              # ruby >= 4.0.0
-  spec.add_dependency("ast-crispr-markdown-markly", "~> 7.1", ">= 7.1.22") # ruby >= 4.0.0
+  spec.add_dependency("ast-crispr", ">= 7.1.22", "< 9")              # ruby >= 4.0.0
+  spec.add_dependency("ast-crispr-markdown-markly", ">= 7.1.22", "< 9") # ruby >= 4.0.0
   spec.add_dependency("version_gem", "~> 1.1", ">= 1.1.17")              # ruby >= 2.2.0
 
   # NOTE: It is preferable to list development dependencies in the gemspec due to increased
