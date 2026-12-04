@@ -20,32 +20,13 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
-- kettle-jem-template-20261025-001 - Duel performance regression guards: the
-  Perf workflow compares each pull request, each push to main, and, on a
-  schedule, the last release, and `rake duel` compares local changes, with
-  the benchmarks in `duel/`.
-
 ### Changed
-
-- [kc] kettle-jem/template: updated 25 project files since the last release:
-  - code and tests (1)
-  - dependencies (10)
-  - documentation (2)
-  - other (4)
-  - workflows (8)
-
-- kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
-  Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
-  (with `fail-fast: false`) so macOS runner starvation does not turn the Current MRI badge red.
 
 ### Deprecated
 
 ### Removed
 
 ### Fixed
-
-- kettle-jem-template-20260720-004 - MRI-only projects now omit JRuby and
-  TruffleRuby workflow jobs.
 
 ### Security
 
@@ -58,9 +39,27 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 9 project files since the last release:
-  - dependencies (7)
-  - other (2)
+- [kc] kettle-jem/template: updated 34 project files since the last release:
+  - code and tests (1)
+  - dependencies (17)
+  - documentation (2)
+  - other (6)
+  - workflows (8)
+- kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
+  Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
+  (with `fail-fast: false`) so macOS runner starvation does not turn the Current MRI badge red.
+
+### Added
+
+- kettle-jem-template-20261025-001 - Duel performance regression guards: the
+  Perf workflow compares each pull request, each push to main, and, on a
+  schedule, the last release, and `rake duel` compares local changes, with
+  the benchmarks in `duel/`.
+
+### Fixed
+
+- kettle-jem-template-20260720-004 - MRI-only projects now omit JRuby and
+  TruffleRuby workflow jobs.
 
 ## [2.0.0] - 2026-12-03
 
