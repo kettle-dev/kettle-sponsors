@@ -22,8 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- Widen `ast-crispr` and `ast-crispr-markdown-markly` runtime dependencies from `~> 7.1, >= 7.1.22` to `>= 7.1.22, < 9` to support StructuredMerge 8.x alongside 7.1.x.
-
 ### Deprecated
 
 ### Removed
@@ -31,6 +29,17 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [2.0.2] - 2026-12-04
+
+- TAG: [v2.0.2][2.0.2t]
+- COVERAGE: 96.62% -- 1171/1212 lines in 21 files
+- BRANCH COVERAGE: 80.81% -- 417/516 branches in 21 files
+- 56.19% documented
+
+### Changed
+
+- Widen `ast-crispr` and `ast-crispr-markdown-markly` runtime dependencies from `~> 7.1, >= 7.1.22` to `>= 7.1.22, < 9` to support StructuredMerge 8.x alongside 7.1.x.
 
 ## [2.0.1] - 2026-12-04
 
@@ -271,7 +280,9 @@ Please file a bug if you notice a violation of semantic versioning.
   setup-ruby Bundler install path for direct appraisal Gemfiles, avoiding rv
   lockfile parser failures on Git and path dependencies.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.1...v2.0.2
+[2.0.2t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.2
 [2.0.1]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.0...v2.0.1
 [2.0.1t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.1
 [2.0.0]: https://github.com/kettle-dev/kettle-sponsors/compare/v1.0.0...v2.0.0
