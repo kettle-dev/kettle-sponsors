@@ -1,5 +1,5 @@
 {
-  "kettle-sponsors.gemspec:1732596652": [
+  "kettle-sponsors.gemspec:701632641": [
     [19, 32, 10, "Gemspec/RequiredRubyVersion: `required_ruby_version` and `TargetRubyVersion` (3.2, which may be specified in .rubocop.yml) should be equal.", 3888670706]
   ],
   "spec/kettle/sponsors/library_spec.rb:152222464": [
