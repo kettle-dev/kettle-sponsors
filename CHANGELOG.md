@@ -22,14 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 20 project files since the last release:
-  - dependencies (10)
-  - other (3)
-  - workflows (7)
-
-- kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
-  guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
-
 ### Deprecated
 
 ### Removed
@@ -37,6 +29,23 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [2.0.4] - 2026-12-06
+
+- TAG: [v2.0.4][2.0.4t]
+- COVERAGE: 96.62% -- 1171/1212 lines in 21 files
+- BRANCH COVERAGE: 80.81% -- 417/516 branches in 21 files
+- 56.19% documented
+
+### Changed
+
+- [kc] kettle-jem/template: updated 20 project files since the last release:
+  - dependencies (10)
+  - other (3)
+  - workflows (7)
+
+- kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
+  guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
 
 ## [2.0.3] - 2026-12-04
 
@@ -304,7 +313,9 @@ Please file a bug if you notice a violation of semantic versioning.
   setup-ruby Bundler install path for direct appraisal Gemfiles, avoiding rv
   lockfile parser failures on Git and path dependencies.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.3...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.4...HEAD
+[2.0.4]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.3...v2.0.4
+[2.0.4t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.4
 [2.0.3]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.2...v2.0.3
 [2.0.3t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.3
 [2.0.2]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.1...v2.0.2
