@@ -10,7 +10,7 @@ GIT
 PATH
   remote: .
   specs:
-    kettle-sponsors (2.0.4)
+    kettle-sponsors (2.0.5)
       ast-crispr (>= 7.1.22, < 9)
       ast-crispr-markdown-markly (>= 7.1.22, < 9)
       version_gem (~> 1.1, >= 1.1.17)
@@ -751,7 +751,7 @@ CHECKSUMS
   kettle-ndjson (0.1.29) sha256=48203226c3f97d0ecb34c72bb46b968bd69866f43a4cf8845e3a76d24248724e
   kettle-rb (0.1.26) sha256=e1b7696be644be878ac83dd8ceb6d9465b3eefec6803fbb07ff56ddf48d28df6
   kettle-soup-cover (3.0.21) sha256=85705efbef40eda2042bebde5aa5f220dd65265b76b3e62ddd0bfd6990c62bad
-  kettle-sponsors (2.0.4)
+  kettle-sponsors (2.0.5)
   kettle-test (2.0.34) sha256=be234cb5832ea8ad1b3ad86481cd5851ae0e2a9e400e9faae20fd873c1e0735e
   kettle-wash (0.1.19) sha256=d6ff6a1263e43456dbacfe93b05825ac593d5f79527b0b1fdbd27bf2f348e736
   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
