@@ -22,16 +22,29 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.6] - 2026-12-13
+
+- TAG: [v2.0.6][2.0.6t]
+- COVERAGE: 96.62% -- 1171/1212 lines in 21 files
+- BRANCH COVERAGE: 80.81% -- 417/516 branches in 21 files
+- 56.19% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 14 project files since the last release:
   - dependencies (8)
   - documentation (2)
   - other (4)
 
 - kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.
-
-### Deprecated
-
-### Removed
 
 ### Fixed
 
@@ -40,8 +53,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261212-005 - Generated `Appraisal.root.gemfile` now declares `gem "nomono"` outside the env-gated direct-sibling block (guarded by `!respond_to?(:generator_only)` and skipped below Ruby 3.2, nomono's own floor), so Bundler keeps nomono registry-locked in `Appraisal.root.gemfile.lock` across rewrites in every env while old-Ruby compatibility lanes can still bundle; previously the first plain-env `bundle` run dropped it and release bootstrap isolation failed with `Cannot isolate Gemfile bootstrap "nomono"`.
 
 - kettle-jem-template-20261212-006 - Generated `Appraisal.root.gemfile` loads `gemfiles/modular/templating.gemfile` under plain Bundler (`bundle check`/`install`/`update`) when `K_JEM_TEMPLATING=true` or `STRUCTUREDMERGE_DEV` is set, not only inside `generator_only`, so unreleased StructuredMerge siblings resolve outside Appraisal generation.
-
-### Security
 
 ## [2.0.5] - 2026-12-12
 
@@ -370,7 +381,9 @@ Please file a bug if you notice a violation of semantic versioning.
   setup-ruby Bundler install path for direct appraisal Gemfiles, avoiding rv
   lockfile parser failures on Git and path dependencies.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.5...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.6...HEAD
+[2.0.6]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.5...v2.0.6
+[2.0.6t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.6
 [2.0.5]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.4...v2.0.5
 [2.0.5t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.5
 [2.0.4]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.3...v2.0.4
