@@ -22,22 +22,33 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 10 project files since the last release:
-  - dependencies (5)
-  - documentation (2)
-  - other (3)
-
 ### Deprecated
 
 ### Removed
 
 ### Fixed
 
+### Security
+
+## [2.0.7] - 2026-12-15
+
+- TAG: [v2.0.7][2.0.7t]
+- COVERAGE: 96.62% -- 1171/1212 lines in 21 files
+- BRANCH COVERAGE: 80.81% -- 417/516 branches in 21 files
+- 56.19% documented
+
+### Changed
+
+- [kc] kettle-jem/template: updated 10 project files since the last release:
+  - dependencies (5)
+  - documentation (2)
+  - other (3)
+
+### Fixed
+
 - kettle-jem-template-20261213-001 - `.gitignore` no longer ignores the main `Gemfile.lock`: templating removes legacy `Gemfile.lock`, `/Gemfile.lock`, and `**/Gemfile.lock` rules, because the lockfile must be committed.
 
 - kettle-jem-template-20261213-002 - Direct-sibling Gemfile wiring now covers sibling gems checked out in a directory with a different name (for example the `ruby-openid` gem in `ruby-openid2/`), passing nomono a `subdirs:` map, so the family `*_DEV` variable resolves them locally.
-
-### Security
 
 ## [2.0.6] - 2026-12-13
 
@@ -390,7 +401,9 @@ Please file a bug if you notice a violation of semantic versioning.
   setup-ruby Bundler install path for direct appraisal Gemfiles, avoiding rv
   lockfile parser failures on Git and path dependencies.
 
-[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.6...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.7...HEAD
+[2.0.7]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.6...v2.0.7
+[2.0.7t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.7
 [2.0.6]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.5...v2.0.6
 [2.0.6t]: https://github.com/kettle-dev/kettle-sponsors/releases/tag/v2.0.6
 [2.0.5]: https://github.com/kettle-dev/kettle-sponsors/compare/v2.0.4...v2.0.5
